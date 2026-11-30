@@ -1,0 +1,37 @@
+{
+ "ref": "ref-000012",
+ "review_status": "reviewed",
+ "reviewed_by": "claude (tự duyệt)",
+ "items": [
+  {
+   "entity": "sty.dark-tech",
+   "confidence": 0.8,
+   "by": "claude"
+  },
+  {
+   "entity": "sty.bento",
+   "confidence": 0.8,
+   "by": "claude"
+  },
+  {
+   "entity": "cmp.card",
+   "confidence": 0.8,
+   "by": "claude"
+  },
+  {
+   "entity": "cmp.accordion",
+   "confidence": 0.8,
+   "by": "claude"
+  },
+  {
+   "entity": "ptn.pricing",
+   "confidence": 0.8,
+   "by": "claude"
+  },
+  {
+   "entity": "lay.landing-page",
+   "confidence": 0.8,
+   "by": "claude"
+  }
+ ]
+}

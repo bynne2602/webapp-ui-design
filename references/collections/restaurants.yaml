@@ -1,0 +1,46 @@
+id: restaurants
+title: Nhà hàng / F&B — site thật (link-only)
+entities:
+- cmp.button
+- cmp.chip
+- cmp.dialog
+- cmp.navbar
+- cmp.sticky-cta-bar
+- ind.food-beverage
+- ptn.popup-strategy
+- ptn.section-booking-widget
+- ptn.section-hero
+- ptn.section-locations
+- ptn.section-logo-cloud
+- ptn.section-menu
+items:
+- ref: ref-000032
+  note: theme mạnh nhưng nút Đặt món/Đặt bàn dính không bị che; giải thích đặt trực
+    tiếp rẻ hơn app giao hàng
+- ref: ref-000033
+  note: nút đặt món dính trên mobile; trang câu chuyện gia đình
+- ref: ref-000034
+  note: 3 lối vào theo mô hình (Bakery/Deli/Café); trang riêng cho từng món để SEO
+- ref: ref-000035
+  note: lọc sản phẩm theo kết cấu và hương vị
+- ref: ref-000036
+  note: đặt bàn (qua Resy) là CTA chính thay vì đặt món
+- ref: ref-000037
+  note: công khai phí dịch vụ ngay trang chủ; khối riêng cho quầy cà phê
+- ref: ref-000038
+  note: điều hướng dạng thanh bên
+- ref: ref-000039
+  note: CTA tách riêng Pickup và Delivery
+- ref: ref-000040
+  note: badge giải thưởng James Beard trên màn đầu
+- ref: ref-000041
+  note: 'hero rẽ 3 lối: menu đồ ăn, đồ uống, thông tin ăn tại chỗ; giờ mở cửa ngay
+    đầu'
+- ref: ref-000042
+  note: mỗi chi nhánh một trang riêng
+- ref: ref-000043
+  note: 'popup hỏi ăn tại chỗ hay mang đi khi vào trang (cân nhắc: popup-on-load)'
+- ref: ref-000044
+  note: điều hướng bên có đánh số thay cho thanh trên
+- ref: ref-000045
+  note: CTA menu ngày thường và cuối tuần tách riêng

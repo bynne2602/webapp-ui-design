@@ -1,0 +1,11 @@
+version: 1
+values:
+  any:      {name: "Mọi kích thước"}
+  phone:    {name: Phone, min_width: 320, max_width: 599}
+  foldable: {name: Foldable, min_width: 600, max_width: 839, note: "trạng thái gập/mở, bản lề"}
+  tablet:   {name: Tablet, min_width: 600, max_width: 1199}
+  desktop:  {name: Desktop, min_width: 1024}
+  tv:       {name: TV, note: "10-foot UI, điều khiển D-pad"}
+  watch:    {name: Watch}
+  car:      {name: Car, note: "màn hình xe, thao tác tối thiểu khi lái"}
+aliases: {mobile: phone, handset: phone, ipad: tablet, laptop: desktop, pc: desktop, "điện thoại": phone, "máy tính bảng": tablet}

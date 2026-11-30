@@ -1,0 +1,12 @@
+{
+ "ref": "ref-000066",
+ "review_status": "reviewed",
+ "reviewed_by": "claude (tự duyệt, từ bài nghiên cứu)",
+ "items": [
+  {
+   "entity": "ptn.section-booking-widget",
+   "confidence": 0.7,
+   "by": "claude"
+  }
+ ]
+}

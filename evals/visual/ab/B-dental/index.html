@@ -1,0 +1,1903 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Nha khoa Sông Hàn Đà Nẵng — Đặt lịch khám răng</title>
+<meta name="description" content="Nha khoa gia đình tại Hải Châu, Đà Nẵng: niềng răng, implant, tẩy trắng, khám tổng quát. Mở cửa đến 20:00 và cả Chủ nhật. Báo giá trước khi làm.">
+<meta property="og:title" content="Nha khoa Sông Hàn — khám răng sau giờ làm">
+<meta property="og:description" content="Niềng răng, implant, tẩy trắng, khám định kỳ cho cả nhà tại Đà Nẵng.">
+<meta name="color-scheme" content="light dark">
+<!--
+  VÍ DỤ / MOCKUP: "Nha khoa Sông Hàn" là phòng khám giả định. Tên bác sĩ, số giấy phép, số CCHN, giá, địa chỉ,
+  số điện thoại, lời kể bệnh nhân và khung giờ trống đều là nội dung ví dụ — thay bằng dữ liệu thật trước khi phát hành.
+  Hướng thiết kế: preset `clinical` (webapp-ui-design) — y tế: bình tĩnh, rõ ràng, đặt lịch theo bước.
+  Entity: lay.landing-page, ind.healthcare, ptn.section-hero, ptn.section-booking-widget, cmp.stepper, ptn.form-validation,
+  ptn.section-how-it-works, ptn.section-faq, ptn.section-cta-band, cmp.navbar, ptn.sticky-header, cmp.sticky-cta-bar,
+  cmp.before-after, cmp.footer. Self-contained: tokens.css + kit.css + kit.js + icons.svg được nhúng inline.
+-->
+<script>try{var t=localStorage.getItem("sh:theme");if(t)document.documentElement.setAttribute("data-theme",t)}catch(e){}</script>
+<style>
+/* ===== tokens/exports/clinical/tokens.css (inline) ===== */
+/* SINH TỰ ĐỘNG bởi `uid tokens export --to css` — đừng sửa tay. */
+:root {
+  --color-neutral-0: #ffffff;
+  --color-neutral-50: #f8fafc;
+  --color-neutral-100: #f1f5f9;
+  --color-neutral-200: #e2e8f0;
+  --color-neutral-300: #cbd5e1;
+  --color-neutral-400: #94a3b8;
+  --color-neutral-450: #8391a5;
+  --color-neutral-500: #64748b;
+  --color-neutral-550: #586577;
+  --color-neutral-600: #475569;
+  --color-neutral-700: #334155;
+  --color-neutral-800: #1e293b;
+  --color-neutral-900: #0f172a;
+  --color-neutral-950: #0b0d12;
+  --color-neutral-1000: #000000;
+  --color-blue-50: #eff6ff;
+  --color-blue-100: #dbeafe;
+  --color-blue-200: #bfdbfe;
+  --color-blue-300: #93c5fd;
+  --color-blue-400: #60a5fa;
+  --color-blue-500: #3b82f6;
+  --color-blue-600: #2563eb;
+  --color-blue-700: #1d4ed8;
+  --color-blue-800: #1e40af;
+  --color-blue-900: #1e3a8a;
+  --color-blue-950: #172554;
+  --color-green-50: #f0fdf4;
+  --color-green-100: #dcfce7;
+  --color-green-200: #bbf7d0;
+  --color-green-300: #86efac;
+  --color-green-400: #4ade80;
+  --color-green-500: #22c55e;
+  --color-green-600: #16a34a;
+  --color-green-700: #15803d;
+  --color-green-800: #166534;
+  --color-green-900: #14532d;
+  --color-green-950: #052e16;
+  --color-red-50: #fef2f2;
+  --color-red-100: #fee2e2;
+  --color-red-200: #fecaca;
+  --color-red-300: #fca5a5;
+  --color-red-400: #f87171;
+  --color-red-500: #ef4444;
+  --color-red-600: #dc2626;
+  --color-red-700: #b91c1c;
+  --color-red-800: #991b1b;
+  --color-red-900: #7f1d1d;
+  --color-red-950: #450a0a;
+  --color-amber-50: #fffbeb;
+  --color-amber-100: #fef3c7;
+  --color-amber-200: #fde68a;
+  --color-amber-300: #fcd34d;
+  --color-amber-400: #fbbf24;
+  --color-amber-500: #f59e0b;
+  --color-amber-600: #d97706;
+  --color-amber-700: #b45309;
+  --color-amber-800: #92400e;
+  --color-amber-900: #78350f;
+  --color-amber-950: #451a03;
+  --color-violet-50: #f5f3ff;
+  --color-violet-100: #ede9fe;
+  --color-violet-200: #ddd6fe;
+  --color-violet-300: #c4b5fd;
+  --color-violet-400: #a78bfa;
+  --color-violet-500: #8b5cf6;
+  --color-violet-600: #7c3aed;
+  --color-violet-700: #6d28d9;
+  --color-violet-800: #5b21b6;
+  --color-violet-900: #4c1d95;
+  --color-violet-950: #2e1065;
+  --color-teal-50: #f0fdfa;
+  --color-teal-100: #ccfbf1;
+  --color-teal-200: #99f6e4;
+  --color-teal-300: #5eead4;
+  --color-teal-400: #2dd4bf;
+  --color-teal-500: #14b8a6;
+  --color-teal-600: #0d9488;
+  --color-teal-700: #0f766e;
+  --color-teal-800: #115e59;
+  --color-teal-900: #134e4a;
+  --color-teal-950: #042f2e;
+  --color-pink-50: #fdf2f8;
+  --color-pink-100: #fce7f3;
+  --color-pink-200: #fbcfe8;
+  --color-pink-300: #f9a8d4;
+  --color-pink-400: #f472b6;
+  --color-pink-500: #ec4899;
+  --color-pink-600: #db2777;
+  --color-pink-700: #be185d;
+  --color-pink-800: #9d174d;
+  --color-pink-900: #831843;
+  --color-pink-950: #500724;
+  --color-lime-50: #f7fee7;
+  --color-lime-100: #ecfccb;
+  --color-lime-200: #d9f99d;
+  --color-lime-300: #bef264;
+  --color-lime-400: #a3e635;
+  --color-lime-500: #84cc16;
+  --color-lime-600: #65a30d;
+  --color-lime-700: #4d7c0f;
+  --color-lime-800: #3f6212;
+  --color-lime-900: #365314;
+  --color-lime-950: #1a2e05;
+  --color-bg-default: #f6fafa;
+  --color-bg-subtle: #edf4f4;
+  --color-bg-inverse: #0f2a2e;
+  --color-surface-default: #ffffff;
+  --color-surface-raised: #ffffff;
+  --color-surface-sunken: #ebf3f3;
+  --color-surface-overlay: #ffffff;
+  --color-text-default: #0f2a2e;
+  --color-text-muted: #44605f;
+  --color-text-subtle: #4f6a69;
+  --color-text-link: #0b6e68;
+  --color-text-inverse: #f6fafa;
+  --color-border-subtle: #e2eded;
+  --color-border-default: #d5e4e3;
+  --color-border-strong: #6d8a89;
+  --color-action-primary: #0b6e68;
+  --color-action-primary-hover: #085853;
+  --color-action-on-primary: #ffffff;
+  --color-action-secondary: #e6f0ef;
+  --color-action-on-secondary: #0f2a2e;
+  --color-action-danger: #dc2626;
+  --color-action-on-danger: #ffffff;
+  --color-status-success: #16a34a;
+  --color-status-success-bg: #f0fdf4;
+  --color-status-success-text: #166534;
+  --color-status-warning: #d97706;
+  --color-status-warning-bg: #fffbeb;
+  --color-status-warning-text: #92400e;
+  --color-status-danger: #dc2626;
+  --color-status-danger-bg: #fef2f2;
+  --color-status-danger-text: #991b1b;
+  --color-status-info: #2563eb;
+  --color-status-info-bg: #eff6ff;
+  --color-status-info-text: #1e40af;
+  --color-focus-ring: #0b6e68;
+  --color-overlay-scrim: #0f172a99;
+  --color-data-1: #2563eb;
+  --color-data-2: #0d9488;
+  --color-data-3: #d97706;
+  --color-data-4: #db2777;
+  --color-data-5: #7c3aed;
+  --color-data-6: #4d7c0f;
+  --motion-duration-instant: 50ms;
+  --motion-duration-fast: 120ms;
+  --motion-duration-base: 200ms;
+  --motion-duration-moderate: 300ms;
+  --motion-duration-slow: 450ms;
+  --motion-duration-slower: 700ms;
+  --motion-duration-reveal: 800ms;
+  --motion-easing-standard: cubic-bezier(0.2, 0, 0, 1);
+  --motion-easing-decelerate: cubic-bezier(0, 0, 0.2, 1);
+  --motion-easing-accelerate: cubic-bezier(0.4, 0, 1, 1);
+  --motion-easing-emphasized-decelerate: cubic-bezier(0.05, 0.7, 0.1, 1);
+  --motion-easing-emphasized-accelerate: cubic-bezier(0.3, 0, 0.8, 0.15);
+  --motion-easing-expo-out: cubic-bezier(0.16, 1, 0.3, 1);
+  --motion-easing-back-out: cubic-bezier(0.34, 1.56, 0.64, 1);
+  --motion-easing-linear: cubic-bezier(0, 0, 1, 1);
+  --motion-distance-sm: 8px;
+  --motion-distance-md: 24px;
+  --motion-distance-lg: 64px;
+  --motion-stagger-base: 60ms;
+  --space-px: 1px;
+  --space-0: 0px;
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-5: 20px;
+  --space-6: 24px;
+  --space-8: 32px;
+  --space-10: 40px;
+  --space-12: 48px;
+  --space-16: 64px;
+  --space-20: 80px;
+  --space-24: 96px;
+  --space-32: 128px;
+  --space-section: clamp(64px, 10vw, 160px);
+  --space-gutter: clamp(16px, 4vw, 48px);
+  --radius-none: 0px;
+  --radius-xs: 2px;
+  --radius-sm: 6px;
+  --radius-md: 10px;
+  --radius-lg: 14px;
+  --radius-xl: 20px;
+  --radius-2xl: 24px;
+  --radius-pill: 9999px;
+  --size-target-min: 24px;
+  --size-target-touch: 44px;
+  --size-target-touch-android: 48px;
+  --size-control-sm: 32px;
+  --size-control-md: 40px;
+  --size-control-lg: 48px;
+  --size-icon-sm: 16px;
+  --size-icon-md: 20px;
+  --size-icon-lg: 24px;
+  --size-container-sm: 640px;
+  --size-container-md: 960px;
+  --size-container-lg: 1200px;
+  --size-container-xl: 1440px;
+  --size-sidebar-collapsed: 64px;
+  --size-sidebar-expanded: 256px;
+  --border-width-thin: 1px;
+  --border-width-thick: 2px;
+  --border-width-heavy: 3px;
+  --border-focus-width: 2px;
+  --border-focus-offset: 2px;
+  --breakpoint-sm: 600px;
+  --breakpoint-md: 840px;
+  --breakpoint-lg: 1200px;
+  --breakpoint-xl: 1600px;
+  --shadow-1: 0px 1px 2px 0px #0f172a1f;
+  --shadow-2: 0px 4px 12px -2px #0f172a24;
+  --shadow-3: 0px 12px 32px -8px #0f172a33;
+  --shadow-4: 0px 24px 64px -12px #0f172a40;
+  --font-family-sans: Inter, "Be Vietnam Pro", "Segoe UI", system-ui, -apple-system, Roboto, sans-serif;
+  --font-family-display: "Inter Tight", "Be Vietnam Pro", Inter, system-ui, sans-serif;
+  --font-family-serif: "Source Serif 4", "Noto Serif", Georgia, serif;
+  --font-family-mono: "JetBrains Mono", "Geist Mono", ui-monospace, Consolas, monospace;
+  --font-size-xs: 12px;
+  --font-size-sm: 14px;
+  --font-size-md: 16px;
+  --font-size-lg: 18px;
+  --font-size-xl: 20px;
+  --font-size-2xl: 24px;
+  --font-size-3xl: 30px;
+  --font-size-4xl: 36px;
+  --font-size-5xl: 48px;
+  --font-size-6xl: 60px;
+  --font-size-7xl: 72px;
+  --font-size-display: clamp(40px, 7vw, 96px);
+  --font-weight-regular: 400;
+  --font-weight-medium: 500;
+  --font-weight-semibold: 600;
+  --font-weight-bold: 700;
+  --font-line-height-tight: 1.1;
+  --font-line-height-snug: 1.3;
+  --font-line-height-normal: 1.5;
+  --font-line-height-relaxed: 1.65;
+  --font-line-height-vietnamese: 1.6;
+  --font-tracking-display: -0.04em;
+  --font-tracking-tight: -0.02em;
+  --font-tracking-normal: 0em;
+  --font-tracking-label: 0.08em;
+  --button-primary-bg: #0b6e68;
+  --button-primary-bg-hover: #085853;
+  --button-primary-fg: #ffffff;
+  --button-secondary-bg: #e6f0ef;
+  --button-secondary-fg: #0f2a2e;
+  --button-radius: 10px;
+  --button-height: 40px;
+  --button-padding-x: 16px;
+  --input-bg: #ffffff;
+  --input-border: #6d8a89;
+  --input-radius: 10px;
+  --input-height: 40px;
+  --card-bg: #ffffff;
+  --card-border: #e2eded;
+  --card-radius: 14px;
+  --card-padding: 24px;
+  --card-shadow: 0px 1px 2px 0px #0f172a1f;
+  --focus-ring: #0b6e68;
+  --focus-width: 2px;
+  --focus-offset: 2px;
+  --dialog-bg: #ffffff;
+  --dialog-radius: 20px;
+  --dialog-scrim: #0f172a99;
+  --tab-bar-height: 56px;
+  --tab-bar-bg: #ffffff;
+  --tab-bar-active: #0b6e68;
+}
+
+[data-theme="dark"] {
+  --color-bg-default: #0b1716;
+  --color-bg-subtle: #0f1d1c;
+  --color-bg-inverse: #e8f3f2;
+  --color-surface-default: #10201f;
+  --color-surface-raised: #152a28;
+  --color-surface-sunken: #071110;
+  --color-surface-overlay: #152a28;
+  --color-text-default: #e8f3f2;
+  --color-text-muted: #a6c0be;
+  --color-text-subtle: #8eaaa8;
+  --color-text-link: #7fe0d7;
+  --color-text-inverse: #0b1716;
+  --color-border-subtle: #1b3331;
+  --color-border-default: #24403e;
+  --color-border-strong: #5f807e;
+  --color-action-primary: #4fd1c5;
+  --color-action-primary-hover: #7fe0d7;
+  --color-action-on-primary: #0b1716;
+  --color-action-secondary: #1b3331;
+  --color-action-on-secondary: #e8f3f2;
+  --color-action-danger: #f87171;
+  --color-action-on-danger: #0b0d12;
+  --color-status-success: #4ade80;
+  --color-status-success-bg: #052e16;
+  --color-status-success-text: #86efac;
+  --color-status-warning: #fbbf24;
+  --color-status-warning-bg: #451a03;
+  --color-status-warning-text: #fde68a;
+  --color-status-danger: #f87171;
+  --color-status-danger-bg: #450a0a;
+  --color-status-danger-text: #fca5a5;
+  --color-status-info: #60a5fa;
+  --color-status-info-bg: #172554;
+  --color-status-info-text: #93c5fd;
+  --color-focus-ring: #4fd1c5;
+  --color-overlay-scrim: #000000b3;
+  --color-data-1: #60a5fa;
+  --color-data-2: #2dd4bf;
+  --color-data-3: #fbbf24;
+  --color-data-4: #f472b6;
+  --color-data-5: #a78bfa;
+  --color-data-6: #a3e635;
+  --button-primary-bg: #4fd1c5;
+  --button-primary-bg-hover: #7fe0d7;
+  --button-primary-fg: #0b1716;
+  --button-secondary-bg: #1b3331;
+  --button-secondary-fg: #e8f3f2;
+  --input-bg: #10201f;
+  --input-border: #5f807e;
+  --card-bg: #152a28;
+  --card-border: #1b3331;
+  --focus-ring: #4fd1c5;
+  --dialog-bg: #152a28;
+  --dialog-scrim: #000000b3;
+  --tab-bar-bg: #10201f;
+  --tab-bar-active: #4fd1c5;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme]) {
+    --color-bg-default: #0b1716;
+    --color-bg-subtle: #0f1d1c;
+    --color-bg-inverse: #e8f3f2;
+    --color-surface-default: #10201f;
+    --color-surface-raised: #152a28;
+    --color-surface-sunken: #071110;
+    --color-surface-overlay: #152a28;
+    --color-text-default: #e8f3f2;
+    --color-text-muted: #a6c0be;
+    --color-text-subtle: #8eaaa8;
+    --color-text-link: #7fe0d7;
+    --color-text-inverse: #0b1716;
+    --color-border-subtle: #1b3331;
+    --color-border-default: #24403e;
+    --color-border-strong: #5f807e;
+    --color-action-primary: #4fd1c5;
+    --color-action-primary-hover: #7fe0d7;
+    --color-action-on-primary: #0b1716;
+    --color-action-secondary: #1b3331;
+    --color-action-on-secondary: #e8f3f2;
+    --color-action-danger: #f87171;
+    --color-action-on-danger: #0b0d12;
+    --color-status-success: #4ade80;
+    --color-status-success-bg: #052e16;
+    --color-status-success-text: #86efac;
+    --color-status-warning: #fbbf24;
+    --color-status-warning-bg: #451a03;
+    --color-status-warning-text: #fde68a;
+    --color-status-danger: #f87171;
+    --color-status-danger-bg: #450a0a;
+    --color-status-danger-text: #fca5a5;
+    --color-status-info: #60a5fa;
+    --color-status-info-bg: #172554;
+    --color-status-info-text: #93c5fd;
+    --color-focus-ring: #4fd1c5;
+    --color-overlay-scrim: #000000b3;
+    --color-data-1: #60a5fa;
+    --color-data-2: #2dd4bf;
+    --color-data-3: #fbbf24;
+    --color-data-4: #f472b6;
+    --color-data-5: #a78bfa;
+    --color-data-6: #a3e635;
+    --button-primary-bg: #4fd1c5;
+    --button-primary-bg-hover: #7fe0d7;
+    --button-primary-fg: #0b1716;
+    --button-secondary-bg: #1b3331;
+    --button-secondary-fg: #e8f3f2;
+    --input-bg: #10201f;
+    --input-border: #5f807e;
+    --card-bg: #152a28;
+    --card-border: #1b3331;
+    --focus-ring: #4fd1c5;
+    --dialog-bg: #152a28;
+    --dialog-scrim: #000000b3;
+    --tab-bar-bg: #10201f;
+    --tab-bar-active: #4fd1c5;
+  }
+}
+
+[data-theme="high-contrast"] {
+  --color-action-danger: #a00000;
+  --color-status-success: #006400;
+  --color-status-success-bg: #ffffff;
+  --color-status-success-text: #004000;
+  --color-status-warning: #7a4a00;
+  --color-status-warning-bg: #ffffff;
+  --color-status-warning-text: #4d2e00;
+  --color-status-danger: #a00000;
+  --color-status-danger-bg: #ffffff;
+  --color-status-danger-text: #6b0000;
+  --color-status-info: #0033aa;
+  --color-status-info-bg: #ffffff;
+  --color-status-info-text: #001f66;
+  --color-overlay-scrim: #000000cc;
+  --color-data-1: #0033aa;
+  --color-data-2: #005f5f;
+  --color-data-3: #7a4a00;
+  --color-data-4: #a0005a;
+  --color-data-5: #4b0082;
+  --color-data-6: #3d5c00;
+  --dialog-scrim: #000000cc;
+}
+
+@media (prefers-contrast: more) {
+  :root:not([data-theme]) {
+    --color-action-danger: #a00000;
+    --color-status-success: #006400;
+    --color-status-success-bg: #ffffff;
+    --color-status-success-text: #004000;
+    --color-status-warning: #7a4a00;
+    --color-status-warning-bg: #ffffff;
+    --color-status-warning-text: #4d2e00;
+    --color-status-danger: #a00000;
+    --color-status-danger-bg: #ffffff;
+    --color-status-danger-text: #6b0000;
+    --color-status-info: #0033aa;
+    --color-status-info-bg: #ffffff;
+    --color-status-info-text: #001f66;
+    --color-overlay-scrim: #000000cc;
+    --color-data-1: #0033aa;
+    --color-data-2: #005f5f;
+    --color-data-3: #7a4a00;
+    --color-data-4: #a0005a;
+    --color-data-5: #4b0082;
+    --color-data-6: #3d5c00;
+    --dialog-scrim: #000000cc;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  :root {
+    --motion-duration-instant: 0ms;
+    --motion-duration-fast: 0ms;
+    --motion-duration-base: 0ms;
+    --motion-duration-moderate: 0ms;
+    --motion-duration-slow: 0ms;
+    --motion-duration-slower: 0ms;
+    --motion-duration-reveal: 0ms;
+    --motion-stagger-base: 0ms;
+  }
+}
+
+/* ===== skill/kit/kit.css (inline) ===== */
+/* webapp-ui-design kit — component CSS chỉ dùng token (tokens/exports/<preset>/tokens.css).
+   MIT. Không chứa màu/khoảng cách viết cứng ngoài token (trừ alpha của bóng/scrim có sẵn trong token).
+   Prefix: .ui-  ·  Trạng thái: [aria-*], :focus-visible, [data-state]  ·  Reduced motion ở cuối file. */
+
+/* ---------- 0. Nền ---------- */
+.ui-root, .ui-root *, .ui-root *::before, .ui-root *::after { box-sizing: border-box; }
+.ui-root { font-family: var(--font-family-sans); font-size: var(--font-size-md); line-height: var(--font-line-height-vietnamese);
+  color: var(--color-text-default); background: var(--color-bg-default); -webkit-font-smoothing: antialiased; }
+:where(.ui-root a) { color: var(--color-text-link); }
+:where(.ui-root small) { font-size: var(--font-size-xs); }
+.ui-root :focus-visible { outline: var(--focus-width) solid var(--color-focus-ring); outline-offset: var(--focus-offset); }
+.ui-container { width: min(100% - 2 * var(--space-gutter), var(--size-container-xl)); margin-inline: auto; }
+.ui-sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+.ui-skip { position: absolute; left: var(--space-4); top: calc(-1 * var(--space-16)); z-index: 100; padding: var(--space-2) var(--space-4);
+  background: var(--color-surface-raised); border-radius: var(--radius-md); box-shadow: var(--shadow-3); }
+.ui-skip:focus { top: var(--space-4); }
+.ui-icon { width: var(--size-icon-md); height: var(--size-icon-md); flex: none; fill: none; stroke: currentColor; stroke-width: 1.75; stroke-linecap: round; stroke-linejoin: round; }
+.ui-icon--sm { width: var(--size-icon-sm); height: var(--size-icon-sm); }
+html { scroll-padding-top: calc(var(--ui-header-h, 64px) + var(--space-4)); }
+
+/* ---------- 1. Nút ---------- */
+.ui-btn { --_bg: var(--color-action-secondary); --_fg: var(--color-action-on-secondary); --_bd: transparent;
+  display: inline-flex; align-items: center; justify-content: center; gap: var(--space-2);
+  min-height: var(--size-control-md); padding: 0 var(--space-4); border: var(--border-width-thin) solid var(--_bd);
+  border-radius: var(--radius-md); background: var(--_bg); color: var(--_fg); font: inherit; font-weight: var(--font-weight-semibold);
+  font-size: var(--font-size-sm); line-height: 1.2; text-decoration: none; cursor: pointer; user-select: none; position: relative;
+  transition: background-color var(--motion-duration-fast) var(--motion-easing-standard), transform var(--motion-duration-fast) var(--motion-easing-standard),
+    box-shadow var(--motion-duration-fast) var(--motion-easing-standard), border-color var(--motion-duration-fast) var(--motion-easing-standard); }
+.ui-btn:active { transform: scale(0.98); }
+.ui-btn[disabled], .ui-btn[aria-disabled="true"] { opacity: 0.55; cursor: not-allowed; transform: none; }
+.ui-btn[aria-busy="true"] { color: transparent; pointer-events: none; }
+.ui-btn[aria-busy="true"]::after { content: ""; position: absolute; width: var(--size-icon-sm); height: var(--size-icon-sm); border-radius: var(--radius-pill);
+  border: 2px solid var(--_fg); border-right-color: transparent; animation: ui-spin 0.8s linear infinite; }
+.ui-btn--sm { min-height: var(--size-control-sm); padding: 0 var(--space-3); }
+.ui-btn--lg { min-height: var(--size-control-lg); padding: 0 var(--space-6); font-size: var(--font-size-md); }
+.ui-btn--primary { --_bg: var(--color-action-primary); --_fg: var(--color-action-on-primary); }
+.ui-btn--primary:hover { --_bg: var(--color-action-primary-hover); }
+.ui-btn--tonal { --_bg: var(--color-status-info-bg); --_fg: var(--color-status-info-text); }
+.ui-btn--outline { --_bg: transparent; --_fg: var(--color-text-default); --_bd: var(--color-border-strong); }
+.ui-btn--outline:hover, .ui-btn--ghost:hover { --_bg: var(--color-bg-subtle); }
+.ui-btn--ghost { --_bg: transparent; --_fg: var(--color-text-default); }
+.ui-btn--danger { --_bg: var(--color-action-danger); --_fg: var(--color-action-on-danger); }
+.ui-btn--link { --_bg: transparent; --_fg: var(--color-text-link); padding-inline: var(--space-1); text-decoration: underline; text-underline-offset: 0.2em; }
+.ui-btn--pill { border-radius: var(--radius-pill); }
+.ui-btn--icon { padding: 0; width: var(--size-control-md); }
+/* mũi tên trượt */
+.ui-btn--arrow .ui-icon { transition: transform var(--motion-duration-base) var(--motion-easing-expo-out); }
+.ui-btn--arrow:hover .ui-icon { transform: translateX(var(--space-1)); }
+/* nút 3D lún xuống (giáo dục, game nhẹ) */
+.ui-btn--pressable { --_edge: var(--color-action-primary-hover); border-radius: var(--radius-lg); box-shadow: 0 var(--space-1) 0 var(--_edge); margin-bottom: var(--space-1); }
+.ui-btn--pressable:active { transform: translateY(var(--space-1)); box-shadow: 0 0 0 var(--_edge); }
+/* balloon: phồng mềm + nén lò xo khi nhấn */
+.ui-btn--balloon { --_bg: var(--color-action-primary); --_fg: var(--color-action-on-primary); border-radius: var(--radius-pill);
+  min-height: var(--size-control-lg); padding: 0 var(--space-8);
+  background: radial-gradient(120% 140% at 30% 20%, color-mix(in oklab, var(--_bg) 70%, white) 0%, var(--_bg) 55%, color-mix(in oklab, var(--_bg) 80%, black) 100%);
+  box-shadow: inset 0 calc(-1 * var(--space-1)) var(--space-3) color-mix(in oklab, var(--_bg) 70%, black), inset 0 var(--space-1) var(--space-2) color-mix(in oklab, white 45%, transparent), var(--shadow-2); }
+.ui-btn--balloon::before { content: ""; position: absolute; left: 18%; top: 14%; width: 22%; height: 28%; border-radius: var(--radius-pill);
+  background: color-mix(in oklab, white 55%, transparent); filter: blur(2px); pointer-events: none; }
+.ui-btn--balloon:hover { transform: scale(1.03); }
+.ui-btn--balloon:active { animation: ui-squish var(--motion-duration-slow) var(--motion-easing-back-out); }
+/* brutal */
+.ui-btn--brutal { --_bg: var(--color-action-primary); --_fg: var(--color-action-on-primary); border: var(--border-width-thick) solid var(--color-text-default);
+  border-radius: var(--radius-none); box-shadow: var(--space-1) var(--space-1) 0 var(--color-text-default); }
+.ui-btn--brutal:active { transform: translate(var(--space-1), var(--space-1)); box-shadow: none; }
+/* sheen: vệt sáng quét 1 lần khi hover */
+.ui-btn--sheen { overflow: hidden; }
+.ui-btn--sheen::after { content: ""; position: absolute; inset: 0; transform: translateX(-120%);
+  background: linear-gradient(100deg, transparent 30%, color-mix(in oklab, white 35%, transparent) 50%, transparent 70%); }
+.ui-btn--sheen:hover::after { transform: translateX(120%); transition: transform var(--motion-duration-slower) var(--motion-easing-standard); }
+/* magnetic: JS set --mx/--my */
+.ui-btn--magnetic { transform: translate(var(--mx, 0), var(--my, 0)); }
+/* gạch chân vẽ dần (luxe/editorial) */
+.ui-btn--underline { --_bg: transparent; --_fg: var(--color-text-default); padding-inline: 0; border-radius: 0;
+  background: linear-gradient(currentColor, currentColor) 0 100% / 0% var(--border-width-thin) no-repeat; text-transform: uppercase;
+  letter-spacing: var(--font-tracking-label); font-size: var(--font-size-xs); transition: background-size var(--motion-duration-moderate) var(--motion-easing-standard); }
+.ui-btn--underline, .ui-btn--underline:hover { background-size: 100% var(--border-width-thin); }
+.ui-btn--underline:hover { background-size: 0% var(--border-width-thin); background-position: 100% 100%; }
+/* nhóm + split */
+.ui-btn-group { display: inline-flex; }
+.ui-btn-group > .ui-btn:not(:first-child) { border-top-left-radius: 0; border-bottom-left-radius: 0; border-left: var(--border-width-thin) solid color-mix(in oklab, var(--_fg) 25%, transparent); }
+.ui-btn-group > .ui-btn:not(:last-child) { border-top-right-radius: 0; border-bottom-right-radius: 0; }
+
+/* ---------- 2. Chip ---------- */
+.ui-chip { display: inline-flex; align-items: center; gap: var(--space-1); min-height: var(--size-control-sm); padding: 0 var(--space-3);
+  border: var(--border-width-thin) solid var(--color-border-default); border-radius: var(--radius-pill); background: var(--color-surface-default);
+  color: var(--color-text-default); font: inherit; font-size: var(--font-size-sm); cursor: pointer; white-space: nowrap; flex: none; }
+.ui-chip[aria-pressed="true"] { background: var(--color-status-info-bg); border-color: var(--color-status-info); color: var(--color-status-info-text); }
+.ui-chip[aria-pressed="true"]::before { content: "✓"; font-weight: var(--font-weight-bold); }
+.ui-chips { display: flex; gap: var(--space-2); flex-wrap: wrap; }
+@media (max-width: 600px) { .ui-chips--scroll { flex-wrap: nowrap; overflow-x: auto; scroll-snap-type: x proximity; padding-bottom: var(--space-1); } }
+
+/* ---------- 3. Announcement bar ---------- */
+.ui-announce { display: flex; align-items: center; justify-content: center; gap: var(--space-3); min-height: var(--size-control-md);
+  padding: var(--space-1) var(--space-10); background: var(--color-bg-inverse); color: var(--color-text-inverse); font-size: var(--font-size-sm); position: relative; text-align: center; }
+.ui-announce a { color: inherit; font-weight: var(--font-weight-semibold); }
+.ui-announce__close { position: absolute; right: var(--space-2); background: none; border: 0; color: inherit; min-width: var(--size-target-min); min-height: var(--size-target-min); cursor: pointer; }
+.ui-announce[hidden] { display: none; }
+@media (max-width: 600px) { .ui-announce { padding-left: var(--space-4); justify-content: flex-start; text-align: left; } .ui-announce__meter { display: none; } }
+.ui-announce__meter { width: 120px; height: var(--space-1); background: color-mix(in oklab, var(--color-text-inverse) 25%, transparent); border-radius: var(--radius-pill); overflow: hidden; }
+.ui-announce__meter > i { display: block; height: 100%; width: var(--p, 50%); background: var(--color-text-inverse); }
+
+/* ---------- 4. Navbar + header dính ---------- */
+.ui-header { position: sticky; top: 0; z-index: 40; background: var(--color-surface-default); border-bottom: var(--border-width-thin) solid transparent;
+  transition: transform var(--motion-duration-moderate) var(--motion-easing-standard), border-color var(--motion-duration-base), box-shadow var(--motion-duration-base); }
+.ui-header[data-state~="scrolled"] { border-bottom-color: var(--color-border-subtle); box-shadow: var(--shadow-1); }
+.ui-header[data-state~="hidden"] { transform: translateY(-100%); }
+.ui-header--over-hero:not([data-state~="scrolled"]) { background: transparent; color: var(--color-text-inverse); }
+.ui-nav { display: flex; align-items: center; gap: var(--space-6); min-height: var(--ui-header-h, 64px); }
+.ui-nav__logo { font-weight: var(--font-weight-bold); font-size: var(--font-size-lg); color: inherit; text-decoration: none; display: inline-flex; align-items: center; gap: var(--space-2); }
+.ui-nav__links { display: flex; align-items: center; gap: var(--space-1); list-style: none; margin: 0; padding: 0; }
+.ui-nav__link { display: inline-flex; align-items: center; gap: var(--space-1); min-height: var(--size-control-md); padding: 0 var(--space-3);
+  border-radius: var(--radius-md); color: inherit; text-decoration: none; font: inherit; font-size: var(--font-size-sm); font-weight: var(--font-weight-medium); background: none; border: 0; cursor: pointer; }
+.ui-nav__link:hover { background: color-mix(in oklab, currentColor 8%, transparent); }
+.ui-nav__link[aria-current="page"] { text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 0.5em; }
+.ui-nav__link[aria-expanded] .ui-icon { transition: transform var(--motion-duration-fast); }
+.ui-nav__link[aria-expanded="true"] .ui-icon { transform: rotate(180deg); }
+.ui-nav__end { margin-left: auto; display: flex; align-items: center; gap: var(--space-2); }
+.ui-nav__toggle { display: none; }
+.ui-nav--centered { display: grid; grid-template-columns: 1fr auto 1fr; }
+.ui-nav--centered .ui-nav__logo { grid-column: 2; }
+.ui-nav--centered .ui-nav__end { grid-column: 3; }
+.ui-header--pill { background: transparent; padding-top: var(--space-3); }
+.ui-header--pill .ui-nav { background: var(--color-surface-raised); border: var(--border-width-thin) solid var(--color-border-subtle); border-radius: var(--radius-pill);
+  padding: 0 var(--space-2) 0 var(--space-5); box-shadow: var(--shadow-2); min-height: calc(var(--ui-header-h, 64px) - var(--space-2)); }
+.ui-utility { background: var(--color-bg-subtle); font-size: var(--font-size-xs); }
+.ui-utility .ui-container { display: flex; justify-content: flex-end; gap: var(--space-4); min-height: var(--size-control-sm); align-items: center; }
+.ui-utility a { color: var(--color-text-muted); display: inline-flex; align-items: center; min-height: var(--size-target-min); }
+/* mobile menu */
+.ui-mobile-menu { position: fixed; inset: 0; z-index: 60; background: var(--color-surface-default); padding: var(--space-4) var(--space-gutter) var(--space-8);
+  overflow-y: auto; overscroll-behavior: contain; display: grid; align-content: start; gap: var(--space-2); }
+.ui-mobile-menu[hidden] { display: none; }
+.ui-mobile-menu a { display: flex; align-items: center; min-height: var(--size-target-touch-android); font-size: var(--font-size-lg); color: inherit; text-decoration: none; border-bottom: var(--border-width-thin) solid var(--color-border-subtle); }
+.ui-mobile-menu h3 { margin: var(--space-6) 0 0; font-size: var(--font-size-xs); letter-spacing: var(--font-tracking-label); text-transform: uppercase; color: var(--color-text-muted); }
+@media (max-width: 960px) {
+  .ui-nav__links, .ui-nav__end .ui-hide-sm { display: none; }
+  .ui-nav__toggle { display: inline-flex; }
+  .ui-nav--centered { grid-template-columns: auto 1fr auto; }
+  .ui-nav--centered .ui-nav__logo { grid-column: 1; }
+}
+
+/* ---------- 5. Mega menu + dropdown ---------- */
+.ui-has-mega { position: static; }
+.ui-mega { position: absolute; left: 0; right: 0; top: 100%; background: var(--color-surface-overlay); color: var(--color-text-default);
+  border-top: var(--border-width-thin) solid var(--color-border-default); border-bottom: var(--border-width-thin) solid var(--color-border-default); box-shadow: var(--shadow-3); }
+.ui-mega[hidden] { display: none; }
+.ui-mega__inner { display: grid; grid-template-columns: repeat(3, 1fr) minmax(220px, 1.2fr); gap: var(--space-8); padding-block: var(--space-8); }
+.ui-mega h3 { margin: 0 0 var(--space-3); font-size: var(--font-size-xs); letter-spacing: var(--font-tracking-label); text-transform: uppercase; color: var(--color-text-muted); }
+.ui-mega ul { list-style: none; margin: 0; padding: 0; display: grid; gap: var(--space-1); }
+.ui-mega a { display: block; padding: var(--space-2) var(--space-2); margin-inline: calc(-1 * var(--space-2)); border-radius: var(--radius-sm); color: inherit; text-decoration: none; }
+.ui-mega a:hover { background: var(--color-bg-subtle); }
+.ui-mega a small { display: block; color: var(--color-text-muted); font-size: var(--font-size-xs); }
+.ui-mega__feature { background: var(--color-surface-sunken); border-radius: var(--radius-lg); padding: var(--space-5); display: grid; gap: var(--space-2); align-content: start; }
+.ui-menu { margin: 0; min-width: 220px; padding: var(--space-1); border: var(--border-width-thin) solid var(--color-border-default); border-radius: var(--radius-md);
+  background: var(--color-surface-overlay); color: var(--color-text-default); box-shadow: var(--shadow-3); }
+.ui-menu [role="menuitem"] { display: flex; align-items: center; gap: var(--space-2); width: 100%; min-height: var(--size-control-sm); padding: 0 var(--space-3);
+  border: 0; border-radius: var(--radius-sm); background: none; color: inherit; font: inherit; font-size: var(--font-size-sm); text-align: left; cursor: pointer; }
+.ui-menu [role="menuitem"]:hover, .ui-menu [role="menuitem"]:focus-visible { background: var(--color-bg-subtle); outline-offset: -2px; }
+.ui-menu [role="menuitem"] kbd { margin-left: auto; font-family: var(--font-family-mono); font-size: var(--font-size-xs); color: var(--color-text-muted); }
+.ui-menu [role="menuitem"].is-danger { color: var(--color-status-danger-text); }
+.ui-menu hr { border: 0; border-top: var(--border-width-thin) solid var(--color-border-subtle); margin: var(--space-1) 0; }
+.ui-menu[popover] { inset: unset; position: fixed; }
+
+/* ---------- 6. Overlay: dialog, sheet, drawer, lightbox ---------- */
+.ui-dialog { border: 0; padding: 0; border-radius: var(--dialog-radius); background: var(--dialog-bg); color: var(--color-text-default);
+  width: min(100% - 2 * var(--space-4), 480px); box-shadow: var(--shadow-4); overscroll-behavior: contain; }
+.ui-dialog::backdrop { background: var(--dialog-scrim); overscroll-behavior: contain; }
+.ui-dialog[open] { animation: ui-pop var(--motion-duration-moderate) var(--motion-easing-emphasized-decelerate); }
+.ui-dialog__body { padding: var(--space-6); display: grid; gap: var(--space-3); }
+.ui-dialog__body h2 { margin: 0; font-size: var(--font-size-xl); line-height: var(--font-line-height-snug); }
+.ui-dialog__actions { display: flex; justify-content: flex-end; gap: var(--space-2); padding: var(--space-4) var(--space-6); border-top: var(--border-width-thin) solid var(--color-border-subtle); }
+.ui-dialog__close { position: absolute; top: var(--space-2); right: var(--space-2); }
+.ui-dialog--sheet { margin: auto auto 0; width: 100%; max-width: 640px; border-radius: var(--radius-xl) var(--radius-xl) 0 0; padding-bottom: env(safe-area-inset-bottom); }
+.ui-dialog--sheet[open] { animation: ui-up var(--motion-duration-moderate) var(--motion-easing-emphasized-decelerate); }
+.ui-dialog--sheet::before { content: ""; display: block; width: 36px; height: var(--space-1); border-radius: var(--radius-pill); background: var(--color-border-strong); margin: var(--space-2) auto 0; }
+.ui-dialog--drawer { margin: 0 0 0 auto; height: 100dvh; max-height: none; width: min(100%, 420px); border-radius: 0; }
+.ui-dialog--drawer[open] { animation: ui-left var(--motion-duration-moderate) var(--motion-easing-emphasized-decelerate); }
+.ui-dialog--drawer .ui-dialog__body { height: 100%; align-content: start; overflow-y: auto; }
+.ui-lightbox { width: 100vw; height: 100dvh; max-width: none; max-height: none; margin: 0; border-radius: 0; background: transparent; color: var(--color-text-inverse); }
+.ui-lightbox::backdrop { background: color-mix(in oklab, var(--color-bg-inverse) 94%, transparent); }
+.ui-lightbox__stage { height: 100%; display: grid; grid-template-rows: auto 1fr auto; padding: var(--space-4); gap: var(--space-3); }
+.ui-lightbox__top { display: flex; justify-content: space-between; align-items: center; }
+.ui-lightbox__img { display: grid; place-items: center; min-height: 0; }
+.ui-lightbox__img > * { max-width: 100%; max-height: 100%; border-radius: var(--radius-md); }
+.ui-lightbox__nav { display: flex; justify-content: center; gap: var(--space-2); }
+.ui-lightbox .ui-btn { --_bg: color-mix(in oklab, var(--color-text-inverse) 14%, transparent); --_fg: var(--color-text-inverse); }
+
+/* ---------- 7. Popup marketing: teaser, lead popup, slide-in, cookie, toast ---------- */
+.ui-teaser { position: fixed; left: 0; bottom: var(--space-24); z-index: 30; writing-mode: vertical-rl; transform: rotate(180deg);
+  padding: var(--space-4) var(--space-2); border: 0; border-radius: 0 var(--radius-md) var(--radius-md) 0; background: var(--color-action-primary);
+  color: var(--color-action-on-primary); font: inherit; font-size: var(--font-size-sm); font-weight: var(--font-weight-semibold); cursor: pointer; box-shadow: var(--shadow-2); }
+.ui-teaser[hidden] { display: none; }
+.ui-lead { width: min(100% - 2 * var(--space-4), 720px); grid-template-columns: 1fr 1fr; overflow: hidden; }
+.ui-lead[open] { display: grid; }
+.ui-lead__art { background: var(--color-surface-sunken); display: grid; place-items: center; padding: var(--space-6); }
+.ui-lead__step[hidden] { display: none; }
+.ui-lead .ui-chips { margin-top: var(--space-2); }
+.ui-code { display: flex; align-items: center; justify-content: space-between; gap: var(--space-2); padding: var(--space-2) var(--space-2) var(--space-2) var(--space-4);
+  border: var(--border-width-thin) dashed var(--color-border-strong); border-radius: var(--radius-md); font-family: var(--font-family-mono); font-weight: var(--font-weight-bold); letter-spacing: 0.08em; }
+@media (max-width: 640px) { .ui-lead { grid-template-columns: 1fr; } .ui-lead__art { display: none; } }
+.ui-slidein { position: fixed; right: var(--space-4); bottom: var(--space-4); z-index: 50; width: min(100% - 2 * var(--space-4), 360px); margin: 0; inset: auto var(--space-4) var(--space-4) auto;
+  padding: var(--space-5); border: var(--border-width-thin) solid var(--color-border-default); border-radius: var(--radius-lg);
+  background: var(--color-surface-raised); color: var(--color-text-default); box-shadow: var(--shadow-3); gap: var(--space-2); }
+.ui-slidein:popover-open { display: grid; }
+.ui-slidein:popover-open { animation: ui-up var(--motion-duration-moderate) var(--motion-easing-emphasized-decelerate); }
+.ui-slidein h3 { margin: 0; font-size: var(--font-size-md); padding-right: var(--space-8); }
+.ui-slidein .ui-dialog__close { top: var(--space-1); right: var(--space-1); }
+.ui-cookie { position: fixed; left: var(--space-4); right: var(--space-4); bottom: var(--space-4); z-index: 70; margin-inline: auto; max-width: 880px;
+  display: grid; grid-template-columns: 1fr auto; gap: var(--space-4); align-items: center; padding: var(--space-5);
+  background: var(--color-surface-raised); color: var(--color-text-default); border: var(--border-width-thin) solid var(--color-border-default); border-radius: var(--radius-lg); box-shadow: var(--shadow-4); }
+.ui-cookie[hidden] { display: none; }
+.ui-cookie p { margin: 0; font-size: var(--font-size-sm); }
+.ui-cookie__actions { display: flex; gap: var(--space-2); flex-wrap: wrap; }
+@media (max-width: 720px) { .ui-cookie { grid-template-columns: 1fr; } .ui-cookie__actions > * { flex: 1; } }
+.ui-toasts { position: fixed; z-index: 80; right: var(--space-4); bottom: var(--space-4); display: grid; gap: var(--space-2); width: min(100% - 2 * var(--space-4), 380px); margin: 0; inset: auto var(--space-4) var(--space-4) auto; border: 0; padding: 0; background: none; overflow: visible; }
+.ui-toast { display: flex; align-items: center; gap: var(--space-3); padding: var(--space-3) var(--space-3) var(--space-3) var(--space-4); border-radius: var(--radius-md);
+  background: var(--color-bg-inverse); color: var(--color-text-inverse); box-shadow: var(--shadow-3); font-size: var(--font-size-sm); animation: ui-up var(--motion-duration-moderate) var(--motion-easing-emphasized-decelerate); }
+.ui-toast .ui-btn { --_bg: transparent; --_fg: var(--color-text-inverse); margin-left: auto; text-decoration: underline; }
+
+/* ---------- 8. Sticky CTA bar, back-to-top, coachmark ---------- */
+.ui-cta-bar { position: fixed; left: 0; right: 0; bottom: 0; z-index: 35; display: none; gap: var(--space-2); align-items: center;
+  padding: var(--space-3) var(--space-4) calc(var(--space-3) + env(safe-area-inset-bottom)); background: var(--color-surface-raised);
+  border-top: var(--border-width-thin) solid var(--color-border-default); box-shadow: var(--shadow-3); }
+.ui-cta-bar > .ui-btn { flex: 1; min-height: var(--size-target-touch-android); }
+.ui-cta-bar__price { font-weight: var(--font-weight-bold); font-variant-numeric: tabular-nums; }
+@media (max-width: 720px) { .ui-cta-bar[data-state="visible"] { display: flex; } body:has(.ui-cta-bar[data-state="visible"]) { padding-bottom: calc(var(--size-target-touch-android) + var(--space-8)); } }
+.ui-top { position: fixed; right: var(--space-4); bottom: var(--space-4); z-index: 30; opacity: 0; pointer-events: none; transition: opacity var(--motion-duration-base); }
+.ui-top[data-state="visible"] { opacity: 1; pointer-events: auto; }
+.ui-coach { position: fixed; inset: unset; margin: 0; max-width: 280px; padding: var(--space-4); border: 0; border-radius: var(--radius-md);
+  background: var(--color-bg-inverse); color: var(--color-text-inverse); box-shadow: var(--shadow-3); font-size: var(--font-size-sm); }
+.ui-coach p { margin: 0 0 var(--space-3); }
+.ui-coach footer { display: flex; justify-content: space-between; align-items: center; color: color-mix(in oklab, var(--color-text-inverse) 75%, transparent); font-size: var(--font-size-xs); }
+.ui-coach .ui-btn { --_bg: var(--color-text-inverse); --_fg: var(--color-bg-inverse); }
+.ui-beacon { position: relative; }
+.ui-beacon::after { content: ""; position: absolute; top: calc(-1 * var(--space-1)); right: calc(-1 * var(--space-1)); width: var(--space-3); height: var(--space-3);
+  border-radius: var(--radius-pill); background: var(--color-action-primary); box-shadow: 0 0 0 0 var(--color-action-primary); animation: ui-ping 1.8s var(--motion-easing-standard) infinite; }
+
+/* ---------- 9. Stepper ---------- */
+.ui-stepper { display: flex; list-style: none; margin: 0; padding: 0; counter-reset: s; gap: var(--space-2); }
+.ui-stepper li { flex: 1; display: grid; gap: var(--space-2); counter-increment: s; font-size: var(--font-size-sm); color: var(--color-text-muted); }
+.ui-stepper li::before { content: counter(s); display: grid; place-items: center; width: var(--space-8); height: var(--space-8); border-radius: var(--radius-pill);
+  border: var(--border-width-thick) solid var(--color-border-default); font-weight: var(--font-weight-semibold); background: var(--color-surface-default); }
+.ui-stepper li[data-state="complete"]::before { content: "✓"; background: var(--color-status-success); border-color: var(--color-status-success); color: var(--color-action-on-primary); }
+.ui-stepper li[aria-current="step"] { color: var(--color-text-default); font-weight: var(--font-weight-semibold); }
+.ui-stepper li[aria-current="step"]::before { border-color: var(--color-action-primary); color: var(--color-action-primary); }
+.ui-stepper-compact { display: none; font-size: var(--font-size-sm); color: var(--color-text-muted); }
+@media (max-width: 600px) { .ui-stepper { display: none; } .ui-stepper-compact { display: block; } }
+
+/* ---------- 10. Footer ---------- */
+.ui-footer { background: var(--color-bg-subtle); color: var(--color-text-default); padding-block: var(--space-16) var(--space-8); border-top: var(--border-width-thin) solid var(--color-border-subtle); }
+.ui-footer__grid { display: grid; grid-template-columns: 1.4fr repeat(4, 1fr); gap: var(--space-8); }
+.ui-footer h3 { font-size: var(--font-size-sm); margin: 0 0 var(--space-3); font-family: var(--font-family-sans); font-weight: var(--font-weight-semibold); }
+.ui-footer ul { list-style: none; margin: 0; padding: 0; display: grid; gap: var(--space-1); }
+.ui-footer a { color: var(--color-text-muted); text-decoration: none; font-size: var(--font-size-sm); display: inline-flex; align-items: center; min-height: var(--size-target-min); }
+.ui-footer a:hover { color: var(--color-text-default); text-decoration: underline; }
+.ui-footer__legal { margin-top: var(--space-12); padding-top: var(--space-6); border-top: var(--border-width-thin) solid var(--color-border-subtle);
+  display: flex; flex-wrap: wrap; gap: var(--space-2) var(--space-6); justify-content: space-between; color: var(--color-text-muted); font-size: var(--font-size-sm); }
+.ui-footer__brand { font-family: var(--font-family-display); font-weight: var(--font-weight-bold); font-size: clamp(64px, 17vw, 240px); line-height: 0.85; letter-spacing: var(--font-tracking-display);
+  margin: var(--space-12) 0 0; color: var(--color-text-default); overflow-wrap: anywhere; }
+.ui-footer--local .ui-footer__grid { grid-template-columns: 1.2fr 1fr 1fr; }
+.ui-hours { display: grid; grid-template-columns: auto auto; gap: var(--space-1) var(--space-4); font-size: var(--font-size-sm); font-variant-numeric: tabular-nums; margin: 0; }
+.ui-hours dt { color: var(--color-text-muted); } .ui-hours dd { margin: 0; }
+.ui-hours .is-today { font-weight: var(--font-weight-semibold); color: var(--color-text-default); }
+@media (max-width: 900px) { .ui-footer__grid, .ui-footer--local .ui-footer__grid { grid-template-columns: 1fr 1fr; } .ui-footer__grid > :first-child { grid-column: 1 / -1; } }
+
+/* ---------- 11. Media: before/after, gallery ---------- */
+.ui-ba { position: relative; overflow: hidden; border-radius: var(--radius-lg); aspect-ratio: 4 / 3; --pos: 50%; }
+.ui-ba > .ui-ba__img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+.ui-ba__img > svg, .ui-ba__img > img, .ui-gallery button > svg { width: 100%; height: 100%; display: block; object-fit: cover; }
+.ui-ba > .ui-ba__after { clip-path: inset(0 0 0 var(--pos)); }
+.ui-ba__handle { position: absolute; top: 0; bottom: 0; left: var(--pos); width: var(--border-width-thick); background: var(--color-surface-default); transform: translateX(-50%); pointer-events: none; }
+.ui-ba__handle::after { content: "⇆"; position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%); width: var(--space-10); height: var(--space-10);
+  border-radius: var(--radius-pill); background: var(--color-surface-default); color: var(--color-text-default); display: grid; place-items: center; box-shadow: var(--shadow-2); }
+.ui-ba input[type="range"] { position: absolute; inset: 0; width: 100%; height: 100%; opacity: 0; cursor: ew-resize; margin: 0; }
+.ui-ba input[type="range"]:focus-visible + .ui-ba__handle::after { outline: var(--focus-width) solid var(--color-focus-ring); outline-offset: var(--focus-offset); }
+.ui-ba__label { position: absolute; top: var(--space-3); padding: var(--space-1) var(--space-2); border-radius: var(--radius-sm); background: var(--color-surface-default); font-size: var(--font-size-xs); font-weight: var(--font-weight-semibold); }
+.ui-gallery { display: grid; grid-template-columns: repeat(auto-fill, minmax(160px, 1fr)); gap: var(--space-2); }
+.ui-gallery button { padding: 0; border: 0; border-radius: var(--radius-sm); overflow: hidden; aspect-ratio: 4 / 5; cursor: zoom-in; background: var(--color-surface-sunken); }
+.ui-gallery button > * { width: 100%; height: 100%; object-fit: cover; display: block; transition: transform var(--motion-duration-slow) var(--motion-easing-standard); }
+.ui-gallery button:hover > * { transform: scale(1.04); }
+
+/* ---------- 12. Animation + reduced motion ---------- */
+@keyframes ui-spin { to { transform: rotate(1turn); } }
+@keyframes ui-pop { from { opacity: 0; transform: translateY(var(--space-2)) scale(0.98); } }
+@keyframes ui-up { from { opacity: 0; transform: translateY(var(--space-6)); } }
+@keyframes ui-left { from { transform: translateX(100%); } }
+@keyframes ui-squish { 0% { transform: scale(1); } 30% { transform: scale(0.94, 0.9); } 60% { transform: scale(1.04, 1.02); } 100% { transform: scale(1); } }
+@keyframes ui-ping { 70%, 100% { box-shadow: 0 0 0 var(--space-3) transparent; } }
+@media (prefers-reduced-motion: reduce) {
+  .ui-root *, .ui-root *::before, .ui-root *::after { animation-duration: 1ms !important; animation-iteration-count: 1 !important; transition-duration: 1ms !important; }
+  .ui-btn--magnetic { transform: none; }
+  .ui-header[data-state~="hidden"] { transform: none; }
+}
+
+/* ---------- Trang: Nha khoa Sông Hàn — bố cục riêng, chỉ dùng token clinical ---------- */
+body { margin: 0; }
+.wrap { width: min(100% - 2 * var(--space-gutter), var(--size-container-lg)); margin-inline: auto; }
+.sec { padding-block: clamp(var(--space-16), 8vw, var(--space-24)); }
+.sec--tint { background: var(--color-bg-subtle); border-block: var(--border-width-thin) solid var(--color-border-subtle); }
+h1, h2, h3 { font-family: var(--font-family-display); margin: 0; color: var(--color-text-default); }
+h1, h2 { text-wrap: balance; }
+h1 { font-size: clamp(var(--font-size-4xl), 4.2vw, var(--font-size-5xl)); line-height: var(--font-line-height-tight); letter-spacing: var(--font-tracking-tight); font-weight: var(--font-weight-bold); }
+h2 { font-size: clamp(var(--font-size-2xl), 3vw, var(--font-size-4xl)); line-height: var(--font-line-height-snug); letter-spacing: var(--font-tracking-tight); font-weight: var(--font-weight-bold); }
+h3 { font-size: var(--font-size-xl); line-height: var(--font-line-height-snug); font-weight: var(--font-weight-semibold); }
+p { margin: 0; }
+.eyebrow { display: inline-flex; align-items: center; gap: var(--space-2); font-size: var(--font-size-sm); font-weight: var(--font-weight-semibold); color: var(--color-text-link); margin: 0; }
+.lead { font-size: var(--font-size-xl); line-height: var(--font-line-height-relaxed); color: var(--color-text-muted); max-width: 52ch; }
+.body { font-size: var(--font-size-lg); line-height: var(--font-line-height-relaxed); color: var(--color-text-muted); }
+.muted { color: var(--color-text-muted); }
+.num { font-variant-numeric: tabular-nums; white-space: nowrap; }
+.row { display: flex; flex-wrap: wrap; gap: var(--space-3) var(--space-4); align-items: center; }
+.sec-head { display: grid; gap: var(--space-3); max-width: 46rem; margin-bottom: var(--space-12); }
+.sec-head .body { max-width: 60ch; }
+
+/* Header */
+.brand { display: inline-flex; align-items: center; gap: var(--space-3); color: inherit; text-decoration: none; }
+.brand__mark { width: var(--space-10); height: var(--space-10); border-radius: var(--radius-md); background: var(--color-action-primary); color: var(--color-action-on-primary); display: grid; place-items: center; flex: none; }
+.brand__mark svg { width: var(--size-icon-lg); height: var(--size-icon-lg); }
+.brand__name { display: grid; line-height: var(--font-line-height-snug); }
+.brand__name b { font-size: var(--font-size-lg); font-weight: var(--font-weight-bold); }
+.brand__name small { font-size: var(--font-size-sm); color: var(--color-text-muted); font-weight: var(--font-weight-medium); }
+.ui-nav__links { margin-left: var(--space-4); }
+.ui-nav__link { font-size: var(--font-size-md); }
+.nav-phone { display: inline-flex; align-items: center; gap: var(--space-2); color: var(--color-text-default); text-decoration: none; font-weight: var(--font-weight-semibold); min-height: var(--size-control-md); padding-inline: var(--space-2); border-radius: var(--radius-md); }
+.nav-phone:hover { background: var(--color-bg-subtle); }
+.theme-btn { width: var(--size-target-touch); height: var(--size-target-touch); padding: 0; }
+.theme-btn .i-moon { display: none; }
+[data-theme="dark"] .theme-btn .i-sun { display: none; }
+[data-theme="dark"] .theme-btn .i-moon { display: block; }
+@media (prefers-color-scheme: dark) { :root:not([data-theme]) .theme-btn .i-sun { display: none; } :root:not([data-theme]) .theme-btn .i-moon { display: block; } }
+.ui-nav__toggle { width: var(--size-target-touch); height: var(--size-target-touch); padding: 0; }
+.ui-mobile-menu__top { display: flex; justify-content: space-between; align-items: center; min-height: var(--size-control-lg); margin-bottom: var(--space-4); }
+.ui-mobile-menu .ui-btn { margin-top: var(--space-6); min-height: var(--size-control-lg); border-bottom: 0; justify-content: center; }
+.ui-mobile-menu .ui-mobile-menu__top .ui-btn { margin-top: 0; }
+
+/* Hero */
+.hero { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 30rem); gap: var(--space-16); align-items: start; padding-block: var(--space-16) var(--space-20); }
+.hero__text { display: grid; gap: var(--space-6); padding-top: var(--space-6); }
+.hero__text h1 { max-width: 18ch; }
+.hero__cta .ui-btn--link { padding-inline: 0; }
+.hero__cta { display: none; }
+.facts { display: grid; grid-template-columns: repeat(3, auto); justify-content: start; gap: var(--space-8); margin: var(--space-4) 0 0; padding-top: var(--space-6); border-top: var(--border-width-thin) solid var(--color-border-default); }
+.facts div { display: grid; gap: var(--space-1); }
+.facts dt { display: inline-flex; align-items: center; gap: var(--space-2); font-size: var(--font-size-sm); color: var(--color-text-muted); }
+.facts { font-variant-numeric: tabular-nums; }
+.facts dd { margin: 0; font-weight: var(--font-weight-semibold); font-size: var(--font-size-md); }
+.facts dd span { display: block; font-weight: var(--font-weight-regular); color: var(--color-text-muted); font-size: var(--font-size-sm); }
+.urgent { display: flex; gap: var(--space-3); align-items: flex-start; padding: var(--space-4); border-radius: var(--radius-lg); background: var(--color-surface-raised); border: var(--border-width-thin) solid var(--color-border-default); border-left: var(--border-width-heavy) solid var(--color-status-warning); color: var(--color-text-default); font-size: var(--font-size-md); max-width: 34rem; }
+.urgent .ui-icon { margin-top: var(--space-1); color: var(--color-status-warning-text); }
+.urgent a { color: inherit; font-weight: var(--font-weight-bold); white-space: nowrap; }
+
+/* Booking widget */
+.book { background: var(--color-surface-raised); border: var(--border-width-thin) solid var(--color-border-default); border-radius: var(--radius-xl); box-shadow: var(--shadow-3); overflow: hidden; scroll-margin-top: calc(var(--ui-header-h, 64px) + var(--space-4)); }
+.book__head { padding: var(--space-6) var(--space-6) var(--space-4); display: grid; gap: var(--space-4); border-bottom: var(--border-width-thin) solid var(--color-border-subtle); }
+.book__title { display: flex; justify-content: space-between; align-items: baseline; gap: var(--space-3); }
+.book__title h2 { font-size: var(--font-size-2xl); }
+.book__title span { font-size: var(--font-size-sm); color: var(--color-text-muted); }
+.book .ui-stepper li { grid-template-columns: auto 1fr; align-items: center; gap: var(--space-2); }
+.book .ui-stepper li::before { width: var(--space-6); height: var(--space-6); font-size: var(--font-size-sm); }
+.book__body { padding: var(--space-6); display: grid; gap: var(--space-6); }
+.book__stack { display: grid; gap: var(--space-6); }
+.book__step[hidden] { display: none; }
+.book fieldset { border: 0; margin: 0; padding: 0; display: grid; gap: var(--space-3); min-width: 0; }
+.book legend { font-size: var(--font-size-md); font-weight: var(--font-weight-semibold); padding: 0; margin-bottom: var(--space-3); }
+.svc { display: grid; grid-template-columns: 1fr 1fr; gap: var(--space-2); }
+.opt { position: relative; }
+.opt input { position: absolute; opacity: 0; inset: 0; margin: 0; cursor: pointer; }
+.opt span { display: flex; align-items: center; gap: var(--space-2); min-height: var(--size-control-lg); padding: var(--space-2) var(--space-3); border: var(--border-width-thin) solid var(--color-border-default); border-radius: var(--radius-md); font-size: var(--font-size-sm); font-weight: var(--font-weight-medium); background: var(--color-surface-default); transition: border-color var(--motion-duration-fast), background var(--motion-duration-fast); }
+.opt span .ui-icon { color: var(--color-text-link); }
+.opt:hover span { border-color: var(--color-border-strong); }
+.opt input:checked + span { border-color: var(--color-action-primary); background: color-mix(in oklab, var(--color-action-primary) 10%, var(--color-surface-default)); box-shadow: inset 0 0 0 var(--border-width-thin) var(--color-action-primary); }
+.opt input:focus-visible + span { outline: var(--focus-width) solid var(--color-focus-ring); outline-offset: var(--focus-offset); }
+.opt input:disabled { cursor: not-allowed; }
+.opt input:disabled + span { color: var(--color-text-subtle); background: var(--color-surface-sunken); border-style: dashed; text-decoration: line-through; }
+.svc .opt--wide { grid-column: 1 / -1; }
+.days { display: grid; grid-template-columns: repeat(7, minmax(var(--size-target-touch), 1fr)); gap: var(--space-2); overflow-x: auto; padding: var(--space-1); margin: calc(-1 * var(--space-1)); }
+.days .opt span { flex-direction: column; justify-content: center; gap: 0; min-height: var(--space-16); padding: var(--space-2) var(--space-1); line-height: var(--font-line-height-snug); text-align: center; }
+.days .opt small { font-size: var(--font-size-sm); color: var(--color-text-muted); font-weight: var(--font-weight-regular); }
+.days .opt b { font-size: var(--font-size-lg); font-variant-numeric: tabular-nums; }
+.slots { display: grid; grid-template-columns: repeat(4, 1fr); gap: var(--space-2); }
+.slots .opt span { justify-content: center; font-variant-numeric: tabular-nums; min-height: var(--size-target-touch); }
+.slot-note { font-size: var(--font-size-sm); color: var(--color-text-muted); }
+.field { display: grid; gap: var(--space-2); font-size: var(--font-size-md); font-weight: var(--font-weight-medium); }
+.field input, .field textarea { font: inherit; font-weight: var(--font-weight-regular); min-height: var(--size-control-lg); padding: var(--space-2) var(--space-3); border-radius: var(--input-radius); border: var(--border-width-thin) solid var(--input-border); background: var(--input-bg); color: var(--color-text-default); width: 100%; }
+.field textarea { min-height: var(--space-20); resize: vertical; }
+.field input[aria-invalid="true"] { border-color: var(--color-status-danger); box-shadow: inset 0 0 0 var(--border-width-thin) var(--color-status-danger); }
+.hint { font-size: var(--font-size-sm); color: var(--color-text-muted); font-weight: var(--font-weight-regular); }
+.err { display: flex; gap: var(--space-2); align-items: flex-start; font-size: var(--font-size-sm); color: var(--color-status-danger-text); font-weight: var(--font-weight-medium); }
+.err[hidden] { display: none; }
+.consent { display: flex; gap: var(--space-3); align-items: flex-start; font-size: var(--font-size-sm); color: var(--color-text-muted); }
+.consent input { inline-size: var(--size-target-min); block-size: var(--size-target-min); margin: 0; flex: none; accent-color: var(--color-action-primary); }
+.summary { display: flex; gap: var(--space-3); align-items: center; padding: var(--space-3) var(--space-4); background: var(--color-surface-sunken); border-radius: var(--radius-md); font-size: var(--font-size-sm); }
+.summary b { font-weight: var(--font-weight-semibold); }
+.summary .ui-btn { margin-left: auto; }
+.book__foot { display: grid; gap: var(--space-3); }
+.book__foot[hidden] { display: none; }
+#submit svg { display: var(--_arrow, inline-block); }
+[data-step="2"] #submit svg { display: none; }
+.book__foot .ui-btn { width: 100%; min-height: var(--size-control-lg); font-size: var(--font-size-md); }
+.book__foot p { font-size: var(--font-size-sm); color: var(--color-text-muted); text-align: center; }
+.done { display: grid; gap: var(--space-4); justify-items: start; }
+.done__icon { width: var(--space-12); height: var(--space-12); border-radius: var(--radius-pill); display: grid; place-items: center; background: var(--color-status-success-bg); color: var(--color-status-success-text); }
+.done__icon .ui-icon { width: var(--size-icon-lg); height: var(--size-icon-lg); }
+.done dl { display: grid; grid-template-columns: auto 1fr; gap: var(--space-2) var(--space-6); margin: 0; font-size: var(--font-size-md); width: 100%; padding: var(--space-4); border-radius: var(--radius-md); background: var(--color-surface-sunken); }
+.done dt { color: var(--color-text-muted); } .done dd { margin: 0; font-weight: var(--font-weight-semibold); }
+
+/* Trust strip */
+.trust { display: grid; grid-template-columns: repeat(4, 1fr); gap: var(--space-8); padding-block: var(--space-10); }
+.trust div { display: grid; grid-template-columns: auto 1fr; gap: var(--space-1) var(--space-3); align-content: start; }
+.trust .ui-icon { grid-row: span 2; width: var(--size-icon-lg); height: var(--size-icon-lg); color: var(--color-text-link); margin-top: var(--space-1); }
+.trust b { font-size: var(--font-size-md); font-weight: var(--font-weight-semibold); }
+.trust span { font-size: var(--font-size-sm); color: var(--color-text-muted); }
+
+/* Services: menu giá */
+.svc-grid { display: grid; grid-template-columns: minmax(0, 20rem) minmax(0, 1fr); gap: var(--space-16); align-items: start; }
+.svc-aside { position: sticky; top: calc(var(--ui-header-h, 64px) + var(--space-8)); display: grid; gap: var(--space-4); }
+.svc-aside .body { font-size: var(--font-size-md); }
+.note { display: flex; gap: var(--space-3); padding: var(--space-4); border-radius: var(--radius-lg); background: var(--color-surface-raised); border: var(--border-width-thin) solid var(--color-border-subtle); font-size: var(--font-size-sm); color: var(--color-text-muted); }
+.note .ui-icon { color: var(--color-text-link); margin-top: var(--space-1); }
+.svc-list { list-style: none; margin: 0; padding: 0; display: grid; }
+.svc-item { display: grid; grid-template-columns: var(--space-12) minmax(0, 1fr) auto; gap: var(--space-2) var(--space-6); padding-block: var(--space-8); border-bottom: var(--border-width-thin) solid var(--color-border-default); }
+.svc-item:first-child { padding-top: 0; }
+.svc-item:last-child { border-bottom: 0; padding-bottom: 0; }
+.svc-ico { width: var(--space-12); height: var(--space-12); border-radius: var(--radius-lg); background: color-mix(in oklab, var(--color-action-primary) 12%, var(--color-surface-default)); color: var(--color-text-link); display: grid; place-items: center; }
+.svc-ico .ui-icon { width: var(--size-icon-lg); height: var(--size-icon-lg); }
+.svc-main { display: grid; gap: var(--space-3); }
+.svc-main .body { font-size: var(--font-size-md); max-width: 58ch; }
+.svc-meta { display: flex; flex-wrap: wrap; gap: var(--space-2) var(--space-5); font-size: var(--font-size-sm); color: var(--color-text-muted); margin: 0; padding: 0; list-style: none; }
+.svc-meta li { display: inline-flex; align-items: center; gap: var(--space-2); }
+.svc-price { text-align: right; display: grid; gap: var(--space-1); align-content: start; }
+.svc-price small { font-size: var(--font-size-sm); color: var(--color-text-muted); }
+.svc-price b { font-size: var(--font-size-2xl); font-weight: var(--font-weight-bold); font-variant-numeric: tabular-nums; white-space: nowrap; letter-spacing: var(--font-tracking-tight); }
+.svc-price .ui-btn--link { justify-self: end; padding-inline: 0; min-height: var(--size-target-touch); }
+.price-rows { display: grid; gap: var(--space-1); margin: 0; font-size: var(--font-size-sm); }
+.price-rows div { display: flex; justify-content: space-between; gap: var(--space-4); padding-block: var(--space-1); border-bottom: var(--border-width-thin) dashed var(--color-border-default); max-width: 30rem; }
+.price-rows dt { color: var(--color-text-muted); } .price-rows dd { margin: 0; font-weight: var(--font-weight-semibold); font-variant-numeric: tabular-nums; }
+
+/* First visit */
+.visit { display: grid; grid-template-columns: repeat(3, 1fr); gap: 0; list-style: none; margin: 0; padding: 0; counter-reset: v; border-top: var(--border-width-thick) solid var(--color-border-default); }
+.visit li { counter-increment: v; padding: var(--space-6) var(--space-8) 0 0; display: grid; gap: var(--space-3); align-content: start; position: relative; }
+.visit li::before { content: counter(v); position: absolute; top: calc(-1 * var(--space-4) - var(--border-width-thick) / 2); left: 0; width: var(--space-8); height: var(--space-8); border-radius: var(--radius-pill); background: var(--color-action-primary); color: var(--color-action-on-primary); display: grid; place-items: center; font-weight: var(--font-weight-bold); font-size: var(--font-size-sm); }
+.visit li > span { font-size: var(--font-size-sm); color: var(--color-text-link); font-weight: var(--font-weight-semibold); margin-top: var(--space-4); display: inline-flex; gap: var(--space-2); align-items: center; }
+.visit .body { font-size: var(--font-size-md); }
+
+/* Audience split */
+.split { display: grid; grid-template-columns: 1fr 1fr; gap: var(--space-6); }
+.aud { border-radius: var(--radius-2xl); padding: var(--space-8); display: grid; gap: var(--space-5); align-content: start; background: var(--color-surface-raised); border: var(--border-width-thin) solid var(--color-border-subtle); }
+.aud__art { border-radius: var(--radius-lg); overflow: hidden; aspect-ratio: 16 / 7; background: var(--color-surface-sunken); }
+.aud__art svg { display: block; width: 100%; height: 100%; }
+.ticks { list-style: none; margin: 0; padding: 0; display: grid; gap: var(--space-3); font-size: var(--font-size-md); }
+.ticks li { display: grid; grid-template-columns: auto 1fr; gap: var(--space-3); }
+.ticks .ui-icon { color: var(--color-status-success); margin-top: var(--space-1); }
+.ticks b { font-weight: var(--font-weight-semibold); }
+
+/* Doctors */
+.docs { display: grid; grid-template-columns: repeat(3, 1fr); gap: var(--space-8); }
+.doc { display: grid; gap: var(--space-4); align-content: start; }
+.doc__photo { aspect-ratio: 4 / 3; border-radius: var(--radius-xl); overflow: hidden; background: var(--color-surface-sunken); }
+.doc__photo svg { display: block; width: 100%; height: 100%; }
+.doc__role { font-size: var(--font-size-md); color: var(--color-text-link); font-weight: var(--font-weight-semibold); }
+.doc .body { font-size: var(--font-size-md); }
+.doc__lic { font-size: var(--font-size-sm); color: var(--color-text-muted); display: inline-flex; gap: var(--space-2); align-items: center; }
+
+/* Stories */
+.story { display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr); gap: var(--space-16); align-items: center; }
+.story blockquote { margin: 0; display: grid; gap: var(--space-6); }
+.story blockquote p { font-family: var(--font-family-display); font-size: var(--font-size-2xl); line-height: var(--font-line-height-snug); font-weight: var(--font-weight-medium); letter-spacing: var(--font-tracking-tight); }
+.story footer { display: grid; gap: var(--space-1); font-size: var(--font-size-md); }
+.story footer span { color: var(--color-text-muted); font-size: var(--font-size-sm); }
+.quotes { display: grid; gap: var(--space-4); margin-top: var(--space-10); padding-top: var(--space-8); border-top: var(--border-width-thin) solid var(--color-border-default); }
+.quotes figure { margin: 0; display: grid; gap: var(--space-2); }
+.quotes figure p { font-size: var(--font-size-md); }
+.quotes figcaption { font-size: var(--font-size-sm); color: var(--color-text-muted); }
+.ba-wrap { display: grid; gap: var(--space-3); }
+.ba-wrap figcaption { font-size: var(--font-size-sm); color: var(--color-text-muted); }
+.ui-ba { aspect-ratio: 5 / 4; border-radius: var(--radius-xl); }
+.ui-ba__label { font-size: var(--font-size-sm); }
+
+/* FAQ */
+.faq-grid { display: grid; grid-template-columns: minmax(0, 20rem) minmax(0, 1fr); gap: var(--space-16); align-items: start; }
+.faq { display: grid; border-top: var(--border-width-thin) solid var(--color-border-default); }
+.faq details { border-bottom: var(--border-width-thin) solid var(--color-border-default); }
+.faq summary { list-style: none; cursor: pointer; display: flex; justify-content: space-between; align-items: center; gap: var(--space-4); min-height: var(--size-target-touch-android); padding-block: var(--space-5); font-size: var(--font-size-lg); font-weight: var(--font-weight-semibold); }
+.faq summary::-webkit-details-marker { display: none; }
+.faq summary .ui-icon { transition: transform var(--motion-duration-base) var(--motion-easing-standard); color: var(--color-text-muted); }
+.faq details[open] summary .ui-icon { transform: rotate(180deg); }
+.faq summary:hover { color: var(--color-text-link); }
+.faq details > div { padding-bottom: var(--space-6); max-width: 64ch; }
+.faq details .body { font-size: var(--font-size-md); }
+
+/* Visit us */
+.visit-us { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr); gap: var(--space-12); align-items: stretch; }
+.visit-us__info { display: grid; gap: var(--space-6); align-content: start; }
+.contact { list-style: none; margin: 0; padding: 0; display: grid; gap: var(--space-4); font-size: var(--font-size-md); }
+.contact li { display: grid; grid-template-columns: auto 1fr; gap: var(--space-3); }
+.contact .ui-icon { color: var(--color-text-link); margin-top: var(--space-1); }
+.contact a { color: var(--color-text-default); font-weight: var(--font-weight-semibold); }
+.contact span { display: block; color: var(--color-text-muted); font-size: var(--font-size-sm); }
+.ui-hours { font-size: var(--font-size-md); }
+.map { border-radius: var(--radius-2xl); overflow: hidden; background: var(--color-surface-sunken); border: var(--border-width-thin) solid var(--color-border-subtle); min-height: 22rem; position: relative; }
+.map svg { display: block; width: 100%; height: 100%; position: absolute; inset: 0; }
+
+/* CTA band */
+.band { background: var(--color-surface-raised); border: var(--border-width-thin) solid var(--color-border-default); border-radius: var(--radius-2xl); padding: clamp(var(--space-8), 5vw, var(--space-16)); display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: var(--space-8); align-items: center; box-shadow: var(--shadow-2); }
+.band h2 { max-width: 22ch; }
+.band .body { margin-top: var(--space-3); }
+.band .row { justify-content: flex-end; }
+
+/* SVG minh hoạ: màu qua token */
+.f-bg { fill: var(--color-surface-sunken); }
+.f-wall { fill: var(--color-bg-subtle); }
+.f-surf { fill: var(--color-surface-raised); }
+.f-line { fill: none; stroke: var(--color-border-default); stroke-width: 2; }
+.f-road { fill: none; stroke: var(--color-surface-raised); stroke-linecap: round; }
+.f-river { fill: color-mix(in oklab, var(--color-data-1) 22%, var(--color-surface-sunken)); }
+.f-park { fill: color-mix(in oklab, var(--color-data-6) 20%, var(--color-surface-sunken)); }
+.f-pri { fill: var(--color-action-primary); }
+.f-pri-soft { fill: color-mix(in oklab, var(--color-action-primary) 22%, var(--color-surface-sunken)); }
+.f-amber { fill: color-mix(in oklab, var(--color-data-3) 55%, var(--color-surface-sunken)); }
+.f-skin { fill: color-mix(in oklab, var(--color-amber-200) 55%, var(--color-neutral-0)); }
+.f-hair { fill: var(--color-neutral-800); }
+.f-coat { fill: var(--color-neutral-0); }
+[data-theme="dark"] .f-coat { fill: var(--color-neutral-200); }
+@media (prefers-color-scheme: dark) { :root:not([data-theme]) .f-coat { fill: var(--color-neutral-200); } }
+.f-ink { fill: var(--color-text-default); }
+.f-muted { fill: var(--color-border-strong); }
+.f-label { fill: var(--color-text-muted); font-family: var(--font-family-sans); font-size: var(--font-size-lg); font-weight: var(--font-weight-semibold); }
+.f-tooth-a { fill: color-mix(in oklab, var(--color-amber-300) 45%, var(--color-neutral-100)); stroke: color-mix(in oklab, var(--color-amber-700) 35%, var(--color-neutral-300)); stroke-width: 1.5; }
+.f-tooth-b { fill: var(--color-neutral-0); stroke: var(--color-neutral-300); stroke-width: 1.5; }
+.f-gum { fill: color-mix(in oklab, var(--color-pink-300) 55%, var(--color-neutral-200)); }
+.f-mouth { fill: color-mix(in oklab, var(--color-teal-900) 70%, var(--color-neutral-900)); }
+
+
+/* ---------- Responsive ---------- */
+@media (max-width: 1080px) {
+  .hero { grid-template-columns: minmax(0, 1fr) minmax(0, 26rem); gap: var(--space-10); }
+  .facts { grid-template-columns: repeat(2, auto); }
+  .trust { grid-template-columns: repeat(2, 1fr); }
+}
+@media (max-width: 960px) {
+  .nav-phone { display: none; }
+  .hero { grid-template-columns: 1fr; gap: var(--space-10); padding-block: var(--space-8) var(--space-16); }
+  .hero__text { padding-top: 0; }
+  .hero__cta { display: flex; }
+  .book { max-width: 36rem; }
+  .svc-grid, .faq-grid, .story, .visit-us { grid-template-columns: 1fr; gap: var(--space-10); }
+  .svc-aside { position: static; }
+  .docs { grid-template-columns: 1fr 1fr; }
+  .split { grid-template-columns: 1fr; }
+  .band { grid-template-columns: 1fr; }
+  .band .row { justify-content: flex-start; }
+}
+@media (max-width: 640px) {
+  .ui-nav { gap: var(--space-2); }
+  .brand__name small { display: none; }
+  .hero__text { gap: var(--space-5); }
+  .hero__cta .ui-btn--primary { flex: 1 1 100%; min-height: var(--size-control-lg); }
+  .lead { font-size: var(--font-size-lg); }
+  .facts { grid-template-columns: 1fr 1fr; gap: var(--space-5) var(--space-4); }
+  .facts div:last-child { grid-column: 1 / -1; }
+  .book__head, .book__body { padding-inline: var(--space-4); }
+  .slots { grid-template-columns: repeat(3, 1fr); }
+  .trust { grid-template-columns: 1fr; gap: var(--space-5); padding-block: var(--space-8); }
+  .sec-head { margin-bottom: var(--space-8); }
+  .svc-item { grid-template-columns: var(--space-10) minmax(0, 1fr); gap: var(--space-3) var(--space-4); }
+  .svc-ico { width: var(--space-10); height: var(--space-10); }
+  .svc-price { grid-column: 2; text-align: left; grid-template-columns: auto 1fr; align-items: baseline; gap: var(--space-1) var(--space-2); }
+  .svc-price small { grid-column: 1; }
+  .svc-price b { font-size: var(--font-size-xl); }
+  .svc-price .ui-btn--link { grid-column: 1 / -1; justify-self: start; }
+  .visit { grid-template-columns: 1fr; border-top: 0; border-left: var(--border-width-thick) solid var(--color-border-default); margin-left: var(--space-4); }
+  .visit li { padding: 0 0 var(--space-8) calc(var(--space-10) - var(--border-width-thick)); }
+  .visit li:last-child { padding-bottom: 0; }
+  .visit li::before { top: 0; left: calc(-1 * var(--space-4) - var(--border-width-thick) / 2); }
+  .visit li > span { margin-top: var(--space-1); order: -1; }
+  .aud { padding: var(--space-4); }
+  .docs { grid-template-columns: 1fr; gap: var(--space-10); }
+  .doc__photo { aspect-ratio: 16 / 9; }
+  .map { min-height: 22rem; }
+  .days { grid-template-columns: repeat(7, var(--space-12)); scroll-snap-type: x mandatory; }
+  .days .opt { scroll-snap-align: start; }
+  .ui-footer--local .ui-footer__grid { grid-template-columns: 1fr; }
+}
+
+</style>
+</head>
+<body class="ui-root">
+<svg xmlns="http://www.w3.org/2000/svg" style="display:none" aria-hidden="true">
+<!-- webapp-ui-design icons — tự vẽ, lưới 24px, nét 1.75, đầu tròn. MIT / CC-BY-4.0. Dùng: <svg class="ui-icon"><use href="icons.svg#i-menu"/></svg> -->
+<symbol id="i-menu" viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16"/></symbol>
+<symbol id="i-close" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></symbol>
+<symbol id="i-chevron-down" viewBox="0 0 24 24"><path d="M6 9l6 6 6-6"/></symbol>
+<symbol id="i-chevron-right" viewBox="0 0 24 24"><path d="M9 6l6 6-6 6"/></symbol>
+<symbol id="i-chevron-left" viewBox="0 0 24 24"><path d="M15 6l-6 6 6 6"/></symbol>
+<symbol id="i-arrow-right" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></symbol>
+<symbol id="i-arrow-up" viewBox="0 0 24 24"><path d="M12 19V5M6 11l6-6 6 6"/></symbol>
+<symbol id="i-search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="6.5"/><path d="M16 16l4 4"/></symbol>
+<symbol id="i-user" viewBox="0 0 24 24"><circle cx="12" cy="8" r="3.5"/><path d="M5 20c.8-3.5 3.6-5.5 7-5.5s6.2 2 7 5.5"/></symbol>
+<symbol id="i-cart" viewBox="0 0 24 24"><path d="M3 4h2l2.2 11h10.6L20 8H6.2"/><circle cx="9" cy="19.5" r="1.2"/><circle cx="17" cy="19.5" r="1.2"/></symbol>
+<symbol id="i-phone" viewBox="0 0 24 24"><path d="M6.5 3.5h3l1.5 4-2 1.3a11 11 0 005.2 5.2l1.3-2 4 1.5v3a2 2 0 01-2 2A16 16 0 014.5 5.5a2 2 0 012-2z"/></symbol>
+<symbol id="i-map-pin" viewBox="0 0 24 24"><path d="M12 21s-6.5-6-6.5-11a6.5 6.5 0 0113 0c0 5-6.5 11-6.5 11z"/><circle cx="12" cy="10" r="2.3"/></symbol>
+<symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 2"/></symbol>
+<symbol id="i-calendar" viewBox="0 0 24 24"><rect x="3.5" y="5" width="17" height="15" rx="2"/><path d="M3.5 10h17M8 3v4M16 3v4"/></symbol>
+<symbol id="i-check" viewBox="0 0 24 24"><path d="M5 12.5l4.2 4.2L19 7"/></symbol>
+<symbol id="i-info" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><path d="M12 11v5M12 8h.01"/></symbol>
+<symbol id="i-alert" viewBox="0 0 24 24"><path d="M12 4l9 16H3z"/><path d="M12 10v4M12 17h.01"/></symbol>
+<symbol id="i-gift" viewBox="0 0 24 24"><rect x="4" y="9" width="16" height="11" rx="1.5"/><path d="M4 13h16M12 9v11M12 9c-1.5-3-5-3.5-5-1.2C7 9 9 9 12 9zm0 0c1.5-3 5-3.5 5-1.2C17 9 15 9 12 9z"/></symbol>
+<symbol id="i-mail" viewBox="0 0 24 24"><rect x="3.5" y="5.5" width="17" height="13" rx="2"/><path d="M4 7l8 6 8-6"/></symbol>
+<symbol id="i-copy" viewBox="0 0 24 24"><rect x="8.5" y="8.5" width="11" height="11" rx="2"/><path d="M15.5 8.5V6a1.5 1.5 0 00-1.5-1.5H6A1.5 1.5 0 004.5 6v8A1.5 1.5 0 006 15.5h2.5"/></symbol>
+<symbol id="i-more" viewBox="0 0 24 24"><circle cx="6" cy="12" r="1.3"/><circle cx="12" cy="12" r="1.3"/><circle cx="18" cy="12" r="1.3"/></symbol>
+<symbol id="i-edit" viewBox="0 0 24 24"><path d="M4 20h4l10.5-10.5a2.1 2.1 0 00-3-3L5 17v3z"/></symbol>
+<symbol id="i-trash" viewBox="0 0 24 24"><path d="M4.5 7h15M9.5 7V4.5h5V7M6.5 7l1 13h9l1-13"/></symbol>
+<symbol id="i-truck" viewBox="0 0 24 24"><path d="M3 6.5h11v9H3zM14 10h4l3 3v2.5h-7"/><circle cx="7" cy="17.5" r="1.8"/><circle cx="17.5" cy="17.5" r="1.8"/></symbol>
+<symbol id="i-heart" viewBox="0 0 24 24"><path d="M12 20s-7.5-4.6-7.5-10A4.2 4.2 0 0112 7.6 4.2 4.2 0 0119.5 10c0 5.4-7.5 10-7.5 10z"/></symbol>
+<symbol id="i-star" viewBox="0 0 24 24"><path d="M12 3.8l2.5 5.2 5.6.7-4.1 3.9 1 5.6L12 16.5l-5 2.7 1-5.6-4.1-3.9 5.6-.7z"/></symbol>
+<symbol id="i-globe" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><path d="M3.5 12h17M12 3.5c2.5 2.7 2.5 14.3 0 17M12 3.5c-2.5 2.7-2.5 14.3 0 17"/></symbol>
+<symbol id="i-zoom-in" viewBox="0 0 24 24"><circle cx="11" cy="11" r="6.5"/><path d="M16 16l4 4M11 8.5v5M8.5 11h5"/></symbol>
+<symbol id="i-leaf" viewBox="0 0 24 24"><path d="M5 19c0-8 5-13 14-14-1 9-6 14-14 14zM5 19l7-7"/></symbol>
+<symbol id="i-flame" viewBox="0 0 24 24"><path d="M12 21c3.6 0 6-2.4 6-5.6 0-3.9-3.4-5.5-4-9.4-2.4 1.6-3.4 3.9-3.2 6-1-.6-1.8-1.7-2-3-1.8 1.8-2.8 4-2.8 6.4C6 18.6 8.4 21 12 21z"/></symbol>
+<symbol id="i-shield" viewBox="0 0 24 24"><path d="M12 3.5l7 2.8v5.4c0 4.3-3 7.6-7 8.8-4-1.2-7-4.5-7-8.8V6.3z"/><path d="M9 12l2.2 2.2L15.5 10"/></symbol>
+<symbol id="i-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="3.8"/><path d="M12 3v2M12 19v2M3 12h2M19 12h2M5.6 5.6l1.4 1.4M17 17l1.4 1.4M5.6 18.4L7 17M17 7l1.4-1.4"/></symbol>
+<symbol id="i-moon" viewBox="0 0 24 24"><path d="M19.5 14.5A7.5 7.5 0 019.5 4.5a7.5 7.5 0 1010 10z"/></symbol>
+</svg>
+
+<svg xmlns="http://www.w3.org/2000/svg" style="display:none" aria-hidden="true">
+<!-- Icon riêng của trang, cùng lưới 24 / nét 1.75 với kit/icons.svg -->
+<symbol id="i-tooth" viewBox="0 0 24 24"><path d="M8 3.8c-2.4 0-4 1.8-4 4.4 0 2 .8 3.3 1.3 5 .6 2 .9 7.3 2.7 7.3 1.7 0 1.6-5 4-5s2.3 5 4 5c1.8 0 2.1-5.3 2.7-7.3.5-1.7 1.3-3 1.3-5 0-2.6-1.6-4.4-4-4.4-1.8 0-2.6 1-4 1s-2.2-1-4-1z"/></symbol>
+<symbol id="i-braces" viewBox="0 0 24 24"><path d="M4 6.5c5-2 11-2 16 0M4 17.5c5 2 11 2 16 0M3 12h18"/><rect x="5" y="9.5" width="3.6" height="5" rx="1"/><rect x="10.2" y="9.5" width="3.6" height="5" rx="1"/><rect x="15.4" y="9.5" width="3.6" height="5" rx="1"/></symbol>
+<symbol id="i-implant" viewBox="0 0 24 24"><path d="M6.5 4h11c0 2.8-2.2 5-5.5 5s-5.5-2.2-5.5-5zM9 11.5h6l-1.5 9h-3zM9.4 14.5h5.2M9.9 17.5h4.2"/></symbol>
+<symbol id="i-sparkle" viewBox="0 0 24 24"><path d="M11 3.5l1.8 5 5 1.8-5 1.8-1.8 5-1.8-5-5-1.8 5-1.8zM18 15.5l.8 2 2 .8-2 .8-.8 2-.8-2-2-.8 2-.8z"/></symbol>
+<symbol id="i-users" viewBox="0 0 24 24"><circle cx="9" cy="8" r="3"/><path d="M3.5 19c.6-3 2.8-5 5.5-5s4.9 2 5.5 5"/><circle cx="16.5" cy="9.5" r="2.3"/><path d="M16 14.2c2.3-.2 4 1.4 4.6 4.3"/></symbol>
+<symbol id="i-briefcase" viewBox="0 0 24 24"><rect x="3.5" y="7.5" width="17" height="12" rx="2"/><path d="M9 7.5v-2a1 1 0 011-1h4a1 1 0 011 1v2M3.5 12.5h17"/></symbol>
+<symbol id="i-chat" viewBox="0 0 24 24"><path d="M5 5.5h14A1.5 1.5 0 0120.5 7v8a1.5 1.5 0 01-1.5 1.5h-7l-4.5 3.5v-3.5H5A1.5 1.5 0 013.5 15V7A1.5 1.5 0 015 5.5z"/></symbol>
+<symbol id="i-card" viewBox="0 0 24 24"><rect x="3.5" y="5.5" width="17" height="13" rx="2"/><path d="M3.5 10h17M7 15h3"/></symbol>
+<symbol id="i-file" viewBox="0 0 24 24"><path d="M6.5 3.5h7l4 4v13h-11zM13.5 3.5v4h4M9 12.5h6M9 16h6"/></symbol>
+<symbol id="i-car" viewBox="0 0 24 24"><path d="M5 16.5V12l1.8-4.5h10.4L19 12v4.5zM5 12h14M4 16.5h16v2H4z"/><circle cx="8" cy="14.3" r=".6"/><circle cx="16" cy="14.3" r=".6"/></symbol>
+</svg>
+
+<a class="ui-skip" href="#main">Bỏ qua tới nội dung</a>
+
+<header class="ui-header" data-headroom><div class="wrap"><nav class="ui-nav" aria-label="Chính">
+  <a class="brand" href="#" aria-label="Nha khoa Sông Hàn — về đầu trang">
+    <span class="brand__mark"><svg class="ui-icon" aria-hidden="true"><use href="#i-tooth"/></svg></span>
+    <span class="brand__name"><b>Nha khoa Sông Hàn</b><small>Nha khoa gia đình · Đà Nẵng</small></span>
+  </a>
+  <ul class="ui-nav__links">
+    <li><a class="ui-nav__link" href="#dich-vu">Dịch vụ &amp; giá</a></li>
+    <li><a class="ui-nav__link" href="#bac-si">Bác sĩ</a></li>
+    <li><a class="ui-nav__link" href="#hoi-dap">Hỏi đáp</a></li>
+    <li><a class="ui-nav__link" href="#lien-he">Chỉ đường</a></li>
+  </ul>
+  <div class="ui-nav__end">
+    <a class="nav-phone" href="tel:02363888247"><svg class="ui-icon" aria-hidden="true"><use href="#i-phone"/></svg><span class="num">0236 3888 247</span></a>
+    <button class="ui-btn ui-btn--ghost theme-btn" type="button" id="theme-toggle" aria-label="Đổi giao diện sáng / tối"><svg class="ui-icon i-sun" aria-hidden="true"><use href="#i-sun"/></svg><svg class="ui-icon i-moon" aria-hidden="true"><use href="#i-moon"/></svg></button>
+    <a class="ui-btn ui-btn--outline ui-hide-sm" href="#dat-lich">Đặt lịch khám</a>
+    <button class="ui-btn ui-btn--ghost ui-nav__toggle" type="button" data-ui-menu-toggle aria-controls="m-menu" aria-expanded="false" aria-label="Mở menu"><svg class="ui-icon" aria-hidden="true"><use href="#i-menu"/></svg></button>
+  </div>
+</nav></div>
+<div class="ui-mobile-menu" id="m-menu" hidden>
+  <div class="ui-mobile-menu__top"><b>Nha khoa Sông Hàn</b><button class="ui-btn ui-btn--ghost ui-btn--icon" type="button" data-ui-menu-close aria-label="Đóng menu"><svg class="ui-icon" aria-hidden="true"><use href="#i-close"/></svg></button></div>
+  <a href="#dich-vu" data-ui-menu-close>Dịch vụ &amp; bảng giá</a>
+  <a href="#bac-si" data-ui-menu-close>Đội ngũ bác sĩ</a>
+  <a href="#hoi-dap" data-ui-menu-close>Câu hỏi thường gặp</a>
+  <a href="#lien-he" data-ui-menu-close>Giờ mở cửa &amp; chỉ đường</a>
+  <a href="tel:02363888247">Gọi <span class="num">&nbsp;0236 3888 247</span></a>
+  <a class="ui-btn ui-btn--primary" href="#dat-lich" data-ui-menu-close>Chọn giờ khám</a>
+</div>
+</header>
+
+
+<main id="main">
+<!-- ===== Hero + khối đặt lịch (ptn.section-hero + ptn.section-booking-widget) ===== -->
+<section class="hero wrap" aria-labelledby="h1">
+  <div class="hero__text">
+    <p class="eyebrow"><svg class="ui-icon ui-icon--sm" aria-hidden="true"><use href="#i-users"/></svg>Nha khoa gia đình tại Hải Châu, Đà Nẵng</p>
+    <h1 id="h1">Khám răng sau giờ làm, mở cửa cả Chủ nhật</h1>
+    <p class="lead">Niềng răng, implant, tẩy trắng và khám định kỳ cho cả nhà. Bác sĩ báo giá bằng văn bản trước khi làm — không phát sinh, không ép điều trị ngay.</p>
+    <div class="row hero__cta">
+      <a class="ui-btn ui-btn--primary ui-btn--lg" id="hero-cta" href="#dat-lich">Chọn giờ khám<svg class="ui-icon" aria-hidden="true"><use href="#i-arrow-right"/></svg></a>
+      <a class="ui-btn ui-btn--link" href="tel:02363888247">Hoặc gọi 0236 3888 247</a>
+    </div>
+    <dl class="facts">
+      <div><dt><svg class="ui-icon ui-icon--sm" aria-hidden="true"><use href="#i-clock"/></svg>Giờ khám</dt><dd>T2–T6 · 8:00–20:00<span>T7 đến 17:00 · CN&nbsp;8:00–&#8288;12:00</span></dd></div>
+      <div><dt><svg class="ui-icon ui-icon--sm" aria-hidden="true"><use href="#i-tooth"/></svg>Khám &amp; chụp phim</dt><dd>200.000&#8239;₫<span>trừ vào phí nếu điều trị</span></dd></div>
+      <div><dt><svg class="ui-icon ui-icon--sm" aria-hidden="true"><use href="#i-map-pin"/></svg>Địa chỉ</dt><dd>214 Nguyễn Văn Linh<span>Hải Châu · có chỗ đỗ ô tô</span></dd></div>
+    </dl>
+    <p class="urgent"><svg class="ui-icon" aria-hidden="true"><use href="#i-alert"/></svg><span>Đau nhức dữ dội, sưng mặt hay gãy răng? Gọi <a href="tel:0905247115" class="num">0905 247 115</a> — bác sĩ trực đến 21:00, nhận ca cấp trong ngày.</span></p>
+  </div>
+
+  <!-- Khối đặt lịch: 3 bước, một việc mỗi bước (clinical) -->
+  <div class="book" id="dat-lich" aria-labelledby="book-title">
+    <div class="book__head">
+      <div class="book__title"><h2 id="book-title">Đặt lịch khám</h2><span>khoảng 1 phút</span></div>
+      <ol class="ui-stepper" aria-label="Các bước đặt lịch">
+        <li data-step="1" aria-current="step">Chọn giờ</li>
+        <li data-step="2">Thông tin</li>
+        <li data-step="3">Xác nhận</li>
+      </ol>
+      <p class="ui-stepper-compact" aria-live="polite">Bước <span data-step-num>1</span>/3 · <span data-step-name>Chọn giờ</span></p>
+    </div>
+    <form class="book__body" id="book-form" novalidate>
+      <!-- Bước 1 -->
+      <div class="book__step" data-panel="1">
+        <div class="book__stack">
+          <fieldset>
+            <legend>Bạn cần khám gì?</legend>
+            <div class="svc">
+              <label class="opt"><input type="radio" name="svc" value="Khám tổng quát" checked><span><svg class="ui-icon" aria-hidden="true"><use href="#i-tooth"/></svg>Khám tổng quát</span></label>
+              <label class="opt"><input type="radio" name="svc" value="Niềng răng"><span><svg class="ui-icon" aria-hidden="true"><use href="#i-braces"/></svg>Niềng răng</span></label>
+              <label class="opt"><input type="radio" name="svc" value="Trồng răng implant"><span><svg class="ui-icon" aria-hidden="true"><use href="#i-implant"/></svg>Implant</span></label>
+              <label class="opt"><input type="radio" name="svc" value="Tẩy trắng"><span><svg class="ui-icon" aria-hidden="true"><use href="#i-sparkle"/></svg>Tẩy trắng</span></label>
+              <label class="opt opt--wide"><input type="radio" name="svc" value="Chưa rõ, cần tư vấn"><span><svg class="ui-icon" aria-hidden="true"><use href="#i-chat"/></svg>Chưa rõ — muốn bác sĩ xem giúp</span></label>
+            </div>
+          </fieldset>
+          <fieldset>
+            <legend>Ngày khám</legend>
+            <div class="days" id="days" role="radiogroup" aria-label="Chọn ngày"></div>
+          </fieldset>
+          <fieldset>
+            <legend>Giờ khám <span class="slot-note" id="slot-note"></span></legend>
+            <div class="slots" id="slots"></div>
+            <p class="err" id="err-slot" hidden><svg class="ui-icon ui-icon--sm" aria-hidden="true"><use href="#i-info"/></svg>Chọn một khung giờ còn trống để tiếp tục.</p>
+          </fieldset>
+        </div>
+      </div>
+      <!-- Bước 2 -->
+      <div class="book__step" data-panel="2" hidden>
+        <div class="book__stack">
+          <div class="summary"><svg class="ui-icon" aria-hidden="true"><use href="#i-calendar"/></svg><span><b data-sum-when></b><br><span data-sum-svc class="muted"></span></span><button class="ui-btn ui-btn--ghost ui-btn--sm" type="button" data-go="1">Đổi</button></div>
+          <label class="field" for="f-name">Họ và tên
+            <input id="f-name" name="name" autocomplete="name" required aria-describedby="err-name">
+            <span class="err" id="err-name" hidden><svg class="ui-icon ui-icon--sm" aria-hidden="true"><use href="#i-info"/></svg>Nhập họ tên để lễ tân gọi đúng tên bạn.</span>
+          </label>
+          <label class="field" for="f-phone">Số điện thoại (Zalo)
+            <input id="f-phone" name="phone" type="tel" inputmode="tel" autocomplete="tel" required aria-describedby="hint-phone err-phone">
+            <span class="hint" id="hint-phone">Lễ tân gọi xác nhận trong 15 phút (giờ làm việc).</span>
+            <span class="err" id="err-phone" hidden><svg class="ui-icon ui-icon--sm" aria-hidden="true"><use href="#i-info"/></svg>Nhập số điện thoại 10 chữ số, ví dụ 0905 123 456.</span>
+          </label>
+          <label class="field" for="f-note">Ghi chú cho bác sĩ <span class="hint">(không bắt buộc)</span>
+            <textarea id="f-note" name="note" placeholder="Ví dụ: ê buốt răng hàm dưới bên trái khi uống lạnh"></textarea>
+          </label>
+          <label class="consent"><input type="checkbox" id="f-consent" required>
+            <span>Tôi đồng ý để Nha khoa Sông Hàn lưu thông tin này để đặt lịch. Thông tin sức khoẻ chỉ bác sĩ điều trị được xem.</span></label>
+          <p class="err" id="err-consent" hidden><svg class="ui-icon ui-icon--sm" aria-hidden="true"><use href="#i-info"/></svg>Cần bạn đồng ý để chúng tôi lưu lịch hẹn.</p>
+        </div>
+      </div>
+      <div class="book__foot" id="book-foot">
+        <button class="ui-btn ui-btn--primary" type="submit" id="submit"><span data-btn-label>Tiếp tục</span><svg class="ui-icon" aria-hidden="true"><use href="#i-arrow-right"/></svg></button>
+        <p data-foot-note="1">Chưa cần trả trước. Huỷ hoặc đổi giờ miễn phí qua Zalo.</p>
+        <p data-foot-note="2" hidden>Lỗi gửi? Gọi <a href="tel:02363888247">0236 3888 247</a>, thông tin bạn nhập vẫn được giữ.</p>
+      </div>
+      <!-- Bước 3 -->
+      <div class="book__step" data-panel="3" hidden tabindex="-1">
+        <div class="done" role="status">
+          <span class="done__icon"><svg class="ui-icon" aria-hidden="true"><use href="#i-check"/></svg></span>
+          <h3>Đã giữ chỗ cho bạn</h3>
+          <dl><dt>Thời gian</dt><dd data-sum-when></dd><dt>Dịch vụ</dt><dd data-sum-svc></dd><dt>Địa chỉ</dt><dd>214 Nguyễn Văn Linh, Đà Nẵng</dd></dl>
+          <p class="body">Lễ tân sẽ gọi xác nhận trong 15 phút và nhắn nhắc lịch qua Zalo trước 1 ngày. Nhớ mang CCCD nếu muốn dùng bảo hiểm.</p>
+          <button class="ui-btn ui-btn--outline" type="button" data-reset>Đặt thêm lịch cho người nhà</button>
+        </div>
+      </div>
+    </form>
+  </div>
+</section>
+
+<!-- Tín hiệu tin cậy ngành y tế (ind.healthcare.trust_signals) — số giấy phép là VÍ DỤ -->
+<section class="sec--tint" aria-label="Cam kết của phòng khám">
+  <div class="wrap trust">
+    <div><svg class="ui-icon" aria-hidden="true"><use href="#i-shield"/></svg><b>Giấy phép của Sở Y tế</b><span>Số 0126/ĐNA-GPHĐ (ví dụ), treo tại quầy lễ tân</span></div>
+    <div><svg class="ui-icon" aria-hidden="true"><use href="#i-check"/></svg><b>Dụng cụ tiệt trùng từng ca</b><span>Túi niêm phong, mở trước mặt bạn</span></div>
+    <div><svg class="ui-icon" aria-hidden="true"><use href="#i-file"/></svg><b>Báo giá bằng văn bản</b><span>Ký trước khi điều trị, không phát sinh</span></div>
+    <div><svg class="ui-icon" aria-hidden="true"><use href="#i-card"/></svg><b>Trả góp 0% qua thẻ</b><span>Cho niềng răng và implant, 6–12 tháng</span></div>
+  </div>
+</section>
+
+<!-- ===== Dịch vụ & bảng giá — giá VÍ DỤ, đã gồm VAT ===== -->
+<section class="sec" id="dich-vu" aria-labelledby="h-dv">
+  <div class="wrap svc-grid">
+    <div class="svc-aside">
+      <p class="eyebrow">Dịch vụ &amp; bảng giá</p>
+      <h2 id="h-dv">Giá niêm yết, nói trước khi làm</h2>
+      <p class="body">Giá dưới đây đã gồm VAT. Sau khi khám, bác sĩ đưa bạn bản kế hoạch điều trị có từng hạng mục và chi phí.</p>
+      <p class="note"><svg class="ui-icon" aria-hidden="true"><use href="#i-info"/></svg><span>Có hoá đơn VAT cho công ty và giấy tờ để thanh toán bảo hiểm sức khoẻ tư nhân.</span></p>
+    </div>
+    <ul class="svc-list">
+      <li class="svc-item" id="dv-kham">
+        <span class="svc-ico"><svg class="ui-icon" aria-hidden="true"><use href="#i-tooth"/></svg></span>
+        <div class="svc-main">
+          <h3>Khám tổng quát &amp; cạo vôi</h3>
+          <p class="body">Chụp phim toàn hàm, kiểm tra sâu răng, nướu, khớp cắn. Nên làm 6 tháng một lần, kể cả khi răng không đau.</p>
+          <ul class="svc-meta"><li><svg class="ui-icon ui-icon--sm" aria-hidden="true"><use href="#i-clock"/></svg>45 phút</li><li><svg class="ui-icon ui-icon--sm" aria-hidden="true"><use href="#i-users"/></svg>Trẻ từ 3 tuổi</li></ul>
+        </div>
+        <div class="svc-price"><small>Khám + cạo vôi</small><b>450.000&#8239;₫</b><a class="ui-btn ui-btn--link" href="#dat-lich" data-pick="Khám tổng quát">Đặt lịch khám</a></div>
+      </li>
+      <li class="svc-item" id="dv-nieng">
+        <span class="svc-ico"><svg class="ui-icon" aria-hidden="true"><use href="#i-braces"/></svg></span>
+        <div class="svc-main">
+          <h3>Niềng răng (chỉnh nha)</h3>
+          <p class="body">Kéo răng lệch, hô, móm về đúng vị trí bằng mắc cài hoặc khay nhựa trong suốt. Tái khám 4–6 tuần một lần, có lịch buổi tối cho người đi làm.</p>
+          <dl class="price-rows">
+            <div><dt>Mắc cài kim loại</dt><dd>từ 28.000.000&#8239;₫</dd></div>
+            <div><dt>Mắc cài sứ (cùng màu răng)</dt><dd>từ 38.000.000&#8239;₫</dd></div>
+            <div><dt>Khay trong suốt</dt><dd>từ 65.000.000&#8239;₫</dd></div>
+          </dl>
+          <ul class="svc-meta"><li><svg class="ui-icon ui-icon--sm" aria-hidden="true"><use href="#i-calendar"/></svg>Thường 18–24 tháng</li><li><svg class="ui-icon ui-icon--sm" aria-hidden="true"><use href="#i-card"/></svg>Trả góp 0%</li></ul>
+        </div>
+        <div class="svc-price"><small>Trọn gói từ</small><b>28 tr&#8239;₫</b><a class="ui-btn ui-btn--link" href="#dat-lich" data-pick="Niềng răng">Đặt lịch tư vấn</a></div>
+      </li>
+      <li class="svc-item" id="dv-implant">
+        <span class="svc-ico"><svg class="ui-icon" aria-hidden="true"><use href="#i-implant"/></svg></span>
+        <div class="svc-main">
+          <h3>Trồng răng implant</h3>
+          <p class="body">Cấy một trụ titan vào xương hàm để thay chân răng đã mất, rồi gắn răng sứ lên trên. Ăn nhai như răng thật, không mài răng bên cạnh.</p>
+          <ul class="svc-meta"><li><svg class="ui-icon ui-icon--sm" aria-hidden="true"><use href="#i-calendar"/></svg>2–3 lần hẹn trong 3–4 tháng</li><li><svg class="ui-icon ui-icon--sm" aria-hidden="true"><use href="#i-shield"/></svg>Bảo hành trụ 10 năm</li></ul>
+        </div>
+        <div class="svc-price"><small>Mỗi răng, gồm răng sứ</small><b>16,5 tr&#8239;₫</b><a class="ui-btn ui-btn--link" href="#dat-lich" data-pick="Trồng răng implant">Đặt lịch tư vấn</a></div>
+      </li>
+      <li class="svc-item" id="dv-tay">
+        <span class="svc-ico"><svg class="ui-icon" aria-hidden="true"><use href="#i-sparkle"/></svg></span>
+        <div class="svc-main">
+          <h3>Tẩy trắng răng</h3>
+          <p class="body">Gel làm trắng kết hợp đèn chiếu tại ghế, sáng hơn 2–4 tông sau một buổi. Bác sĩ khám men răng trước để tránh ê buốt.</p>
+          <ul class="svc-meta"><li><svg class="ui-icon ui-icon--sm" aria-hidden="true"><use href="#i-clock"/></svg>Một buổi 60–90 phút</li><li><svg class="ui-icon ui-icon--sm" aria-hidden="true"><use href="#i-briefcase"/></svg>Làm được sau giờ làm</li></ul>
+        </div>
+        <div class="svc-price"><small>Tại phòng khám</small><b>2.500.000&#8239;₫</b><a class="ui-btn ui-btn--link" href="#dat-lich" data-pick="Tẩy trắng">Đặt lịch tẩy trắng</a></div>
+      </li>
+    </ul>
+  </div>
+</section>
+
+<!-- ===== Lần đầu đến khám (ptn.section-how-it-works) ===== -->
+<section class="sec sec--tint" aria-labelledby="h-visit">
+  <div class="wrap">
+    <div class="sec-head">
+      <p class="eyebrow">Lần đầu đến khám</p>
+      <h2 id="h-visit">Bạn biết trước mình sẽ được làm gì</h2>
+    </div>
+    <ol class="visit">
+      <li><span><svg class="ui-icon ui-icon--sm" aria-hidden="true"><use href="#i-clock"/></svg>Khoảng 20 phút</span><h3>Chụp phim và khám</h3><p class="body">Chụp phim toàn hàm kỹ thuật số, liều tia thấp. Bác sĩ kiểm tra từng răng và nướu.</p></li>
+      <li><span><svg class="ui-icon ui-icon--sm" aria-hidden="true"><use href="#i-chat"/></svg>Khoảng 15 phút</span><h3>Xem phim cùng bác sĩ</h3><p class="body">Bác sĩ chỉ trên màn hình răng nào cần làm, vì sao, và việc nào có thể chờ.</p></li>
+      <li><span><svg class="ui-icon ui-icon--sm" aria-hidden="true"><use href="#i-file"/></svg>Mang về nhà</span><h3>Nhận kế hoạch có giá</h3><p class="body">Bản kế hoạch điều trị in sẵn chi phí. Bạn về bàn với gia đình rồi quyết định.</p></li>
+    </ol>
+  </div>
+</section>
+
+<!-- ===== Cho gia đình / cho người đi làm ===== -->
+<section class="sec" aria-labelledby="h-aud">
+  <div class="wrap">
+    <div class="sec-head">
+      <p class="eyebrow">Ai hay đến đây</p>
+      <h2 id="h-aud">Một phòng khám cho cả nhà, xếp lịch quanh giờ làm</h2>
+    </div>
+    <div class="split">
+      <article class="aud">
+        <div class="aud__art" aria-hidden="true">
+          <svg viewBox="0 0 560 245" preserveAspectRatio="xMidYMid slice">
+            <rect class="f-wall" width="560" height="245"/>
+            <rect class="f-pri-soft" x="0" y="190" width="560" height="55"/>
+            <rect class="f-surf" x="36" y="36" width="120" height="86" rx="10"/>
+            <path class="f-line" d="M56 64h80M56 84h56M56 104h68"/>
+            <circle class="f-skin" cx="262" cy="96" r="30"/><path class="f-pri" d="M212 190c4-44 24-62 50-62s46 18 50 62z"/>
+            <circle class="f-skin" cx="350" cy="104" r="26"/><path class="f-amber" d="M306 190c3-38 20-54 44-54s41 16 44 54z"/>
+            <circle class="f-skin" cx="430" cy="134" r="19"/><path class="f-pri-soft" d="M398 190c2-26 14-38 32-38s30 12 32 38z"/>
+            <path class="f-hair" d="M232 90c4-22 22-30 40-24 10 4 18 14 20 28-10-10-26-12-38-6-8 4-16 6-22 2zM326 98c4-16 16-24 30-20 8 2 14 10 18 20-10-4-20-6-30-4-8 1-14 4-18 4zM412 130c2-12 10-18 20-16 8 2 14 8 16 16-12-6-24-4-36 0z"/>
+            <rect class="f-surf" x="478" y="40" width="50" height="50" rx="25"/><path class="f-muted" d="M503 52v13l9 6" style="fill:none;stroke:var(--color-border-strong);stroke-width:3;stroke-linecap:round"/>
+          </svg>
+        </div>
+        <h3><svg class="ui-icon" aria-hidden="true" style="vertical-align:-3px;margin-right:var(--space-2);color:var(--color-text-link)"><use href="#i-users"/></svg>Cho gia đình</h3>
+        <ul class="ticks">
+          <li><svg class="ui-icon" aria-hidden="true"><use href="#i-check"/></svg><span><b>Đặt lịch liền nhau cho 2–4 người</b> — cả nhà khám trong một buổi sáng Chủ nhật.</span></li>
+          <li><svg class="ui-icon" aria-hidden="true"><use href="#i-check"/></svg><span><b>Bác sĩ răng trẻ em riêng</b>, giải thích bằng mô hình trước khi làm để bé không sợ.</span></li>
+          <li><svg class="ui-icon" aria-hidden="true"><use href="#i-check"/></svg><span><b>Hồ sơ răng của cả nhà</b> lưu chung một số điện thoại, nhắc lịch khám 6 tháng.</span></li>
+        </ul>
+      </article>
+      <article class="aud">
+        <div class="aud__art" aria-hidden="true">
+          <svg viewBox="0 0 560 245" preserveAspectRatio="xMidYMid slice">
+            <rect class="f-wall" width="560" height="245"/>
+            <rect class="f-surf" x="60" y="44" width="250" height="160" rx="14"/>
+            <rect class="f-pri" x="60" y="44" width="250" height="36" rx="14"/><rect class="f-pri" x="60" y="66" width="250" height="14"/>
+            <g class="f-line"><path d="M60 118h250M60 160h250M122 80v124M184 80v124M246 80v124"/></g>
+            <rect class="f-pri-soft" x="190" y="124" width="50" height="30" rx="6"/>
+            <circle class="f-surf" cx="420" cy="118" r="74"/>
+            <circle cx="420" cy="118" r="74" style="fill:none;stroke:var(--color-border-default);stroke-width:3"/>
+            <path d="M420 118V72M420 118l-36 18" style="fill:none;stroke:var(--color-action-primary);stroke-width:6;stroke-linecap:round"/>
+            <circle class="f-pri" cx="420" cy="118" r="7"/>
+          </svg>
+        </div>
+        <h3><svg class="ui-icon" aria-hidden="true" style="vertical-align:-3px;margin-right:var(--space-2);color:var(--color-text-link)"><use href="#i-briefcase"/></svg>Cho người đi làm</h3>
+        <ul class="ticks">
+          <li><svg class="ui-icon" aria-hidden="true"><use href="#i-check"/></svg><span><b>Lịch tối đến 20:00</b> từ thứ Hai đến thứ Sáu; khung 18:00–19:30 nên đặt trước 2–3 ngày.</span></li>
+          <li><svg class="ui-icon" aria-hidden="true"><use href="#i-check"/></svg><span><b>Đúng giờ hẹn</b>: nếu phải chờ quá 15 phút, lễ tân nhắn Zalo báo trước.</span></li>
+          <li><svg class="ui-icon" aria-hidden="true"><use href="#i-check"/></svg><span><b>Hoá đơn VAT công ty</b> và hồ sơ để thanh toán bảo hiểm sức khoẻ.</span></li>
+        </ul>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- ===== Bác sĩ — tên, số CCHN là VÍ DỤ; thay ảnh minh hoạ bằng ảnh thật ===== -->
+<section class="sec sec--tint" id="bac-si" aria-labelledby="h-bs">
+  <div class="wrap">
+    <div class="sec-head">
+      <p class="eyebrow">Đội ngũ bác sĩ</p>
+      <h2 id="h-bs">Mỗi ca do một bác sĩ theo từ đầu đến cuối</h2>
+      <p class="body">Bạn biết tên bác sĩ của mình, và lần tái khám nào cũng gặp lại người đó.</p>
+    </div>
+    <div class="docs">
+      <article class="doc">
+        <div class="doc__photo" aria-hidden="true"><svg viewBox="0 0 400 300" preserveAspectRatio="xMidYMid slice"><rect class="f-pri-soft" width="400" height="300"/><circle class="f-surf" cx="330" cy="60" r="90" opacity=".5"/><path class="f-coat" d="M90 300c6-70 50-104 110-104s104 34 110 104z"/><path class="f-pri" d="M176 200l24 50 24-50c-8-3-16-4-24-4s-16 1-24 4z"/><circle class="f-skin" cx="200" cy="132" r="48"/><path class="f-hair" d="M150 128c0-40 22-60 52-60s50 22 48 56c-10-18-30-26-52-24-18 2-34 10-48 28z"/></svg></div>
+        <div><h3>BS.CKI Nguyễn Minh Anh</h3><p class="doc__role">Chỉnh nha · Niềng răng</p></div>
+        <p class="body">11 năm chỉnh nha, đã theo hơn một nghìn ca niềng cho học sinh và người đi làm.</p>
+        <p class="doc__lic"><svg class="ui-icon ui-icon--sm" aria-hidden="true"><use href="#i-shield"/></svg>CCHN 004512/ĐNA-CCHN (ví dụ)</p>
+      </article>
+      <article class="doc">
+        <div class="doc__photo" aria-hidden="true"><svg viewBox="0 0 400 300" preserveAspectRatio="xMidYMid slice"><rect class="f-wall" width="400" height="300"/><circle class="f-pri-soft" cx="70" cy="70" r="80"/><path class="f-pri" d="M90 300c6-70 50-104 110-104s104 34 110 104z"/><path class="f-coat" d="M180 198l20 36 20-36c-6-2-13-3-20-3s-14 1-20 3z"/><circle class="f-skin" cx="200" cy="132" r="48"/><path class="f-hair" d="M152 122c2-34 22-50 50-50 26 0 44 16 46 44-12-12-28-16-48-16-20 0-36 8-48 22z"/></svg></div>
+        <div><h3>ThS.BS Trần Gia Huy</h3><p class="doc__role">Implant · Phục hình răng</p></div>
+        <p class="body">Tu nghiệp cấy ghép implant tại Hàn Quốc, phụ trách các ca mất răng và làm răng sứ.</p>
+        <p class="doc__lic"><svg class="ui-icon ui-icon--sm" aria-hidden="true"><use href="#i-shield"/></svg>CCHN 003877/ĐNA-CCHN (ví dụ)</p>
+      </article>
+      <article class="doc">
+        <div class="doc__photo" aria-hidden="true"><svg viewBox="0 0 400 300" preserveAspectRatio="xMidYMid slice"><rect class="f-amber" width="400" height="300" opacity=".55"/><circle class="f-surf" cx="340" cy="250" r="100" opacity=".5"/><path class="f-coat" d="M90 300c6-70 50-104 110-104s104 34 110 104z"/><path class="f-pri-soft" d="M176 200l24 50 24-50c-8-3-16-4-24-4s-16 1-24 4z"/><circle class="f-skin" cx="200" cy="132" r="48"/><path class="f-hair" d="M146 150c-6-52 18-80 56-80 36 0 58 26 52 78-6-26-20-44-42-50-24 6-52 20-66 52z"/></svg></div>
+        <div><h3>BS Lê Thu Hà</h3><p class="doc__role">Răng trẻ em · Khám tổng quát</p></div>
+        <p class="body">Khám cho trẻ từ 3 tuổi, trám răng sữa, bôi chất phòng sâu răng; nhẹ nhàng với bé hay sợ.</p>
+        <p class="doc__lic"><svg class="ui-icon ui-icon--sm" aria-hidden="true"><use href="#i-shield"/></svg>CCHN 006230/ĐNA-CCHN (ví dụ)</p>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- ===== Câu chuyện bệnh nhân — nội dung VÍ DỤ, cần sự đồng ý của bệnh nhân khi dùng thật ===== -->
+<section class="sec" aria-labelledby="h-story">
+  <div class="wrap story">
+    <div >
+      <p class="eyebrow">Bệnh nhân kể lại</p>
+      <h2 id="h-story" class="ui-sr-only">Bệnh nhân kể lại</h2>
+      <blockquote>
+        <p>“Tôi làm ca ở khu công nghệ cao, chỉ rảnh sau 18 giờ. Hai năm niềng răng ở đây chưa phải xin nghỉ buổi nào.”</p>
+        <footer><b>Phạm Quốc Bảo, 29 tuổi</b><span>Kỹ sư phần mềm · niềng mắc cài sứ 2024–2026</span></footer>
+      </blockquote>
+      <div class="quotes">
+        <figure><p>“Bé nhà mình 5 tuổi, lần đầu đi khám mà không khóc. Bác sĩ cho bé cầm gương xem răng trước.”</p><figcaption>Võ Ngọc Lan · mẹ của bé Nhím, Sơn Trà</figcaption></figure>
+      </div>
+    </div>
+    <figure class="ba-wrap">
+      <div class="ui-ba">
+        <div class="ui-ba__img" aria-hidden="true"><svg viewBox="0 0 500 400" preserveAspectRatio="xMidYMid slice"><rect class="f-mouth" width="500" height="400"/><path class="f-gum" d="M30 120c80-50 360-50 440 0v40H30z"/><g class="f-tooth-a"><rect x="60" y="138" width="56" height="110" rx="22"/><rect x="118" y="134" width="64" height="124" rx="24"/><rect x="184" y="130" width="64" height="132" rx="24"/><rect x="252" y="130" width="64" height="132" rx="24"/><rect x="318" y="134" width="64" height="124" rx="24"/><rect x="384" y="138" width="56" height="110" rx="22"/></g><path class="f-gum" d="M30 300c80 50 360 50 440 0v-24H30z"/><g class="f-tooth-a"><rect x="80" y="262" width="54" height="40" rx="16"/><rect x="138" y="264" width="54" height="44" rx="16"/><rect x="196" y="266" width="52" height="46" rx="16"/><rect x="252" y="266" width="52" height="46" rx="16"/><rect x="308" y="264" width="54" height="44" rx="16"/><rect x="366" y="262" width="54" height="40" rx="16"/></g></svg></div>
+        <div class="ui-ba__img ui-ba__after" aria-hidden="true"><svg viewBox="0 0 500 400" preserveAspectRatio="xMidYMid slice"><rect class="f-mouth" width="500" height="400"/><path class="f-gum" d="M30 120c80-50 360-50 440 0v40H30z"/><g class="f-tooth-b"><rect x="60" y="138" width="56" height="110" rx="22"/><rect x="118" y="134" width="64" height="124" rx="24"/><rect x="184" y="130" width="64" height="132" rx="24"/><rect x="252" y="130" width="64" height="132" rx="24"/><rect x="318" y="134" width="64" height="124" rx="24"/><rect x="384" y="138" width="56" height="110" rx="22"/></g><path class="f-gum" d="M30 300c80 50 360 50 440 0v-24H30z"/><g class="f-tooth-b"><rect x="80" y="262" width="54" height="40" rx="16"/><rect x="138" y="264" width="54" height="44" rx="16"/><rect x="196" y="266" width="52" height="46" rx="16"/><rect x="252" y="266" width="52" height="46" rx="16"/><rect x="308" y="264" width="54" height="44" rx="16"/><rect x="366" y="262" width="54" height="40" rx="16"/></g></svg></div>
+        <span class="ui-ba__label" style="left:var(--space-3)">Trước · A3,5</span>
+        <span class="ui-ba__label" style="right:var(--space-3)">Sau 1 buổi · B1</span>
+        <input type="range" min="0" max="100" value="50" aria-label="Kéo để so sánh màu răng trước và sau tẩy trắng">
+        <span class="ui-ba__handle" aria-hidden="true"></span>
+      </div>
+      <figcaption>Minh hoạ thang màu răng VITA trước và sau một buổi tẩy trắng. Kết quả thực tế tuỳ men răng của mỗi người.</figcaption>
+    </figure>
+  </div>
+</section>
+
+<!-- ===== Hỏi đáp (ptn.section-faq) ===== -->
+<section class="sec sec--tint" id="hoi-dap" aria-labelledby="h-faq">
+  <div class="wrap faq-grid">
+    <div class="sec-head" style="margin-bottom:0">
+      <p class="eyebrow">Hỏi đáp</p>
+      <h2 id="h-faq">Những điều hay được hỏi trước khi đặt lịch</h2>
+      <p class="body">Câu hỏi khác? Nhắn Zalo <a href="tel:0905247115" class="num">0905 247 115</a>, lễ tân trả lời trong giờ làm việc.</p>
+    </div>
+    <div class="faq">
+      <details open><summary>Lần đầu đến khám mất bao lâu và tốn bao nhiêu?<svg class="ui-icon" aria-hidden="true"><use href="#i-chevron-down"/></svg></summary><div><p class="body">Khoảng 45 phút. Phí khám và chụp phim toàn hàm là 200.000 ₫, được trừ vào chi phí nếu bạn điều trị tại đây trong 30 ngày.</p></div></details>
+      <details><summary>Niềng răng ở tuổi 30 có muộn không?<svg class="ui-icon" aria-hidden="true"><use href="#i-chevron-down"/></svg></summary><div><p class="body">Không. Người lớn vẫn niềng được nếu nướu và xương hàm khoẻ; thời gian có thể dài hơn trẻ em vài tháng. Bác sĩ sẽ xem phim và nói rõ trước khi bạn quyết định.</p></div></details>
+      <details><summary>Cấy implant có đau không?<svg class="ui-icon" aria-hidden="true"><use href="#i-chevron-down"/></svg></summary><div><p class="body">Bạn được gây tê tại chỗ nên không đau khi cấy. Sau đó có thể ê nhẹ 2–3 ngày, uống thuốc giảm đau thông thường là đủ. Phần lớn bệnh nhân đi làm lại ngay hôm sau.</p></div></details>
+      <details><summary>Tẩy trắng có làm mỏng men răng?<svg class="ui-icon" aria-hidden="true"><use href="#i-chevron-down"/></svg></summary><div><p class="body">Không, nếu làm đúng nồng độ và có bác sĩ theo dõi. Một số người ê buốt thoáng qua trong 24 giờ đầu; bác sĩ sẽ bôi thuốc chống ê trước khi làm.</p></div></details>
+      <details><summary>Có nhận bảo hiểm y tế không?<svg class="ui-icon" aria-hidden="true"><use href="#i-chevron-down"/></svg></summary><div><p class="body">Phòng khám chưa nhận bảo hiểm y tế nhà nước. Chúng tôi cung cấp hoá đơn và hồ sơ để bạn tự thanh toán với các gói bảo hiểm sức khoẻ tư nhân có quyền lợi nha khoa.</p></div></details>
+      <details><summary>Trẻ mấy tuổi nên đi khám răng lần đầu?<svg class="ui-icon" aria-hidden="true"><use href="#i-chevron-down"/></svg></summary><div><p class="body">Nên cho bé đi khám khi mọc đủ răng sữa, khoảng 2,5–3 tuổi, rồi 6 tháng một lần. Lần đầu chủ yếu để bé làm quen, không làm gì nếu bé chưa sẵn sàng.</p></div></details>
+    </div>
+  </div>
+</section>
+
+<!-- ===== Giờ mở cửa & chỉ đường ===== -->
+<section class="sec" id="lien-he" aria-labelledby="h-lh">
+  <div class="wrap">
+    <div class="visit-us">
+      <div class="visit-us__info">
+        <p class="eyebrow">Giờ mở cửa &amp; chỉ đường</p>
+        <h2 id="h-lh">Cách cầu Rồng 5 phút chạy xe</h2>
+        <ul class="contact">
+          <li><svg class="ui-icon" aria-hidden="true"><use href="#i-map-pin"/></svg><div><a href="#lien-he">214 Nguyễn Văn Linh, Hải Châu, Đà Nẵng</a><span>Đối diện cây xăng, tầng trệt</span></div></li>
+          <li><svg class="ui-icon" aria-hidden="true"><use href="#i-car"/></svg><div>Đỗ ô tô miễn phí trong hẻm bên hông<span>Xe máy có bảo vệ trông</span></div></li>
+          <li><svg class="ui-icon" aria-hidden="true"><use href="#i-phone"/></svg><div><a href="tel:02363888247" class="num">0236 3888 247</a><span>Zalo &amp; ca cấp: 0905 247 115</span></div></li>
+        </ul>
+        <dl class="ui-hours" id="hours">
+          <dt data-d="1">Thứ Hai – Thứ Sáu</dt><dd data-d="1">8:00–20:00</dd>
+          <dt data-d="6">Thứ Bảy</dt><dd data-d="6">8:00–17:00</dd>
+          <dt data-d="0">Chủ nhật</dt><dd data-d="0">8:00–12:00</dd>
+        </dl>
+      </div>
+      <div class="map" role="img" aria-label="Sơ đồ: phòng khám trên đường Nguyễn Văn Linh, phía tây cầu Rồng và sông Hàn">
+        <svg viewBox="0 0 640 440" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+          <rect class="f-bg" width="640" height="440"/>
+          <rect class="f-park" x="40" y="40" width="150" height="110" rx="14"/>
+          <path class="f-river" d="M470 0c-30 90 30 160 10 240s-60 120-40 200h200V0z"/>
+          <g class="f-road"><path d="M0 250h640" style="stroke-width:26"/><path d="M250 0v440" style="stroke-width:18"/><path d="M110 440L180 0" style="stroke-width:14"/><path d="M0 120h470" style="stroke-width:12"/><path d="M0 370h460" style="stroke-width:12"/><path d="M380 0v440" style="stroke-width:12"/></g>
+          <path d="M440 250h200" style="stroke:color-mix(in oklab, var(--color-data-3) 60%, var(--color-surface-raised));stroke-width:14;fill:none"/>
+          <text class="f-label" x="16" y="232">Nguyễn Văn Linh</text>
+          <text class="f-label" x="500" y="228">Cầu Rồng</text>
+          <text class="f-label" x="520" y="110">Sông Hàn</text>
+          <text class="f-label" x="52" y="100">CV 29/3</text>
+          <g transform="translate(314 250)"><path class="f-pri" d="M0 0c-16-18-24-30-24-42a24 24 0 0148 0c0 12-8 24-24 42z" transform="translate(0 -6)"/><circle class="f-surf" cx="0" cy="-48" r="9"/></g>
+          <rect class="f-surf" x="236" y="268" width="176" height="40" rx="8"/>
+          <text class="f-label" x="250" y="294" style="fill:var(--color-text-default)">Nha khoa Sông Hàn</text>
+        </svg>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== CTA lặp lại (ptn.section-cta-band) ===== -->
+<section class="sec" style="padding-top:0" aria-labelledby="h-cta">
+  <div class="wrap">
+    <div class="band">
+      <div>
+        <h2 id="h-cta">Sáu tháng chưa khám răng? Đặt một buổi tối tuần này.</h2>
+        <p class="body">Khung 18:00–19:30 còn trống vài chỗ. Lễ tân gọi xác nhận trong 15 phút.</p>
+      </div>
+      <div class="row">
+        <a class="ui-btn ui-btn--primary ui-btn--lg" href="#dat-lich">Chọn giờ khám<svg class="ui-icon" aria-hidden="true"><use href="#i-arrow-right"/></svg></a>
+      </div>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer class="ui-footer ui-footer--local">
+  <div class="wrap">
+    <div class="ui-footer__grid">
+      <div>
+        <a class="brand" href="#"><span class="brand__mark"><svg class="ui-icon" aria-hidden="true"><use href="#i-tooth"/></svg></span><span class="brand__name"><b>Nha khoa Sông Hàn</b><small>Nha khoa gia đình · Đà Nẵng</small></span></a>
+        <p class="muted" style="margin-top:var(--space-4);font-size:var(--font-size-sm);max-width:36ch">Phòng khám răng hàm mặt tư nhân. Giấy phép hoạt động số 0126/ĐNA-GPHĐ (ví dụ) do Sở Y tế Đà Nẵng cấp.</p>
+      </div>
+      <div><h3>Dịch vụ</h3><ul><li><a href="#dv-kham">Khám tổng quát</a></li><li><a href="#dv-nieng">Niềng răng</a></li><li><a href="#dv-implant">Trồng răng implant</a></li><li><a href="#dv-tay">Tẩy trắng</a></li></ul></div>
+      <div><h3>Liên hệ</h3><ul><li><a href="tel:02363888247">0236 3888 247</a></li><li><a href="tel:0905247115">Zalo 0905 247 115</a></li><li><a href="mailto:lichhen@nhakhoasonghan.vn">lichhen@nhakhoasonghan.vn</a></li><li><a href="#lien-he">214 Nguyễn Văn Linh, Hải Châu</a></li></ul></div>
+    </div>
+    <div class="ui-footer__legal"><span>© 2026 Nha khoa Sông Hàn (ví dụ)</span><span><a href="#">Chính sách bảo mật dữ liệu sức khoẻ</a> · <a href="#">Điều khoản đặt lịch</a></span></div>
+  </div>
+</footer>
+
+<div class="ui-cta-bar" id="cta-bar" data-state="hidden">
+  <a class="ui-btn ui-btn--outline ui-btn--icon" href="tel:02363888247" aria-label="Gọi phòng khám" style="flex:none;width:var(--size-target-touch-android)"><svg class="ui-icon" aria-hidden="true"><use href="#i-phone"/></svg></a>
+  <a class="ui-btn ui-btn--primary" href="#dat-lich">Chọn giờ khám</a>
+</div>
+
+<script>
+/* ===== skill/kit/kit.js (inline) ===== */
+/* webapp-ui-design kit.js — hành vi cho kit.css. Không phụ thuộc thư viện. MIT.
+   Gọi UIKit.init(root?) sau khi DOM sẵn sàng. Mỗi phần tự bỏ qua nếu không có markup tương ứng.
+   Nguyên tắc: dùng <dialog>/popover gốc (không tự viết focus trap), tôn trọng prefers-reduced-motion, nhớ lựa chọn người dùng. */
+(function (w, d) {
+  "use strict";
+  var reduce = w.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  var store = {
+    get: function (k) { try { return JSON.parse(localStorage.getItem("ui:" + k)); } catch (e) { return null; } },
+    set: function (k, v) { try { localStorage.setItem("ui:" + k, JSON.stringify(v)); } catch (e) {} }
+  };
+  var sess = { get: function (k) { try { return sessionStorage.getItem("ui:" + k); } catch (e) { return null; } }, set: function (k) { try { sessionStorage.setItem("ui:" + k, "1"); } catch (e) {} } };
+  function $$(sel, root) { return Array.prototype.slice.call((root || d).querySelectorAll(sel)); }
+  function days(n) { return Date.now() + n * 864e5; }
+
+  /* Header dính: thêm "scrolled"; phone ẩn khi cuộn xuống, hiện khi cuộn lên (NN/g: partially persistent). */
+  function header(root) {
+    $$(".ui-header", root).forEach(function (h) {
+      d.documentElement.style.setProperty("--ui-header-h", h.offsetHeight + "px");
+      var last = w.scrollY, ticking = false, hideOnScroll = h.hasAttribute("data-headroom");
+      function update() {
+        var y = w.scrollY, st = [];
+        if (y > 8) st.push("scrolled");
+        var menuOpen = h.querySelector('[aria-expanded="true"]');
+        if (hideOnScroll && !reduce && !menuOpen && y > h.offsetHeight * 2) {
+          if (y > last + 8) st.push("hidden"); else if (y > last - 6 && /hidden/.test(h.dataset.state || "")) st.push("hidden");
+        }
+        h.dataset.state = st.join(" "); last = y; ticking = false;
+      }
+      w.addEventListener("scroll", function () { if (!ticking) { ticking = true; w.requestAnimationFrame(update); } }, { passive: true });
+      h.addEventListener("focusin", function () { h.dataset.state = (h.dataset.state || "").replace("hidden", ""); });
+      update();
+    });
+  }
+
+  /* Menu mobile toàn màn */
+  function mobileMenu(root) {
+    $$("[data-ui-menu-toggle]", root).forEach(function (btn) {
+      var panel = d.getElementById(btn.getAttribute("aria-controls"));
+      if (!panel) return;
+      function set(open) {
+        btn.setAttribute("aria-expanded", String(open)); panel.hidden = !open;
+        d.documentElement.style.overflow = open ? "hidden" : "";
+        if (open) { var f = panel.querySelector("a,button"); f && f.focus(); } else btn.focus();
+      }
+      btn.addEventListener("click", function () { set(btn.getAttribute("aria-expanded") !== "true"); });
+      panel.addEventListener("keydown", function (e) { if (e.key === "Escape") set(false); });
+      $$("[data-ui-menu-close]", panel).forEach(function (c) { c.addEventListener("click", function () { set(false); }); });
+    });
+  }
+
+  /* Mega menu: click/Enter mở ngay; hover mở sau 500ms, đóng sau 500ms khi rời cả trigger lẫn panel (NN/g). */
+  function mega(root) {
+    $$("[data-ui-mega]", root).forEach(function (btn) {
+      var panel = d.getElementById(btn.getAttribute("aria-controls")), li = btn.closest("li") || btn.parentNode, tOpen, tClose;
+      if (!panel) return;
+      var finePointer = w.matchMedia("(hover: hover) and (pointer: fine)").matches;
+      function set(open) {
+        clearTimeout(tOpen); clearTimeout(tClose);
+        $$("[data-ui-mega][aria-expanded='true']").forEach(function (o) { if (o !== btn) { o.setAttribute("aria-expanded", "false"); var p = d.getElementById(o.getAttribute("aria-controls")); p && (p.hidden = true); } });
+        btn.setAttribute("aria-expanded", String(open)); panel.hidden = !open;
+      }
+      btn.addEventListener("click", function () { set(btn.getAttribute("aria-expanded") !== "true"); });
+      if (finePointer) {
+        [li, panel].forEach(function (el) {
+          el.addEventListener("mouseenter", function () { clearTimeout(tClose); if (btn.getAttribute("aria-expanded") !== "true") tOpen = setTimeout(function () { set(true); }, 500); });
+          el.addEventListener("mouseleave", function () { clearTimeout(tOpen); tClose = setTimeout(function () { set(false); }, 500); });
+        });
+      }
+      d.addEventListener("keydown", function (e) { if (e.key === "Escape" && btn.getAttribute("aria-expanded") === "true") { set(false); btn.focus(); } });
+      d.addEventListener("click", function (e) { if (!li.contains(e.target) && !panel.contains(e.target)) { if (btn.getAttribute("aria-expanded") === "true") set(false); } });
+    });
+  }
+
+  /* Menu (role=menu) — bàn phím ↑↓ Home End, Esc; dùng popover gốc nếu có. Context menu: chuột phải / Shift+F10. */
+  function menus(root) {
+    function wire(menu, trigger) {
+      var items = function () { return $$('[role="menuitem"]:not([aria-disabled="true"])', menu); };
+      menu.addEventListener("keydown", function (e) {
+        var it = items(), i = it.indexOf(d.activeElement);
+        if (e.key === "ArrowDown") { e.preventDefault(); it[(i + 1) % it.length].focus(); }
+        else if (e.key === "ArrowUp") { e.preventDefault(); it[(i - 1 + it.length) % it.length].focus(); }
+        else if (e.key === "Home") { e.preventDefault(); it[0].focus(); }
+        else if (e.key === "End") { e.preventDefault(); it[it.length - 1].focus(); }
+      });
+      menu.addEventListener("toggle", function (e) {
+        if (trigger) trigger.setAttribute("aria-expanded", String(e.newState === "open"));
+        if (e.newState === "open") { var f = items()[0]; f && f.focus(); } else if (trigger && menu.contains(d.activeElement)) trigger.focus();
+      });
+      items().forEach(function (it) { it.addEventListener("click", function () { menu.hidePopover && menu.hidePopover(); }); });
+    }
+    $$("[data-ui-menu]", root).forEach(function (btn) {
+      var menu = d.getElementById(btn.getAttribute("popovertarget") || btn.getAttribute("aria-controls"));
+      if (!menu) return; wire(menu, btn);
+      menu.addEventListener("toggle", function (e) { if (e.newState === "open") place(menu, btn.getBoundingClientRect()); });
+    });
+    $$("[data-ui-contextmenu]", root).forEach(function (area) {
+      var menu = d.getElementById(area.getAttribute("data-ui-contextmenu")); if (!menu) return; wire(menu, null);
+      function open(x, y) { menu.showPopover(); place(menu, { left: x, right: x, top: y, bottom: y }); }
+      area.addEventListener("contextmenu", function (e) { e.preventDefault(); open(e.clientX, e.clientY); });
+      area.addEventListener("keydown", function (e) { if ((e.shiftKey && e.key === "F10") || e.key === "ContextMenu") { e.preventDefault(); var r = area.getBoundingClientRect(); open(r.left + 16, r.top + 16); } });
+    });
+  }
+  function place(el, r) {
+    var vw = w.innerWidth, vh = w.innerHeight, ew = el.offsetWidth, eh = el.offsetHeight, pad = 8;
+    var left = Math.min(Math.max(pad, r.left), vw - ew - pad), top = r.bottom + 4;
+    if (top + eh > vh - pad) top = Math.max(pad, r.top - eh - 4);
+    el.style.left = left + "px"; el.style.top = top + "px";
+  }
+
+  /* Dialog: <button data-ui-open="id">; đóng bằng [data-ui-close] hoặc form[method=dialog]; Back của trình duyệt đóng dialog. */
+  function dialogs(root) {
+    $$("[data-ui-open]", root).forEach(function (btn) {
+      btn.addEventListener("click", function () { open(d.getElementById(btn.getAttribute("data-ui-open"))); });
+    });
+    $$("dialog.ui-dialog", root).forEach(function (dlg) {
+      $$("[data-ui-close]", dlg).forEach(function (c) { c.addEventListener("click", function () { dlg.close(); }); });
+      if (dlg.hasAttribute("data-light-dismiss")) dlg.addEventListener("click", function (e) { if (e.target === dlg) dlg.close(); });
+      dlg.addEventListener("close", function () { if (history.state && history.state.uiDialog === dlg.id) history.back(); });
+    });
+    w.addEventListener("popstate", function () { $$("dialog.ui-dialog[open]").forEach(function (x) { x.close(); }); });
+  }
+  function open(dlg) {
+    if (!dlg || dlg.open) return;
+    if ($$("dialog.ui-dialog[open]").length) return; // không chồng overlay (NN/g)
+    dlg.showModal();
+    if (dlg.hasAttribute("data-back-closes")) history.pushState({ uiDialog: dlg.id }, "");
+  }
+
+  /* Lightbox: [data-ui-lightbox] chứa các button > img|svg; ←/→ chuyển, Esc đóng (dialog), Back đóng. */
+  function lightbox(root) {
+    $$("[data-ui-lightbox]", root).forEach(function (gal) {
+      var dlg = d.getElementById(gal.getAttribute("data-ui-lightbox")); if (!dlg) return;
+      var items = $$("button", gal), idx = 0, stage = dlg.querySelector(".ui-lightbox__img"), count = dlg.querySelector("[data-count]"), cap = dlg.querySelector("[data-caption]");
+      function show(i) {
+        idx = (i + items.length) % items.length; var src = items[idx].firstElementChild.cloneNode(true);
+        stage.replaceChildren(src); count && (count.textContent = (idx + 1) + " / " + items.length);
+        cap && (cap.textContent = items[idx].getAttribute("aria-label") || "");
+        dlg.setAttribute("aria-label", "Ảnh " + (idx + 1) + " trên " + items.length);
+      }
+      items.forEach(function (b, i) { b.addEventListener("click", function () { show(i); open(dlg); }); });
+      dlg.querySelector("[data-prev]").addEventListener("click", function () { show(idx - 1); });
+      dlg.querySelector("[data-next]").addEventListener("click", function () { show(idx + 1); });
+      dlg.addEventListener("keydown", function (e) { if (e.key === "ArrowLeft") show(idx - 1); if (e.key === "ArrowRight") show(idx + 1); });
+      var x0 = null;
+      stage.addEventListener("pointerdown", function (e) { x0 = e.clientX; });
+      stage.addEventListener("pointerup", function (e) { if (x0 !== null && Math.abs(e.clientX - x0) > 40) show(idx + (e.clientX < x0 ? 1 : -1)); x0 = null; });
+    });
+  }
+
+  /* Popup marketing có kỷ luật: 1 lần/phiên, nhớ "đã đóng" N ngày, không bao giờ trên trang có data-no-popup.
+     data-trigger: "teaser" (chỉ khi bấm), "scroll:50", "time:12", "exit" (desktop, mouseout lên mép trên). */
+  function popups(root) {
+    if (d.body.hasAttribute("data-no-popup")) return;
+    $$("[data-ui-popup]", root).forEach(function (el) {
+      var id = el.id, key = "popup:" + id, quiet = store.get(key);
+      if (quiet && quiet > Date.now()) return;
+      var trig = el.getAttribute("data-trigger") || "teaser", fired = false;
+      var remember = parseInt(el.getAttribute("data-remember-days") || "1", 10);
+      function show() {
+        if (fired || sess.get("popup-shown")) return; fired = true; sess.set("popup-shown");
+        if (el.tagName === "DIALOG") open(el); else if (el.showPopover) el.showPopover(); else el.hidden = false;
+      }
+      function dismiss() { store.set(key, days(remember)); }
+      el.addEventListener("close", dismiss); el.addEventListener("toggle", function (e) { if (e.newState === "closed") dismiss(); });
+      $$("[data-ui-dismiss]", el).forEach(function (b) { b.addEventListener("click", function () { el.close ? el.close() : el.hidePopover(); }); });
+      var m = /^(\w+)(?::(\d+))?$/.exec(trig) || [];
+      if (m[1] === "scroll") {
+        var pct = +m[2] || 50;
+        w.addEventListener("scroll", function onS() { var p = (w.scrollY + w.innerHeight) / d.documentElement.scrollHeight * 100; if (p >= pct) { w.removeEventListener("scroll", onS); show(); } }, { passive: true });
+      } else if (m[1] === "time") { setTimeout(show, (+m[2] || 12) * 1000); }
+      else if (m[1] === "exit" && w.matchMedia("(pointer: fine)").matches) {
+        var armed = false; setTimeout(function () { armed = true; }, 10000);
+        d.addEventListener("mouseout", function (e) { if (armed && !e.relatedTarget && e.clientY <= 0) show(); });
+      }
+      $$('[data-ui-teaser="' + id + '"]').forEach(function (t) { t.hidden = false; t.addEventListener("click", function () { fired = false; sess.set("x"); if (el.tagName === "DIALOG") open(el); else el.showPopover(); }); });
+    });
+    // nhiều bước trong popup thu email
+    $$("[data-ui-steps]", root).forEach(function (wrap) {
+      var steps = $$(".ui-lead__step", wrap);
+      $$("[data-next-step]", wrap).forEach(function (b) { b.addEventListener("click", function () { var i = steps.findIndex(function (s) { return !s.hidden; }); steps[i].hidden = true; steps[i + 1].hidden = false; var f = steps[i + 1].querySelector("input,button"); f && f.focus(); }); });
+      var form = wrap.querySelector("form[data-lead]");
+      form && form.addEventListener("submit", function (e) { e.preventDefault(); var i = steps.findIndex(function (s) { return !s.hidden; }); steps[i].hidden = true; steps[steps.length - 1].hidden = false; });
+    });
+    $$("[data-ui-copy]", root).forEach(function (b) {
+      b.addEventListener("click", function () { var t = d.getElementById(b.getAttribute("data-ui-copy")).textContent.trim(); navigator.clipboard && navigator.clipboard.writeText(t); toast("Đã sao chép mã " + t); });
+    });
+  }
+
+  /* Cookie consent: Chấp nhận = Từ chối về độ nổi bật; nhớ lựa chọn 180 ngày; [data-ui-cookie-settings] mở lại. */
+  function cookie(root) {
+    $$("[data-ui-cookie]", root).forEach(function (bar) {
+      var v = store.get("cookie");
+      bar.hidden = !!v;
+      $$("[data-consent]", bar).forEach(function (b) { b.addEventListener("click", function () { store.set("cookie", { v: b.getAttribute("data-consent"), at: Date.now() }); bar.hidden = true; toast(b.getAttribute("data-consent") === "accept" ? "Đã bật cookie phân tích" : "Đã tắt cookie phân tích"); }); });
+      $$("[data-ui-cookie-settings]").forEach(function (b) { b.addEventListener("click", function (e) { e.preventDefault(); bar.hidden = false; bar.querySelector("button").focus(); }); });
+    });
+  }
+
+  /* Toast: role=status (lỗi dùng toast({tone:'error'}) → role=alert); tự ẩn 5s (10s nếu có action), dừng khi hover/focus. */
+  var region;
+  function toast(msg, opt) {
+    opt = opt || {};
+    if (!region) { region = d.createElement("div"); region.className = "ui-toasts"; region.setAttribute("aria-live", "polite"); d.body.appendChild(region); }
+    var t = d.createElement("div"); t.className = "ui-toast"; t.setAttribute("role", opt.tone === "error" ? "alert" : "status");
+    t.appendChild(d.createTextNode(msg));
+    if (opt.action) { var b = d.createElement("button"); b.className = "ui-btn ui-btn--sm"; b.textContent = opt.action; b.addEventListener("click", function () { opt.onAction && opt.onAction(); t.remove(); }); t.appendChild(b); }
+    region.appendChild(t); while (region.children.length > 3) region.firstChild.remove();
+    var ms = opt.action ? 10000 : 5000, timer = setTimeout(function () { t.remove(); }, ms);
+    t.addEventListener("mouseenter", function () { clearTimeout(timer); }); t.addEventListener("focusin", function () { clearTimeout(timer); });
+    t.addEventListener("mouseleave", function () { timer = setTimeout(function () { t.remove(); }, 2000); });
+    return t;
+  }
+
+  /* Thanh CTA dính đáy: chỉ hiện khi CTA gốc ra khỏi viewport. Back-to-top sau 2 màn hình. */
+  function sticky(root) {
+    $$("[data-ui-cta-bar]", root).forEach(function (bar) {
+      var src = d.querySelector(bar.getAttribute("data-ui-cta-bar")); if (!src || !("IntersectionObserver" in w)) return;
+      new IntersectionObserver(function (en) { bar.dataset.state = en[0].isIntersecting ? "hidden" : "visible"; }).observe(src);
+    });
+    $$(".ui-top", root).forEach(function (b) {
+      w.addEventListener("scroll", function () { b.dataset.state = w.scrollY > w.innerHeight * 2 ? "visible" : "hidden"; }, { passive: true });
+    });
+  }
+
+  /* Nút magnetic (≤ 6px, chỉ pointer fine, tắt khi reduced motion) */
+  function magnetic(root) {
+    if (reduce || !w.matchMedia("(pointer: fine)").matches) return;
+    $$(".ui-btn--magnetic", root).forEach(function (b) {
+      b.addEventListener("pointermove", function (e) { var r = b.getBoundingClientRect(); b.style.setProperty("--mx", ((e.clientX - r.left) / r.width - 0.5) * 12 + "px"); b.style.setProperty("--my", ((e.clientY - r.top) / r.height - 0.5) * 12 + "px"); });
+      b.addEventListener("pointerleave", function () { b.style.setProperty("--mx", "0px"); b.style.setProperty("--my", "0px"); });
+    });
+  }
+
+  /* Before/after: input range điều khiển --pos */
+  function beforeAfter(root) {
+    $$(".ui-ba", root).forEach(function (ba) { var r = ba.querySelector('input[type="range"]'); r && r.addEventListener("input", function () { ba.style.setProperty("--pos", r.value + "%"); }); });
+  }
+
+  /* Chip toggle + coachmark */
+  function chips(root) { $$(".ui-chip[aria-pressed]", root).forEach(function (c) { c.addEventListener("click", function () { c.setAttribute("aria-pressed", String(c.getAttribute("aria-pressed") !== "true")); }); }); }
+  function coach(root) {
+    $$("[data-ui-coach]", root).forEach(function (target) {
+      var tip = d.getElementById(target.getAttribute("data-ui-coach")); if (!tip || store.get("coach:" + tip.id)) return;
+      target.classList.add("ui-beacon");
+      target.addEventListener("click", function () { if (!tip.matches(":popover-open")) { tip.showPopover(); place(tip, target.getBoundingClientRect()); } }, { once: true });
+      tip.addEventListener("toggle", function (e) { if (e.newState === "closed") { store.set("coach:" + tip.id, 1); target.classList.remove("ui-beacon"); } });
+    });
+  }
+
+  function init(root) { [header, mobileMenu, mega, menus, dialogs, lightbox, popups, cookie, sticky, magnetic, beforeAfter, chips, coach].forEach(function (f) { try { f(root || d); } catch (e) { console.error("[ui-kit]", f.name, e); } }); }
+  w.UIKit = { init: init, toast: toast, open: open, store: store };
+})(window, document);
+
+</script>
+<script>UIKit.init();</script>
+<script>
+/* Trang: theme, khối đặt lịch 3 bước, giờ hôm nay, thanh CTA, scroll reveal */
+(function () {
+  "use strict";
+  var d = document, root = d.documentElement;
+  root.classList.add("js");
+
+  /* Theme sáng/tối: html[data-theme]; nhớ lựa chọn */
+  var tbtn = d.getElementById("theme-toggle");
+  function current() { return root.getAttribute("data-theme") || (matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light"); }
+  tbtn.addEventListener("click", function () {
+    var next = current() === "dark" ? "light" : "dark";
+    root.setAttribute("data-theme", next);
+    try { localStorage.setItem("sh:theme", next); } catch (e) {}
+    tbtn.setAttribute("aria-pressed", String(next === "dark"));
+  });
+  tbtn.setAttribute("aria-pressed", String(current() === "dark"));
+
+  /* Ngày & giờ khám */
+  var DOW = ["CN", "T2", "T3", "T4", "T5", "T6", "T7"];
+  var DOW_LONG = ["Chủ nhật", "Thứ Hai", "Thứ Ba", "Thứ Tư", "Thứ Năm", "Thứ Sáu", "Thứ Bảy"];
+  var SLOTS = { wk: ["8:00", "9:00", "10:30", "14:00", "15:30", "17:00", "18:00", "18:30", "19:00", "19:30"], sat: ["8:00", "9:00", "10:30", "13:30", "14:30", "15:30", "16:30"], sun: ["8:00", "8:45", "9:30", "10:15", "11:00"] };
+  var daysEl = d.getElementById("days"), slotsEl = d.getElementById("slots"), note = d.getElementById("slot-note");
+  var today = new Date(); today.setHours(0, 0, 0, 0);
+  var dates = [];
+  for (var i = 0; i < 7; i++) { var x = new Date(today); x.setDate(today.getDate() + i); dates.push(x); }
+  function pad(n) { return (n < 10 ? "0" : "") + n; }
+  function label(dt) { return DOW_LONG[dt.getDay()] + ", " + pad(dt.getDate()) + "/" + pad(dt.getMonth() + 1); }
+  /* "Đã kín" giả lập cố định theo ngày (ví dụ) */
+  function taken(dt, idx) { return ((dt.getDate() * 7 + idx * 3) % 5) === 0; }
+  daysEl.innerHTML = dates.map(function (dt, i) {
+    var top = DOW[dt.getDay()];
+    return '<label class="opt"><input type="radio" name="day" value="' + i + '"' + (i === 1 ? " checked" : "") + ' aria-label="' + label(dt) + '"><span><small>' + top + "</small><b>" + pad(dt.getDate()) + "</b><small>Th" + (dt.getMonth() + 1) + "</small></span></label>";
+  }).join("");
+  function renderSlots() {
+    var i = +d.querySelector('input[name="day"]:checked').value, dt = dates[i], g = dt.getDay();
+    var list = g === 0 ? SLOTS.sun : g === 6 ? SLOTS.sat : SLOTS.wk;
+    var free = 0;
+    slotsEl.innerHTML = list.map(function (t, k) {
+      var full = taken(dt, k) || (i === 0 && k < 3); if (!full) free++;
+      return '<label class="opt"><input type="radio" name="slot" value="' + t + '"' + (full ? " disabled" : "") + '><span>' + t + (full ? '<span class="ui-sr-only"> (đã kín)</span>' : "") + "</span></label>";
+    }).join("");
+    note.textContent = "· " + label(dt) + (i === 0 ? " (hôm nay)" : "") + " · còn " + free + " khung trống";
+  }
+  daysEl.addEventListener("change", renderSlots);
+  slotsEl.addEventListener("change", function () { d.getElementById("err-slot").hidden = true; });
+  renderSlots();
+
+  /* Bước */
+  var form = d.getElementById("book-form"), panels = form.querySelectorAll("[data-panel]");
+  var steps = d.querySelectorAll(".ui-stepper li"), NAMES = ["Chọn giờ", "Thông tin", "Xác nhận"];
+  function val(n) { var el = form.querySelector('input[name="' + n + '"]:checked'); return el ? el.value : ""; }
+  function fillSummary() {
+    var when = val("slot") + " · " + label(dates[+val("day")]);
+    d.querySelectorAll("[data-sum-when]").forEach(function (e) { e.textContent = when; });
+    d.querySelectorAll("[data-sum-svc]").forEach(function (e) { e.textContent = val("svc"); });
+  }
+  function go(n, focus) {
+    panels.forEach(function (p) { p.hidden = +p.dataset.panel !== n; });
+    steps.forEach(function (li, k) {
+      li.removeAttribute("aria-current"); li.removeAttribute("data-state");
+      if (k + 1 < n) li.dataset.state = "complete"; else if (k + 1 === n) li.setAttribute("aria-current", "step");
+    });
+    d.querySelector("[data-step-num]").textContent = n; d.querySelector("[data-step-name]").textContent = NAMES[n - 1];
+    var foot = d.getElementById("book-foot"); foot.hidden = n === 3;
+    d.querySelector("[data-btn-label]").textContent = n === 1 ? "Tiếp tục" : "Xác nhận đặt lịch";
+    foot.querySelectorAll("[data-foot-note]").forEach(function (p) { p.hidden = +p.dataset.footNote !== n; });
+    form.dataset.step = n;
+    if (focus !== false) { var f = form.querySelector('[data-panel="' + n + '"]'); var t = n === 3 ? f : f.querySelector("input:not([type=radio]),button"); t && t.focus({ preventScroll: false }); }
+  }
+  form.addEventListener("click", function (e) {
+    var b = e.target.closest("[data-go]"); if (!b) return;
+    var n = +b.dataset.go;
+    if (n === 2) { if (!val("slot")) { d.getElementById("err-slot").hidden = false; return; } fillSummary(); }
+    go(n);
+  });
+  function check(input, errId, ok) { var e = d.getElementById(errId); e.hidden = ok; input.setAttribute("aria-invalid", String(!ok)); return ok; }
+  var fName = d.getElementById("f-name"), fPhone = d.getElementById("f-phone"), fConsent = d.getElementById("f-consent");
+  fPhone.addEventListener("blur", function () { if (fPhone.value) check(fPhone, "err-phone", /^0\d{9}$/.test(fPhone.value.replace(/[\s.]/g, ""))); });
+  form.addEventListener("submit", function (e) {
+    e.preventDefault();
+    if ((form.dataset.step || "1") === "1") { if (!val("slot")) { d.getElementById("err-slot").hidden = false; slotsEl.querySelector("input:not(:disabled)").focus(); return; } fillSummary(); go(2); return; }
+    var ok = check(fName, "err-name", fName.value.trim().length > 1);
+    ok = check(fPhone, "err-phone", /^0\d{9}$/.test(fPhone.value.replace(/[\s.]/g, ""))) && ok;
+    var c = fConsent.checked; d.getElementById("err-consent").hidden = c; ok = c && ok;
+    if (!ok) { var bad = form.querySelector('[aria-invalid="true"]') || fConsent; bad.focus(); return; }
+    var btn = d.getElementById("submit"); btn.setAttribute("aria-busy", "true"); btn.disabled = true;
+    setTimeout(function () { btn.removeAttribute("aria-busy"); btn.disabled = false; go(3); window.UIKit && UIKit.toast("Đã giữ chỗ " + val("slot") + " · " + label(dates[+val("day")])); }, 900);
+  });
+  form.querySelector("[data-reset]").addEventListener("click", function () { fName.value = ""; fPhone.value = ""; d.getElementById("f-note").value = ""; go(1); });
+  /* Link "Đặt lịch …" trong bảng giá chọn sẵn dịch vụ */
+  d.querySelectorAll("[data-pick]").forEach(function (a) {
+    a.addEventListener("click", function () { var r = form.querySelector('input[name="svc"][value="' + a.dataset.pick + '"]'); if (r) { r.checked = true; go(1, false); } });
+  });
+
+  /* Giờ mở cửa: đánh dấu hôm nay */
+  var g = new Date().getDay(), key = g === 0 ? "0" : g === 6 ? "6" : "1";
+  d.querySelectorAll('#hours [data-d="' + key + '"]').forEach(function (e) { e.classList.add("is-today"); });
+  var dt0 = d.querySelector('#hours dt[data-d="' + key + '"]'); if (dt0) dt0.textContent += " (hôm nay)";
+
+  /* Thanh CTA dính đáy (phone): chỉ hiện khi CTA hero và khối đặt lịch đều ngoài màn hình */
+  var bar = d.getElementById("cta-bar"), seen = new Map();
+  if ("IntersectionObserver" in window) {
+    var io = new IntersectionObserver(function (en) {
+      en.forEach(function (x) { seen.set(x.target, x.isIntersecting); });
+      var any = false; seen.forEach(function (v) { any = any || v; });
+      bar.dataset.state = any || window.scrollY < 200 ? "hidden" : "visible";
+    });
+    [d.getElementById("hero-cta"), d.getElementById("dat-lich"), d.querySelector(".band")].forEach(function (el) { el && io.observe(el); });
+  }
+
+})();
+
+</script>
+</body>
+</html>

@@ -1,0 +1,17 @@
+{
+ "ref": "ref-000030",
+ "review_status": "reviewed",
+ "reviewed_by": "claude (tự duyệt)",
+ "items": [
+  {
+   "entity": "mot.easing-standard",
+   "confidence": 0.9,
+   "by": "claude"
+  },
+  {
+   "entity": "mot.duration-scale",
+   "confidence": 0.9,
+   "by": "claude"
+  }
+ ]
+}

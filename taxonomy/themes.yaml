@@ -1,0 +1,7 @@
+version: 1
+values:
+  light: {}
+  dark: {}
+  high-contrast: {}
+aliases: {"sáng": light, "tối": dark, hc: high-contrast}
+density: [compact, comfortable, spacious]

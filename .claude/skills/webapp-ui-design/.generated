@@ -1,0 +1,1 @@
+GENERATED bởi tools/sync_skill.py từ skill/ — đừng sửa tay, sửa skill/ hoặc adapters/templates/ rồi chạy `uid sync-skill`

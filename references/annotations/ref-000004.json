@@ -1,0 +1,22 @@
+{
+ "ref": "ref-000004",
+ "review_status": "reviewed",
+ "reviewed_by": "claude (tự duyệt)",
+ "items": [
+  {
+   "entity": "sty.minimal",
+   "confidence": 0.8,
+   "by": "claude"
+  },
+  {
+   "entity": "cmp.top-app-bar",
+   "confidence": 0.8,
+   "by": "claude"
+  },
+  {
+   "entity": "cmp.drawer",
+   "confidence": 0.8,
+   "by": "claude"
+  }
+ ]
+}

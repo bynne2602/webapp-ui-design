@@ -1,0 +1,30 @@
+version: 1
+values:
+  any:             {name: "Mọi phong cách"}
+  minimal:         {name: Minimal}
+  glassmorphism:   {name: Glassmorphism}
+  neo-brutalism:   {name: Neo-brutalism}
+  bento:           {name: Bento grid}
+  editorial:       {name: Editorial}
+  swiss:           {name: "Swiss / International"}
+  claymorphism:    {name: Claymorphism}
+  aurora-gradient: {name: Aurora gradient}
+  dark-tech:       {name: Dark tech}
+  warm-light:      {name: Warm light}
+  corporate-trust: {name: Corporate trust}
+  playful:         {name: Playful}
+aliases:
+  glass: glassmorphism
+  frosted: glassmorphism
+  brutalist: neo-brutalism
+  brutalism: neo-brutalism
+  neubrutalism: neo-brutalism
+  clay: claymorphism
+  aurora: aurora-gradient
+  mesh-gradient: aurora-gradient
+  magazine: editorial
+  "tối giản": minimal
+  minimalist: minimal
+  international: swiss
+  corporate: corporate-trust
+  fun: playful

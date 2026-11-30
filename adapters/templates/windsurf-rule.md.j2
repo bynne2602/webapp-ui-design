@@ -1,0 +1,9 @@
+---
+trigger: model_decision
+description: {{ ctx.description }}
+---
+{% import "_rules.j2" as r -%}
+<!-- {{ banner }} -->
+# webapp-ui-design (Windsurf rule)
+
+{{ r.body(ctx, "skill/scripts/uid") }}

@@ -1,0 +1,24 @@
+# 12 loại entity của catalog + reference/token. ID = <prefix><slug>.
+# dir: thư mục trong catalog/ ; schema: file trong schemas/
+version: 1
+kinds:
+  foundation:    {prefix: "fnd.",  dir: foundations,    schema: foundation.schema.json,    name_vi: "Nền tảng thị giác"}
+  style:         {prefix: "sty.",  dir: styles,         schema: style.schema.json,         name_vi: "Phong cách"}
+  component:     {prefix: "cmp.",  dir: components,     schema: component.schema.json,     name_vi: "Thành phần",
+                  subdirs: [actions, inputs, navigation, containers, feedback, data, media]}
+  pattern:       {prefix: "ptn.",  dir: patterns,       schema: pattern.schema.json,       name_vi: "Mẫu giải pháp"}
+  layout:        {prefix: "lay.",  dir: layouts,        schema: layout.schema.json,        name_vi: "Bố cục"}
+  motion:        {prefix: "mot.",  dir: motion,         schema: motion.schema.json,        name_vi: "Chuyển động",
+                  subtypes_from: motion-subtypes.yaml}
+  interaction:   {prefix: "int.",  dir: interactions,   schema: interaction.schema.json,   name_vi: "Tương tác"}
+  ux:            {prefix: "ux.",   dir: ux,             schema: ux.schema.json,            name_vi: "Nguyên lý UX"}
+  accessibility: {prefix: "a11y.", dir: accessibility,  schema: accessibility.schema.json, name_vi: "Tiếp cận"}
+  platform:      {prefix: "plt.",  dir: platforms,      schema: platform.schema.json,      name_vi: "Nền tảng"}
+  industry:      {prefix: "ind.",  dir: industries,     schema: industry.schema.json,      name_vi: "Ngành"}
+  anti-pattern:  {prefix: "anti.", dir: anti-patterns,  schema: anti-pattern.schema.json,  name_vi: "Lỗi thiết kế"}
+non_catalog:
+  reference:  {pattern: "^ref-[0-9]{6}$", schema: reference.schema.json}
+  annotation: {pattern: "^ref-[0-9]{6}$", schema: annotation.schema.json}
+  token:      {pattern: "^[a-z][a-z0-9-]*(\\.[a-z0-9-]+)+$", schema: token.schema.json}
+slug_pattern: "^[a-z0-9]+(-[a-z0-9]+)*$"
+statuses: [draft, reviewed, stable, deprecated]

@@ -1,0 +1,59 @@
+{
+  "name": "webapp-ui-design",
+  "version": "3.1.0",
+  "description": "Bộ quy chuẩn thiết kế UI cho AI agent (Claude Code, Codex, Cursor, Copilot, Gemini, Windsurf): luật có mã và nguồn, 32 ngành, kho màu, sáng/tối, responsive, thư viện component đo từ site thật.",
+  "license": "MIT",
+  "bin": {
+    "webapp-ui-design": "bin/webapp-ui-design.js"
+  },
+  "files": [
+    "bin/",
+    "skill/",
+    "engine/ui_intel/",
+    "taxonomy/",
+    "schemas/",
+    "catalog/",
+    "tokens/",
+    "references/manifests/",
+    "references/annotations/",
+    "references/collections/",
+    "adapters/",
+    "templates/",
+    "tools/",
+    "pyproject.toml",
+    "LICENSE",
+    "LICENSE-CONTENT.md",
+    "README.md",
+    "README.vi.md",
+    "CHANGELOG.md"
+  ],
+  "engines": {
+    "node": ">=18"
+  },
+  "scripts": {
+    "test": "node bin/webapp-ui-design.js --help"
+  },
+  "keywords": [
+    "ui",
+    "ux",
+    "design-system",
+    "design-tokens",
+    "accessibility",
+    "wcag",
+    "dark-mode",
+    "responsive",
+    "claude-code",
+    "agent-skill",
+    "cursor",
+    "copilot"
+  ],
+  "author": "bynne2602",
+  "homepage": "https://github.com/bynne2602/webapp-ui-design#readme",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/bynne2602/webapp-ui-design.git"
+  },
+  "bugs": {
+    "url": "https://github.com/bynne2602/webapp-ui-design/issues"
+  }
+}

@@ -1,0 +1,15 @@
+id: government
+title: Dịch vụ công — site thật (link-only)
+entities:
+- cmp.announcement-bar
+- cmp.cookie-consent
+- cmp.stepper
+- ind.government
+- ptn.multi-step-form
+items:
+- ref: ref-000105
+  note: question pages, check answers, task list, cookie banner, phase banner
+- ref: ref-000106
+  note: hướng dẫn tiếp cận gắn từng component
+- ref: ref-000107
+  note: hệ thống thiết kế dịch vụ công

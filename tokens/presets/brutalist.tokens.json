@@ -1,0 +1,123 @@
+{
+  "$description": "Neo-brutalism: viền đen dày, bóng cứng lệch, màu phẳng rực, bo 0.",
+  "color": {
+    "$type": "color",
+    "action": {
+      "primary": {
+        "$value": "#ffd60a"
+      },
+      "primary-hover": {
+        "$value": "#ffc300"
+      },
+      "on-primary": {
+        "$value": "{color.neutral.1000}"
+      },
+      "primary-border": {
+        "$value": "{color.text.default}",
+        "$description": "Viền nút chính: nền vàng không đủ 3:1 với nền trang nên ranh giới nút do viền đen đảm nhận (WCAG 1.4.11)."
+      }
+    },
+    "border": {
+      "strong": {
+        "$value": "{color.neutral.1000}"
+      },
+      "default": {
+        "$value": "{color.neutral.1000}"
+      }
+    },
+    "focus": {
+      "ring": {
+        "$value": "{color.neutral.1000}"
+      }
+    }
+  },
+  "radius": {
+    "$type": "dimension",
+    "sm": {
+      "$value": "0px"
+    },
+    "md": {
+      "$value": "0px"
+    },
+    "lg": {
+      "$value": "0px"
+    },
+    "xl": {
+      "$value": "0px"
+    }
+  },
+  "shadow": {
+    "$type": "shadow",
+    "1": {
+      "$value": {
+        "offsetX": "3px",
+        "offsetY": "3px",
+        "blur": "0px",
+        "spread": "0px",
+        "color": "#000000"
+      }
+    },
+    "2": {
+      "$value": {
+        "offsetX": "5px",
+        "offsetY": "5px",
+        "blur": "0px",
+        "spread": "0px",
+        "color": "#000000"
+      }
+    }
+  },
+  "border": {
+    "$type": "dimension",
+    "width": {
+      "thin": {
+        "$value": "2px"
+      },
+      "thick": {
+        "$value": "3px"
+      }
+    }
+  },
+  "font": {
+    "family": {
+      "$type": "fontFamily",
+      "display": {
+        "$value": [
+          "Space Grotesk",
+          "Be Vietnam Pro",
+          "system-ui",
+          "sans-serif"
+        ]
+      }
+    }
+  },
+  "$extensions": {
+    "dev.uid": {
+      "themes": {
+        "dark": {
+          "color": {
+            "$type": "color",
+            "border": {
+              "strong": {
+                "$value": "{color.neutral.100}"
+              },
+              "default": {
+                "$value": "{color.neutral.100}"
+              }
+            },
+            "focus": {
+              "ring": {
+                "$value": "#ffd60a"
+              }
+            },
+            "action": {
+              "primary-border": {
+                "$value": "{color.action.primary}"
+              }
+            }
+          }
+        }
+      }
+    }
+  }
+}

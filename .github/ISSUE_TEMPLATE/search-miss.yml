@@ -1,0 +1,18 @@
+name: Tìm không ra (search miss)
+description: Câu hỏi thật mà uid search trả sai — sẽ thành case eval
+labels: [retrieval, eval]
+body:
+  - type: input
+    id: query
+    attributes: { label: "Câu truy vấn", placeholder: "thanh trượt chọn khoảng giá" }
+    validations: { required: true }
+  - type: input
+    id: facets
+    attributes: { label: "Facet đã dùng", placeholder: "--platform android --form-factor phone" }
+  - type: input
+    id: expected
+    attributes: { label: "ID mong đợi", placeholder: "cmp.slider" }
+    validations: { required: true }
+  - type: textarea
+    id: got
+    attributes: { label: "Kết quả nhận được (top 3)" }

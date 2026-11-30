@@ -1,0 +1,21 @@
+version: 1
+values:
+  any:           {name: "Mọi ngành"}
+  saas:          {name: "SaaS / B2B"}
+  fintech:       {name: "Tài chính / fintech"}
+  ecommerce:     {name: "Thương mại điện tử"}
+  healthcare:    {name: "Y tế"}
+  education:     {name: "Giáo dục"}
+  real-estate:   {name: "Bất động sản"}
+  travel:        {name: "Du lịch / nghỉ dưỡng"}
+  productivity:  {name: "Năng suất / công cụ"}
+  entertainment: {name: "Giải trí / media"}
+  food-beverage: {name: "F&B"}
+  government:    {name: "Chính phủ / dịch vụ công"}
+  developer-tools: {name: "Công cụ cho lập trình viên"}
+  legal:         {name: "Luật / dịch vụ chuyên nghiệp"}
+  nonprofit:     {name: "Phi lợi nhuận / từ thiện"}
+  fitness:       {name: "Fitness / wellness"}
+  logistics:     {name: "Logistics / vận tải"}
+  automotive:    {name: "Ô tô / xe máy"}
+aliases: {finance: fintech, bank: fintech, banking: fintech, "ngân hàng": fintech, shop: ecommerce, retail: ecommerce, health: healthcare, medical: healthcare, edtech: education, media: entertainment, restaurant: food-beverage, devtools: developer-tools, b2b: saas, law: legal, lawyer: legal, charity: nonprofit, ngo: nonprofit, gym: fitness, yoga: fitness, shipping: logistics, freight: logistics, car: automotive, "nhà hàng": food-beverage, hotel: travel}

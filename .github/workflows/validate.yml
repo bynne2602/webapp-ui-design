@@ -1,0 +1,17 @@
+name: validate
+on:
+  pull_request:
+    paths: ["catalog/**", "taxonomy/**", "schemas/**", "tokens/**", "references/**", "skill/**"]
+  push: { branches: [main] }
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.12", cache: pip }
+      - run: pip install -e ".[dev]"
+      - name: Schema, taxonomy, link, license, orphan
+        run: uid validate --strict
+      - name: Contrast mọi preset × theme
+        run: for p in $(uid tokens list); do uid check contrast --preset "$p"; done

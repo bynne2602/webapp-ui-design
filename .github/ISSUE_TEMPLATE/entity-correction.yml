@@ -1,0 +1,18 @@
+name: Sửa nội dung entity
+description: Thông tin sai, lỗi thời hoặc thiếu
+labels: [content, correction]
+body:
+  - type: input
+    id: id
+    attributes: { label: "ID", placeholder: "plt.ios-hig" }
+    validations: { required: true }
+  - type: textarea
+    id: wrong
+    attributes: { label: "Chỗ sai" }
+    validations: { required: true }
+  - type: textarea
+    id: right
+    attributes: { label: "Nên là" }
+  - type: input
+    id: source
+    attributes: { label: "Nguồn chứng minh" }

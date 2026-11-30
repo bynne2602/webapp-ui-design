@@ -1,0 +1,53 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://webapp-ui-design.dev/schemas/motion.schema.json",
+  "title": "Motion",
+  "type": "object",
+  "allOf": [
+    {
+      "$ref": "entity.base.schema.json"
+    }
+  ],
+  "properties": {
+    "kind": {
+      "const": "motion"
+    },
+    "subtype": {
+      "enum": [
+        "principle",
+        "easing",
+        "duration",
+        "transition",
+        "micro-interaction",
+        "effect"
+      ]
+    },
+    "trigger": {
+      "type": "string"
+    },
+    "duration_token": {
+      "$ref": "_defs.schema.json#/$defs/token_path"
+    },
+    "easing_token": {
+      "$ref": "_defs.schema.json#/$defs/token_path"
+    },
+    "properties": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "choreography": {
+      "type": "string"
+    },
+    "reduced_motion_fallback": {
+      "type": "string",
+      "minLength": 5
+    }
+  },
+  "required": [
+    "subtype",
+    "trigger",
+    "reduced_motion_fallback"
+  ]
+}

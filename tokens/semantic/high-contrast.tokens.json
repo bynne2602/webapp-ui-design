@@ -1,0 +1,150 @@
+{
+  "color": {
+    "$type": "color",
+    "bg": {
+      "default": {
+        "$value": "#ffffff"
+      },
+      "subtle": {
+        "$value": "#f2f2f2"
+      },
+      "inverse": {
+        "$value": "#000000"
+      }
+    },
+    "surface": {
+      "default": {
+        "$value": "#ffffff"
+      },
+      "raised": {
+        "$value": "#ffffff"
+      },
+      "sunken": {
+        "$value": "#f2f2f2"
+      },
+      "overlay": {
+        "$value": "#ffffff"
+      }
+    },
+    "text": {
+      "default": {
+        "$value": "#000000"
+      },
+      "muted": {
+        "$value": "#2b2b2b"
+      },
+      "subtle": {
+        "$value": "#3d3d3d"
+      },
+      "link": {
+        "$value": "#0033aa"
+      },
+      "inverse": {
+        "$value": "#ffffff"
+      }
+    },
+    "border": {
+      "subtle": {
+        "$value": "#595959"
+      },
+      "default": {
+        "$value": "#1a1a1a"
+      },
+      "strong": {
+        "$value": "#000000"
+      }
+    },
+    "action": {
+      "primary": {
+        "$value": "#0033aa"
+      },
+      "primary-hover": {
+        "$value": "#001f66"
+      },
+      "on-primary": {
+        "$value": "#ffffff"
+      },
+      "secondary": {
+        "$value": "#000000"
+      },
+      "on-secondary": {
+        "$value": "#ffffff"
+      },
+      "danger": {
+        "$value": "#a00000"
+      },
+      "on-danger": {
+        "$value": "#ffffff"
+      }
+    },
+    "status": {
+      "success": {
+        "$value": "#006400"
+      },
+      "success-bg": {
+        "$value": "#ffffff"
+      },
+      "success-text": {
+        "$value": "#004000"
+      },
+      "warning": {
+        "$value": "#7a4a00"
+      },
+      "warning-bg": {
+        "$value": "#ffffff"
+      },
+      "warning-text": {
+        "$value": "#4d2e00"
+      },
+      "danger": {
+        "$value": "#a00000"
+      },
+      "danger-bg": {
+        "$value": "#ffffff"
+      },
+      "danger-text": {
+        "$value": "#6b0000"
+      },
+      "info": {
+        "$value": "#0033aa"
+      },
+      "info-bg": {
+        "$value": "#ffffff"
+      },
+      "info-text": {
+        "$value": "#001f66"
+      }
+    },
+    "focus": {
+      "ring": {
+        "$value": "#000000"
+      }
+    },
+    "overlay": {
+      "scrim": {
+        "$value": "#000000cc"
+      }
+    },
+    "data": {
+      "1": {
+        "$value": "#0033aa"
+      },
+      "2": {
+        "$value": "#005f5f"
+      },
+      "3": {
+        "$value": "#7a4a00"
+      },
+      "4": {
+        "$value": "#a0005a"
+      },
+      "5": {
+        "$value": "#4b0082"
+      },
+      "6": {
+        "$value": "#3d5c00"
+      }
+    }
+  },
+  "$description": "Semantic — high contrast: chữ ≥ 7:1, UI ≥ 4.5:1."
+}

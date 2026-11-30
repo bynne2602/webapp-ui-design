@@ -1,0 +1,50 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://webapp-ui-design.dev/schemas/layout.schema.json",
+  "title": "Layout",
+  "type": "object",
+  "allOf": [
+    {
+      "$ref": "entity.base.schema.json"
+    }
+  ],
+  "properties": {
+    "kind": {
+      "const": "layout"
+    },
+    "regions": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      },
+      "minItems": 1
+    },
+    "grid": {
+      "type": "object"
+    },
+    "breakpoints": {
+      "type": "object"
+    },
+    "content_priority": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "scroll_behavior": {
+      "type": "string"
+    },
+    "sections": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    }
+  },
+  "required": [
+    "regions",
+    "grid",
+    "breakpoints",
+    "content_priority"
+  ]
+}

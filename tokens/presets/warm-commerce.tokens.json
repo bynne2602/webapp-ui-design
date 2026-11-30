@@ -1,0 +1,182 @@
+{
+  "$description": "Warm commerce: nền kem, màu đất nung, bo vừa. Hợp F&B, đồ thủ công, mỹ phẩm thiên nhiên, nội thất.",
+  "color": {
+    "$type": "color",
+    "bg": {
+      "default": {
+        "$value": "#fffaf5"
+      },
+      "subtle": {
+        "$value": "#f9f0e6"
+      },
+      "inverse": {
+        "$value": "#2b1d14"
+      }
+    },
+    "surface": {
+      "default": {
+        "$value": "#ffffff"
+      },
+      "raised": {
+        "$value": "#ffffff"
+      },
+      "sunken": {
+        "$value": "#f7efe6"
+      },
+      "overlay": {
+        "$value": "#ffffff"
+      }
+    },
+    "text": {
+      "default": {
+        "$value": "#2b1d14"
+      },
+      "muted": {
+        "$value": "#6b5547"
+      },
+      "subtle": {
+        "$value": "#7a6352"
+      },
+      "link": {
+        "$value": "#a33d1b"
+      },
+      "inverse": {
+        "$value": "#fffaf5"
+      }
+    },
+    "border": {
+      "subtle": {
+        "$value": "#f1e4d6"
+      },
+      "default": {
+        "$value": "#ecdccd"
+      },
+      "strong": {
+        "$value": "#a08672"
+      }
+    },
+    "action": {
+      "primary": {
+        "$value": "#b4441f"
+      },
+      "primary-hover": {
+        "$value": "#983818"
+      },
+      "on-primary": {
+        "$value": "#ffffff"
+      },
+      "secondary": {
+        "$value": "#f5e9dc"
+      },
+      "on-secondary": {
+        "$value": "#2b1d14"
+      }
+    },
+    "focus": {
+      "ring": {
+        "$value": "#b4441f"
+      }
+    }
+  },
+  "radius": {
+    "$type": "dimension",
+    "sm": {
+      "$value": "6px"
+    },
+    "md": {
+      "$value": "12px"
+    },
+    "lg": {
+      "$value": "16px"
+    },
+    "xl": {
+      "$value": "24px"
+    }
+  },
+  "$extensions": {
+    "dev.uid": {
+      "themes": {
+        "dark": {
+          "color": {
+            "$type": "color",
+            "bg": {
+              "default": {
+                "$value": "#1a120d"
+              },
+              "subtle": {
+                "$value": "#20160f"
+              },
+              "inverse": {
+                "$value": "#f7ece3"
+              }
+            },
+            "surface": {
+              "default": {
+                "$value": "#231812"
+              },
+              "raised": {
+                "$value": "#2c1f17"
+              },
+              "sunken": {
+                "$value": "#140d09"
+              },
+              "overlay": {
+                "$value": "#2c1f17"
+              }
+            },
+            "text": {
+              "default": {
+                "$value": "#f7ece3"
+              },
+              "muted": {
+                "$value": "#cbb6a6"
+              },
+              "subtle": {
+                "$value": "#ae9a8a"
+              },
+              "link": {
+                "$value": "#f4a27e"
+              },
+              "inverse": {
+                "$value": "#1a120d"
+              }
+            },
+            "border": {
+              "subtle": {
+                "$value": "#33251c"
+              },
+              "default": {
+                "$value": "#46342a"
+              },
+              "strong": {
+                "$value": "#8d7564"
+              }
+            },
+            "action": {
+              "primary": {
+                "$value": "#f08a5d"
+              },
+              "primary-hover": {
+                "$value": "#f4a27e"
+              },
+              "on-primary": {
+                "$value": "#1a120d"
+              },
+              "secondary": {
+                "$value": "#33251c"
+              },
+              "on-secondary": {
+                "$value": "#f7ece3"
+              }
+            },
+            "focus": {
+              "ring": {
+                "$value": "#f08a5d"
+              }
+            }
+          }
+        }
+      }
+    }
+  }
+}

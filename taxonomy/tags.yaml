@@ -1,0 +1,185 @@
+version: 1
+description: Tag phải đăng ký ở đây trước khi dùng trong catalog (uid validate cảnh
+  báo, --strict báo lỗi). Alias dùng cho search.
+tags:
+  3d: {}
+  accessibility:
+    aliases:
+    - a11y
+    - tiếp cận
+  action: {}
+  activation: {}
+  adaptive: {}
+  admin: {}
+  android: {}
+  anti-pattern: {}
+  aria: {}
+  audit: {}
+  auth: {}
+  automotive: {}
+  b2b: {}
+  bold: {}
+  booking: {}
+  brand: {}
+  clean: {}
+  cognitive: {}
+  color: {}
+  commands: {}
+  comparison: {}
+  complexity: {}
+  configurator: {}
+  container: {}
+  content: {}
+  conversion: {}
+  copy: {}
+  core:
+    aliases:
+    - cốt lõi
+  creative: {}
+  cross-platform: {}
+  cta: {}
+  dark: {}
+  dark-pattern:
+    aliases:
+    - deceptive pattern
+  dashboard:
+    aliases:
+    - bảng điều khiển
+  data: {}
+  dataviz:
+    aliases:
+    - data visualization
+    - biểu đồ
+  date: {}
+  decision: {}
+  depth: {}
+  desktop:
+    aliases:
+    - máy tính
+  developer: {}
+  disclosure: {}
+  donation: {}
+  ecommerce:
+    aliases:
+    - shop
+    - bán hàng
+  editorial: {}
+  education: {}
+  effect: {}
+  engagement: {}
+  enterprise: {}
+  entertainment: {}
+  error: {}
+  error-prevention: {}
+  feed: {}
+  feedback: {}
+  filter: {}
+  fintech:
+    aliases:
+    - tài chính
+  fitness: {}
+  flow: {}
+  focus: {}
+  food: {}
+  form:
+    aliases:
+    - biểu mẫu
+  gallery: {}
+  gesture: {}
+  glass: {}
+  government: {}
+  gradient: {}
+  grid: {}
+  grouping: {}
+  header: {}
+  healthcare: {}
+  help: {}
+  hero: {}
+  hierarchy: {}
+  history: {}
+  html: {}
+  icon: {}
+  identity: {}
+  illustration: {}
+  image: {}
+  industry: {}
+  input: {}
+  interaction: {}
+  ios: {}
+  keyboard: {}
+  kpi: {}
+  label: {}
+  layout: {}
+  legal: {}
+  light: {}
+  list: {}
+  loading: {}
+  local: {}
+  localization: {}
+  logistics: {}
+  macos: {}
+  marketing: {}
+  material: {}
+  media: {}
+  menu: {}
+  micro-interaction: {}
+  mobile:
+    aliases:
+    - điện thoại
+  motion:
+    aliases:
+    - animation
+    - chuyển động
+  navigation:
+    aliases:
+    - nav
+    - điều hướng
+  non-modal: {}
+  nonprofit: {}
+  notification: {}
+  onboarding: {}
+  overlay: {}
+  payment: {}
+  performance: {}
+  permission: {}
+  platform: {}
+  playful: {}
+  power-user: {}
+  privacy: {}
+  productivity: {}
+  professional: {}
+  progress: {}
+  real-estate: {}
+  responsive: {}
+  saas: {}
+  scroll: {}
+  search: {}
+  section: {}
+  security: {}
+  selection: {}
+  settings: {}
+  shadow: {}
+  shape: {}
+  spacing: {}
+  state: {}
+  status: {}
+  sticky: {}
+  style: {}
+  tablet: {}
+  target: {}
+  theme: {}
+  tokens: {}
+  toolbar: {}
+  touch: {}
+  transition: {}
+  travel: {}
+  trust: {}
+  typography: {}
+  ux: {}
+  vietnamese: {}
+  visual: {}
+  visual-effect: {}
+  web: {}
+  web-app: {}
+  window: {}
+  windows: {}

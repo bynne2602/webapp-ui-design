@@ -1,0 +1,48 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://webapp-ui-design.dev/schemas/accessibility.schema.json",
+  "title": "Accessibility",
+  "type": "object",
+  "allOf": [
+    {
+      "$ref": "entity.base.schema.json"
+    }
+  ],
+  "properties": {
+    "kind": {
+      "const": "accessibility"
+    },
+    "criterion": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "pattern": "^[0-9]\\.[0-9]+\\.[0-9]+$"
+      }
+    },
+    "level": {
+      "enum": [
+        "A",
+        "AA",
+        "AAA"
+      ]
+    },
+    "test_method": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "fix_patterns": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    }
+  },
+  "required": [
+    "criterion",
+    "level",
+    "test_method",
+    "fix_patterns"
+  ]
+}

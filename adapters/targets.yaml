@@ -1,0 +1,45 @@
+# Adapter sinh từ skill/ (nguồn duy nhất). Chạy: uid sync-skill  |  kiểm: uid sync-skill --check
+# copy: chép nguyên thư mục skill/ (rewrite đường dẫn wrapper)
+# render: template Jinja2 → file đích
+version: 1
+targets:
+  - name: claude-skill
+    tool: Claude Code / Claude Agent SDK
+    type: copy
+    out: .claude/skills/webapp-ui-design
+    rewrite: {"skill/scripts/uid": ".claude/skills/webapp-ui-design/scripts/uid", "S=skill/": "S=.claude/skills/webapp-ui-design/"}
+  - name: agents-skill
+    tool: Codex / các agent đọc .agents/skills
+    type: copy
+    out: .agents/skills/webapp-ui-design
+    rewrite: {"skill/scripts/uid": ".agents/skills/webapp-ui-design/scripts/uid", "S=skill/": "S=.agents/skills/webapp-ui-design/"}
+  - name: agents-md
+    tool: AGENTS.md (Codex, Jules, Amp, Zed…)
+    type: render
+    template: agents-md.md.j2
+    out: AGENTS.md
+  - name: claude-md
+    tool: Claude Code (bộ nhớ dự án)
+    type: render
+    template: claude-md.md.j2
+    out: CLAUDE.md
+  - name: cursor
+    tool: Cursor
+    type: render
+    template: cursor-rule.mdc.j2
+    out: .cursor/rules/webapp-ui-design.mdc
+  - name: copilot
+    tool: GitHub Copilot
+    type: render
+    template: copilot-instructions.md.j2
+    out: .github/copilot-instructions.md
+  - name: gemini
+    tool: Gemini CLI
+    type: render
+    template: gemini.md.j2
+    out: GEMINI.md
+  - name: windsurf
+    tool: Windsurf
+    type: render
+    template: windsurf-rule.md.j2
+    out: .windsurf/rules/webapp-ui-design.md

@@ -1,0 +1,10 @@
+{"id": "v01", "page": "examples/01-saas-landing-web/index.html", "min_score": 90, "must_pass": true}
+{"id": "v02", "page": "examples/06-kit-gallery/index.html", "min_score": 90, "must_pass": true}
+{"id": "v03", "page": "examples/golden/01-restaurant-warm/index.html", "min_score": 90, "must_pass": true}
+{"id": "v04", "page": "examples/golden/02-hotel-luxe/index.html", "min_score": 90, "must_pass": true}
+{"id": "v05", "page": "examples/golden/03-law-editorial/index.html", "min_score": 90, "must_pass": true}
+{"id": "v06", "page": "examples/golden/04-nonprofit-playful/index.html", "min_score": 90, "must_pass": true}
+{"id": "v07", "page": "examples/golden/05-fitness-darktech/index.html", "min_score": 90, "must_pass": true}
+{"id": "v08", "page": "examples/golden/06-logistics-default/index.html", "min_score": 90, "must_pass": true}
+{"id": "v09", "page": "examples/golden/07-auto-configurator-darktech/index.html", "min_score": 90, "must_pass": true}
+{"id": "v10", "page": "examples/golden/08-gov-service-clinical/index.html", "min_score": 90, "must_pass": true}

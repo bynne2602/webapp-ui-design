@@ -1,0 +1,12 @@
+{
+ "ref": "ref-000020",
+ "review_status": "reviewed",
+ "reviewed_by": "claude (tự duyệt)",
+ "items": [
+  {
+   "entity": "cmp.sheet",
+   "confidence": 0.9,
+   "by": "claude"
+  }
+ ]
+}

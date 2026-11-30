@@ -1,0 +1,123 @@
+<!doctype html>
+<html lang="vi" data-theme="dark">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Nhịp Boxing — lịch lớp</title>
+<!-- Golden screen: fitness × dark-tech (tối mặc định): lịch lớp lọc được là nội dung chính, buổi thử miễn phí, FAQ người mới Nội dung giả định cho ví dụ. -->
+<link rel="stylesheet" href="../../../tokens/exports/dark-tech/tokens.css">
+<link rel="stylesheet" href="../../../skill/kit/kit.css">
+<style>
+body { margin: 0; }
+.wrap { width: min(100% - 2 * var(--space-gutter), var(--size-container-xl)); margin-inline: auto; }
+.sec { padding-block: clamp(var(--space-12), 8vw, var(--space-24)); }
+.sec--tint { background: var(--color-bg-subtle); }
+.eyebrow { font-size: var(--font-size-xs); letter-spacing: var(--font-tracking-label); text-transform: uppercase; color: var(--color-text-muted); font-weight: var(--font-weight-semibold); margin: 0 0 var(--space-3); }
+h1, h2, h3 { font-family: var(--font-family-display); line-height: var(--font-line-height-tight); margin: 0; letter-spacing: var(--font-tracking-tight); }
+h1 { font-size: clamp(var(--font-size-4xl), 5.5vw, var(--font-size-6xl)); }
+h2 { font-size: clamp(var(--font-size-2xl), 3.2vw, var(--font-size-4xl)); }
+h3 { font-size: var(--font-size-lg); line-height: var(--font-line-height-snug); }
+p { margin: 0; }
+.muted { color: var(--color-text-muted); }
+.lead { font-size: var(--font-size-lg); color: var(--color-text-muted); max-width: 60ch; }
+.stack > * + * { margin-top: var(--space-4); }
+.row { display: flex; flex-wrap: wrap; gap: var(--space-3); align-items: center; }
+.num { font-variant-numeric: tabular-nums; }
+td.num, b.num, output.num, strong.num, dd.num, span.num:not(.hint) { white-space: nowrap; }
+.ui-footer h3 { font-family: var(--font-family-sans); letter-spacing: normal; font-weight: var(--font-weight-semibold); }
+.art { display: block; width: 100%; height: 100%; }
+.field { display: grid; gap: var(--space-1); font-size: var(--font-size-sm); font-weight: var(--font-weight-medium); }
+.field input, .field select, .field textarea { font: inherit; font-weight: var(--font-weight-regular); min-height: var(--input-height); padding: var(--space-2) var(--space-3); border-radius: var(--input-radius);
+  border: var(--border-width-thin) solid var(--input-border); background: var(--input-bg); color: var(--color-text-default); width: 100%; }
+.field textarea { min-height: 120px; resize: vertical; }
+.hint { font-size: var(--font-size-sm); color: var(--color-text-muted); font-weight: var(--font-weight-regular); }
+.card { background: var(--card-bg); border: var(--border-width-thin) solid var(--card-border); border-radius: var(--card-radius); padding: var(--card-padding); }
+.seg { display: inline-flex; padding: var(--space-1); background: var(--color-surface-sunken); border-radius: var(--radius-md); gap: var(--space-1); }
+.seg button { font: inherit; font-size: var(--font-size-sm); min-height: var(--size-control-sm); padding: 0 var(--space-4); border: 0; border-radius: var(--radius-sm); background: none; color: var(--color-text-muted); cursor: pointer; }
+.seg button[aria-pressed="true"] { background: var(--color-surface-raised); color: var(--color-text-default); box-shadow: var(--shadow-1); font-weight: var(--font-weight-semibold); }
+table { border-collapse: collapse; width: 100%; font-size: var(--font-size-sm); }
+th, td { text-align: left; padding: var(--space-3); border-bottom: var(--border-width-thin) solid var(--color-border-subtle); }
+th { font-weight: var(--font-weight-semibold); color: var(--color-text-muted); font-size: var(--font-size-xs); letter-spacing: var(--font-tracking-label); text-transform: uppercase; }
+.tag { display: inline-block; font-size: var(--font-size-xs); padding: var(--space-1) var(--space-2); border-radius: var(--radius-sm); background: var(--color-status-info-bg); color: var(--color-status-info-text); font-weight: var(--font-weight-semibold); }
+.tag--ok { background: var(--color-status-success-bg); color: var(--color-status-success-text); }
+.tag--warn { background: var(--color-status-warning-bg); color: var(--color-status-warning-text); }
+.tap { display: inline-flex; align-items: center; min-block-size: var(--size-target-min); }
+input[type=radio], input[type=checkbox] { inline-size: var(--size-target-min); block-size: var(--size-target-min); margin: 0; accent-color: var(--color-action-primary); }
+
+.fhero { padding-bottom: var(--space-8); display: grid; gap: var(--space-5); } .fhero h1 { max-width: 16ch; text-transform: uppercase; letter-spacing: var(--font-tracking-display); line-height: var(--font-line-height-snug); } .fhero .lead { max-width: 52ch; }
+.tablewrap .ui-btn { white-space: nowrap; }
+.sched__bar { display: flex; justify-content: space-between; align-items: end; gap: var(--space-4); flex-wrap: wrap; margin-bottom: var(--space-4); }
+.sched h2 { font-size: var(--font-size-xl); }
+.tablewrap { overflow-x: auto; border: var(--border-width-thin) solid var(--color-border-default); border-radius: var(--radius-lg); }
+.tablewrap td { vertical-align: middle; } .tablewrap tr:last-child td { border-bottom: 0; }
+.faq { display: grid; grid-template-columns: 1fr 2fr; gap: var(--space-12); }
+details { border-bottom: var(--border-width-thin) solid var(--color-border-default); padding-block: var(--space-4); }
+summary { cursor: pointer; font-weight: var(--font-weight-semibold); min-height: var(--size-target-min); display: flex; align-items: center; }
+details p { margin-top: var(--space-2); }
+@media (max-width: 800px) { .faq { grid-template-columns: 1fr; } table th:nth-child(3), table td:nth-child(3) { display: none; } }
+@media (max-width: 560px) {
+  .tablewrap thead { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }
+  .tablewrap tr { display: grid; grid-template-columns: auto 1fr auto; grid-template-areas: "t n s" "t r b"; column-gap: var(--space-4); row-gap: var(--space-2); align-items: center; padding: var(--space-4); border-bottom: var(--border-width-thin) solid var(--color-border-default); }
+  .tablewrap tr:last-child { border-bottom: 0; }
+  .tablewrap td { display: block; padding: 0; border: 0; }
+  .tablewrap td:nth-child(1) { grid-area: t; align-self: start; } .tablewrap td:nth-child(2) { grid-area: n; } .tablewrap td:nth-child(4) { grid-area: r; color: var(--color-text-muted); font-size: var(--font-size-sm); }
+  .tablewrap td:nth-child(5) { grid-area: s; justify-self: end; } .tablewrap td:nth-child(6) { grid-area: b; justify-self: end; }
+}
+</style></head>
+<body class="ui-root">
+<svg xmlns="http://www.w3.org/2000/svg" style="display:none">
+<!-- webapp-ui-design icons — tự vẽ, lưới 24px, nét 1.75, đầu tròn. MIT / CC-BY-4.0. Dùng: <svg class="ui-icon"><use href="icons.svg#i-menu"/></svg> -->
+<symbol id="i-menu" viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16"/></symbol>
+<symbol id="i-close" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></symbol>
+<symbol id="i-chevron-down" viewBox="0 0 24 24"><path d="M6 9l6 6 6-6"/></symbol>
+<symbol id="i-chevron-right" viewBox="0 0 24 24"><path d="M9 6l6 6-6 6"/></symbol>
+<symbol id="i-chevron-left" viewBox="0 0 24 24"><path d="M15 6l-6 6 6 6"/></symbol>
+<symbol id="i-arrow-right" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></symbol>
+<symbol id="i-arrow-up" viewBox="0 0 24 24"><path d="M12 19V5M6 11l6-6 6 6"/></symbol>
+<symbol id="i-search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="6.5"/><path d="M16 16l4 4"/></symbol>
+<symbol id="i-user" viewBox="0 0 24 24"><circle cx="12" cy="8" r="3.5"/><path d="M5 20c.8-3.5 3.6-5.5 7-5.5s6.2 2 7 5.5"/></symbol>
+<symbol id="i-cart" viewBox="0 0 24 24"><path d="M3 4h2l2.2 11h10.6L20 8H6.2"/><circle cx="9" cy="19.5" r="1.2"/><circle cx="17" cy="19.5" r="1.2"/></symbol>
+<symbol id="i-phone" viewBox="0 0 24 24"><path d="M6.5 3.5h3l1.5 4-2 1.3a11 11 0 005.2 5.2l1.3-2 4 1.5v3a2 2 0 01-2 2A16 16 0 014.5 5.5a2 2 0 012-2z"/></symbol>
+<symbol id="i-map-pin" viewBox="0 0 24 24"><path d="M12 21s-6.5-6-6.5-11a6.5 6.5 0 0113 0c0 5-6.5 11-6.5 11z"/><circle cx="12" cy="10" r="2.3"/></symbol>
+<symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 2"/></symbol>
+<symbol id="i-calendar" viewBox="0 0 24 24"><rect x="3.5" y="5" width="17" height="15" rx="2"/><path d="M3.5 10h17M8 3v4M16 3v4"/></symbol>
+<symbol id="i-check" viewBox="0 0 24 24"><path d="M5 12.5l4.2 4.2L19 7"/></symbol>
+<symbol id="i-info" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><path d="M12 11v5M12 8h.01"/></symbol>
+<symbol id="i-alert" viewBox="0 0 24 24"><path d="M12 4l9 16H3z"/><path d="M12 10v4M12 17h.01"/></symbol>
+<symbol id="i-gift" viewBox="0 0 24 24"><rect x="4" y="9" width="16" height="11" rx="1.5"/><path d="M4 13h16M12 9v11M12 9c-1.5-3-5-3.5-5-1.2C7 9 9 9 12 9zm0 0c1.5-3 5-3.5 5-1.2C17 9 15 9 12 9z"/></symbol>
+<symbol id="i-mail" viewBox="0 0 24 24"><rect x="3.5" y="5.5" width="17" height="13" rx="2"/><path d="M4 7l8 6 8-6"/></symbol>
+<symbol id="i-copy" viewBox="0 0 24 24"><rect x="8.5" y="8.5" width="11" height="11" rx="2"/><path d="M15.5 8.5V6a1.5 1.5 0 00-1.5-1.5H6A1.5 1.5 0 004.5 6v8A1.5 1.5 0 006 15.5h2.5"/></symbol>
+<symbol id="i-more" viewBox="0 0 24 24"><circle cx="6" cy="12" r="1.3"/><circle cx="12" cy="12" r="1.3"/><circle cx="18" cy="12" r="1.3"/></symbol>
+<symbol id="i-edit" viewBox="0 0 24 24"><path d="M4 20h4l10.5-10.5a2.1 2.1 0 00-3-3L5 17v3z"/></symbol>
+<symbol id="i-trash" viewBox="0 0 24 24"><path d="M4.5 7h15M9.5 7V4.5h5V7M6.5 7l1 13h9l1-13"/></symbol>
+<symbol id="i-truck" viewBox="0 0 24 24"><path d="M3 6.5h11v9H3zM14 10h4l3 3v2.5h-7"/><circle cx="7" cy="17.5" r="1.8"/><circle cx="17.5" cy="17.5" r="1.8"/></symbol>
+<symbol id="i-heart" viewBox="0 0 24 24"><path d="M12 20s-7.5-4.6-7.5-10A4.2 4.2 0 0112 7.6 4.2 4.2 0 0119.5 10c0 5.4-7.5 10-7.5 10z"/></symbol>
+<symbol id="i-star" viewBox="0 0 24 24"><path d="M12 3.8l2.5 5.2 5.6.7-4.1 3.9 1 5.6L12 16.5l-5 2.7 1-5.6-4.1-3.9 5.6-.7z"/></symbol>
+<symbol id="i-globe" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><path d="M3.5 12h17M12 3.5c2.5 2.7 2.5 14.3 0 17M12 3.5c-2.5 2.7-2.5 14.3 0 17"/></symbol>
+<symbol id="i-zoom-in" viewBox="0 0 24 24"><circle cx="11" cy="11" r="6.5"/><path d="M16 16l4 4M11 8.5v5M8.5 11h5"/></symbol>
+<symbol id="i-leaf" viewBox="0 0 24 24"><path d="M5 19c0-8 5-13 14-14-1 9-6 14-14 14zM5 19l7-7"/></symbol>
+<symbol id="i-flame" viewBox="0 0 24 24"><path d="M12 21c3.6 0 6-2.4 6-5.6 0-3.9-3.4-5.5-4-9.4-2.4 1.6-3.4 3.9-3.2 6-1-.6-1.8-1.7-2-3-1.8 1.8-2.8 4-2.8 6.4C6 18.6 8.4 21 12 21z"/></symbol>
+<symbol id="i-shield" viewBox="0 0 24 24"><path d="M12 3.5l7 2.8v5.4c0 4.3-3 7.6-7 8.8-4-1.2-7-4.5-7-8.8V6.3z"/><path d="M9 12l2.2 2.2L15.5 10"/></symbol>
+<symbol id="i-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="3.8"/><path d="M12 3v2M12 19v2M3 12h2M19 12h2M5.6 5.6l1.4 1.4M17 17l1.4 1.4M5.6 18.4L7 17M17 7l1.4-1.4"/></symbol>
+<symbol id="i-moon" viewBox="0 0 24 24"><path d="M19.5 14.5A7.5 7.5 0 019.5 4.5a7.5 7.5 0 1010 10z"/></symbol>
+</svg>
+
+<a class="ui-skip" href="#main">Bỏ qua tới nội dung</a>
+
+<header class="ui-header" data-headroom><div class="wrap"><nav class="ui-nav" aria-label="Chính"><a class="ui-nav__logo" href="#">NHỊP BOXING</a>
+  <ul class="ui-nav__links"><li><a class="ui-nav__link" href="#lich" aria-current="page">Lịch lớp</a></li><li><a class="ui-nav__link" href="#">Giá gói</a></li><li><a class="ui-nav__link" href="#">Phòng tập</a></li><li><a class="ui-nav__link" href="#faq">Người mới</a></li></ul>
+  <div class="ui-nav__end"><a class="ui-nav__link ui-hide-sm" href="#">Đăng nhập</a><a id="trial" class="ui-btn ui-btn--primary" href="#lich">Đặt buổi thử</a></div></nav></div></header>
+<main id="main">
+<section class="sec wrap fhero"><h1>Lớp boxing 45 phút, tối đa 12 người</h1><p class="lead">3 phòng tập ở Q.1, Q.3 và Thảo Điền. Buổi đầu miễn phí, có găng và băng tay cho mượn.</p></section>
+<section id="lich" class="wrap sched" aria-labelledby="lh">
+  <div class="sched__bar"><h2 id="lh">Lịch hôm nay · Thứ Bảy 28/11</h2>
+    <div class="ui-chips ui-chips--scroll" role="group" aria-label="Lọc lịch"><button class="ui-chip" aria-pressed="true">Hôm nay</button><button class="ui-chip" aria-pressed="false">Ngày mai</button><button class="ui-chip" aria-pressed="false">Q.1</button><button class="ui-chip" aria-pressed="false">Q.3</button><button class="ui-chip" aria-pressed="false">Thảo Điền</button><button class="ui-chip" aria-pressed="false">Người mới</button></div></div>
+  <div class="tablewrap"><table><thead><tr><th>Giờ</th><th>Lớp</th><th>Huấn luyện viên</th><th>Phòng</th><th>Còn</th><th><span class="ui-sr-only">Đặt</span></th></tr></thead><tbody><tr><td class="num"><strong>18:00</strong></td><td>Boxing nền tảng<br><span class="hint">45 phút · tối đa 12 người</span></td><td>Võ Ngọc Lan</td><td>Q.1</td><td><span class="tag tag--ok">3 chỗ</span></td><td><button class="ui-btn ui-btn--tonal ui-btn--sm">Đặt chỗ</button></td></tr><tr><td class="num"><strong>18:30</strong></td><td>Boxing + sức bền<br><span class="hint">45 phút · tối đa 12 người</span></td><td>Đặng Hoàng Nam</td><td>Thảo Điền</td><td><span class="tag tag--warn">Hết chỗ</span></td><td><button class="ui-btn ui-btn--outline ui-btn--sm">Vào danh sách chờ</button></td></tr><tr><td class="num"><strong>19:00</strong></td><td>Kỹ thuật đấm kết hợp<br><span class="hint">45 phút · tối đa 12 người</span></td><td>Võ Ngọc Lan</td><td>Q.3</td><td><span class="tag tag--ok">7 chỗ</span></td><td><button class="ui-btn ui-btn--tonal ui-btn--sm">Đặt chỗ</button></td></tr><tr><td class="num"><strong>19:45</strong></td><td>Boxing nền tảng<br><span class="hint">45 phút · tối đa 12 người</span></td><td>Trần Gia Huy</td><td>Q.1</td><td><span class="tag tag--ok">11 chỗ</span></td><td><button class="ui-btn ui-btn--tonal ui-btn--sm">Đặt chỗ</button></td></tr><tr><td class="num"><strong>20:30</strong></td><td>Sparring có bảo hộ<br><span class="hint">45 phút · tối đa 12 người</span></td><td>Đặng Hoàng Nam</td><td>Q.3</td><td><span class="tag tag--ok">2 chỗ</span></td><td><button class="ui-btn ui-btn--tonal ui-btn--sm">Đặt chỗ</button></td></tr></tbody></table></div></section>
+<section id="faq" class="sec wrap faq"><h2>Lần đầu đi tập</h2><div>
+  <details open><summary>Tôi chưa từng tập, có theo kịp không?</summary><p class="muted">Lớp “Boxing nền tảng” dành cho người mới. Huấn luyện viên chia cặp theo trình độ trong 5 phút đầu.</p></details>
+  <details><summary>Cần mang gì?</summary><p class="muted">Giày thể thao sạch, nước uống, khăn. Găng và băng tay có sẵn cho buổi thử.</p></details>
+  <details><summary>Huỷ chỗ thế nào?</summary><p class="muted">Huỷ trước 6 giờ không mất buổi. Huỷ muộn hơn trừ 1 buổi trong gói.</p></details></div></section>
+</main>
+<footer class="ui-footer"><div class="wrap"><div class="ui-footer__grid">
+<div><a class="ui-nav__logo" href="#">NHỊP BOXING</a></div><div><h3>Tập</h3><ul><li><a href="#">Lịch lớp</a></li><li><a href="#">Giá gói</a></li><li><a href="#">Tập riêng 1:1</a></li></ul></div><div><h3>Phòng tập</h3><ul><li><a href="#">Q.1 · 22 Nguyễn Huệ</a></li><li><a href="#">Q.3 · 15 Tú Xương</a></li><li><a href="#">Thảo Điền · 9 Quốc Hương</a></li></ul></div></div>
+<div class="ui-footer__legal"><span>© 2026 Nhịp Boxing (giả định cho ví dụ)</span><span><a href="#">Điều khoản</a> · <a href="#">Quyền riêng tư</a> · <a href="#" data-ui-cookie-settings>Cài đặt cookie</a></span></div></div></footer>
+<script src="../../../skill/kit/kit.js"></script><script>UIKit.init()</script>
+</body></html>

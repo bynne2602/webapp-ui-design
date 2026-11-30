@@ -1,0 +1,51 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://webapp-ui-design.dev/schemas/pattern.schema.json",
+  "title": "Pattern",
+  "type": "object",
+  "allOf": [
+    {
+      "$ref": "entity.base.schema.json"
+    }
+  ],
+  "properties": {
+    "kind": {
+      "const": "pattern"
+    },
+    "problem": {
+      "type": "string"
+    },
+    "solution": {
+      "type": "string"
+    },
+    "steps": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "components": {
+      "$ref": "_defs.schema.json#/$defs/entity_ids"
+    },
+    "variants": {
+      "type": "array"
+    },
+    "copy_guidelines": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "metrics": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    }
+  },
+  "required": [
+    "problem",
+    "solution",
+    "components"
+  ]
+}

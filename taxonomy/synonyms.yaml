@@ -1,0 +1,68 @@
+# Nhóm từ đồng nghĩa cho search. Khi query chứa một term, các term khác được thêm vào và `ids` được ưu tiên.
+# Viết thường; so khớp không dấu.
+version: 1
+groups:
+  - {terms: ["bottom nav", "bottom navigation", "tab bar", "thanh tab duoi", "thanh dieu huong duoi", "bottom tabs"], ids: [cmp.tab-bar]}
+  - {terms: ["nav rail", "navigation rail", "side rail"], ids: [cmp.navigation-rail]}
+  - {terms: ["sidebar", "side nav", "menu trai", "left nav", "thanh ben"], ids: [cmp.sidebar]}
+  - {terms: ["hamburger", "off-canvas", "navigation drawer", "drawer", "ngan keo"], ids: [cmp.drawer]}
+  - {terms: ["app bar", "top app bar", "thanh tieu de", "toolbar tren"], ids: [cmp.top-app-bar]}
+  - {terms: ["navbar", "header website", "site header", "top nav", "thanh menu", "menu tren", "thanh dieu huong website"], ids: [cmp.navbar]}
+  - {terms: ["sticky header", "header dinh", "menu dinh", "sticky nav", "fixed header", "header an hien"], ids: [ptn.sticky-header]}
+  - {terms: ["mega menu", "menu lon", "menu da cot", "mega dropdown"], ids: [cmp.mega-menu]}
+  - {terms: ["footer", "chan trang", "doormat"], ids: [cmp.footer]}
+  - {terms: ["popup", "pop up", "pop-up", "cua so bat len"], ids: [ptn.popup-strategy, cmp.dialog]}
+  - {terms: ["newsletter popup", "email popup", "popup thu email", "popup giam gia", "welcome popup", "lead capture"], ids: [ptn.lead-capture-popup]}
+  - {terms: ["exit intent", "exit popup", "sap roi trang"], ids: [ptn.exit-intent]}
+  - {terms: ["cookie", "cookie banner", "cookie consent", "dong y cookie", "gdpr"], ids: [cmp.cookie-consent]}
+  - {terms: ["slide in", "slide-in", "popup goc", "khung truot goc"], ids: [cmp.slide-in]}
+  - {terms: ["lightbox", "xem anh phong to", "image viewer"], ids: [cmp.lightbox]}
+  - {terms: ["announcement bar", "promo bar", "thanh khuyen mai", "top bar khuyen mai", "free shipping bar"], ids: [cmp.announcement-bar]}
+  - {terms: ["hero", "man dau", "above the fold", "banner chinh"], ids: [ptn.section-hero]}
+  - {terms: ["logo cloud", "dai logo", "logo khach hang", "as seen on"], ids: [ptn.section-logo-cloud]}
+  - {terms: ["testimonial", "danh gia khach hang", "review wall"], ids: [ptn.section-testimonials]}
+  - {terms: ["stepper", "thanh buoc", "wizard", "cac buoc"], ids: [cmp.stepper, ptn.multi-step-form]}
+  - {terms: ["balloon button", "nut bong bay", "nut phong", "3d button", "pressable button"], ids: [cmp.button]}
+  - {terms: ["modal", "dialog", "hop thoai", "alert dialog"], ids: [cmp.dialog]}
+  - {terms: ["bottom sheet", "action sheet", "sheet", "bang truot"], ids: [cmp.sheet]}
+  - {terms: ["dropdown", "combobox", "select", "danh sach chon", "chon mot gia tri"], ids: [cmp.select]}
+  - {terms: ["dropdown menu", "context menu", "popover", "flyout"], ids: [cmp.popover]}
+  - {terms: ["snackbar", "toast", "thong bao nhanh"], ids: [cmp.toast]}
+  - {terms: ["alert", "inline alert", "callout", "info bar"], ids: [cmp.banner]}
+  - {terms: ["spinner", "loader", "progress bar", "loading", "dang tai"], ids: [cmp.progress, ptn.loading-state]}
+  - {terms: ["skeleton", "shimmer", "khung cho"], ids: [cmp.skeleton, mot.skeleton-shimmer]}
+  - {terms: ["chip", "tag", "pill", "badge", "nhan"], ids: [cmp.badge]}
+  - {terms: ["table", "data grid", "datagrid", "bang du lieu", "bang"], ids: [cmp.data-table]}
+  - {terms: ["kpi", "metric", "stat card", "chi so"], ids: [cmp.stat-tile]}
+  - {terms: ["chart", "graph", "bieu do", "data viz"], ids: [cmp.chart]}
+  - {terms: ["toggle", "switch", "cong tac"], ids: [cmp.switch]}
+  - {terms: ["input", "text field", "textbox", "o nhap"], ids: [cmp.text-field]}
+  - {terms: ["otp", "verification code", "ma xac thuc", "one-time code"], ids: [cmp.otp-input]}
+  - {terms: ["login", "sign in", "sign up", "dang nhap", "dang ky", "passkey"], ids: [ptn.authentication]}
+  - {terms: ["empty state", "no data", "trang thai rong", "khong co du lieu"], ids: [ptn.empty-state]}
+  - {terms: ["error page", "404", "500", "trang loi", "offline"], ids: [ptn.error-state]}
+  - {terms: ["cart", "checkout", "gio hang", "thanh toan", "dat hang"], ids: [ptn.checkout]}
+  - {terms: ["pricing", "plans", "bang gia", "goi cuoc"], ids: [ptn.pricing]}
+  - {terms: ["cmd+k", "ctrl+k", "command palette", "quick open", "bang lenh"], ids: [ptn.command-palette]}
+  - {terms: ["filter", "bo loc", "faceted search", "loc"], ids: [ptn.search-filter]}
+  - {terms: ["landing", "landing page", "trang dich", "homepage", "trang chu"], ids: [lay.landing-page]}
+  - {terms: ["dashboard", "trang tong quan", "analytics"], ids: [lay.saas-dashboard]}
+  - {terms: ["admin", "back office", "quan tri", "crud"], ids: [lay.admin-panel]}
+  - {terms: ["master detail", "list detail", "inbox", "two pane", "split view"], ids: [lay.master-detail, cmp.split-view]}
+  - {terms: ["glass", "glassmorphism", "kinh mo", "frosted"], ids: [sty.glassmorphism]}
+  - {terms: ["brutalist", "neubrutalism", "neo brutalism", "brutalism"], ids: [sty.neo-brutalism]}
+  - {terms: ["bento", "bento grid"], ids: [sty.bento]}
+  - {terms: ["dark mode", "che do toi", "dark theme", "giao dien toi"], ids: [fnd.dark-mode]}
+  - {terms: ["contrast", "tuong phan", "do tuong phan"], ids: [fnd.color-contrast]}
+  - {terms: ["touch target", "tap target", "vung cham", "target size"], ids: [a11y.target-size]}
+  - {terms: ["reduced motion", "prefers-reduced-motion", "giam chuyen dong"], ids: [mot.reduced-motion]}
+  - {terms: ["easing", "cubic-bezier", "duong cong"], ids: [mot.easing-standard]}
+  - {terms: ["swipe", "vuot", "swipe to delete"], ids: [int.swipe-actions]}
+  - {terms: ["shortcut", "hotkey", "phim tat"], ids: [int.keyboard-shortcuts]}
+  - {terms: ["tieng viet", "vietnamese", "dau tieng viet", "vnd", "dong"], ids: [fnd.vietnamese-typography]}
+  - {terms: ["iphone", "ios", "hig"], ids: [plt.ios-hig]}
+  - {terms: ["ipad", "ipados"], ids: [plt.ipados]}
+  - {terms: ["material", "android", "material 3", "material you"], ids: [plt.android-material3]}
+  - {terms: ["fluent", "windows", "winui"], ids: [plt.windows-fluent]}
+  - {terms: ["ngan hang", "bank", "banking", "vi dien tu", "chung khoan", "fintech"], ids: [ind.fintech]}
+  - {terms: ["phong kham", "benh vien", "clinic", "y te"], ids: [ind.healthcare]}

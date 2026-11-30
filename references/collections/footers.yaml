@@ -1,0 +1,17 @@
+id: footers
+title: Footer — site thật (link-only)
+entities:
+- cmp.footer
+- ptn.section-logo-cloud
+- ptn.section-newsletter
+items:
+- ref: ref-000089
+  note: footer doormat (ví dụ tốt)
+- ref: ref-000090
+  note: 'footer nhiều phần: newsletter, Instagram, mạng xã hội'
+- ref: ref-000091
+  note: footer 4 cột đơn sắc
+- ref: ref-000092
+  note: footer có badge đánh giá G2/Capterra
+- ref: ref-000093
+  note: sitemap footer định tuyến theo ngành/dịch vụ

@@ -1,0 +1,27 @@
+id: logistics
+title: Logistics — site thật (link-only)
+entities:
+- cmp.button-group
+- cmp.mega-menu
+- cmp.navbar
+- ind.logistics
+- ptn.section-hero
+- ptn.section-how-it-works
+- ptn.section-pricing-calculator
+- ptn.section-tracking
+- ptn.section-zigzag
+items:
+- ref: ref-000069
+  note: tra container trực tiếp ở trang chủ; màu xanh dịu dẫn mắt tới ô tra cứu
+- ref: ref-000070
+  note: trang chủ mở bằng dữ liệu lô hàng trực tiếp và demo ngắn
+- ref: ref-000071
+  note: tách lối chủ hàng và nhà xe ngay màn đầu
+- ref: ref-000072
+  note: hero tiết chế 1 CTA; mega menu tách chủ hàng/nhà xe
+- ref: ref-000073
+  note: 3 nút ngang hàng (tra cứu, báo giá, sales) + thanh công cụ dính trái
+- ref: ref-000074
+  note: ảnh dashboard thật thay ảnh container stock
+- ref: ref-000075
+  note: báo giá tức thì, đơn giản như đặt xe

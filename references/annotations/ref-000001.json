@@ -1,0 +1,47 @@
+{
+ "ref": "ref-000001",
+ "review_status": "reviewed",
+ "reviewed_by": "claude (tự duyệt)",
+ "items": [
+  {
+   "entity": "sty.dark-tech",
+   "confidence": 0.8,
+   "by": "claude"
+  },
+  {
+   "entity": "sty.aurora-gradient",
+   "confidence": 0.8,
+   "by": "claude"
+  },
+  {
+   "entity": "cmp.top-app-bar",
+   "confidence": 0.8,
+   "by": "claude"
+  },
+  {
+   "entity": "cmp.button",
+   "confidence": 0.8,
+   "by": "claude"
+  },
+  {
+   "entity": "cmp.stat-tile",
+   "confidence": 0.8,
+   "by": "claude"
+  },
+  {
+   "entity": "ptn.pricing",
+   "confidence": 0.8,
+   "by": "claude"
+  },
+  {
+   "entity": "lay.landing-page",
+   "confidence": 0.8,
+   "by": "claude"
+  },
+  {
+   "entity": "mot.scroll-reveal",
+   "confidence": 0.8,
+   "by": "claude"
+  }
+ ]
+}

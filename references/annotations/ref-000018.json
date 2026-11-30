@@ -1,0 +1,22 @@
+{
+ "ref": "ref-000018",
+ "review_status": "reviewed",
+ "reviewed_by": "claude (tự duyệt)",
+ "items": [
+  {
+   "entity": "sty.editorial",
+   "confidence": 0.8,
+   "by": "claude"
+  },
+  {
+   "entity": "sty.warm-light",
+   "confidence": 0.8,
+   "by": "claude"
+  },
+  {
+   "entity": "lay.landing-page",
+   "confidence": 0.8,
+   "by": "claude"
+  }
+ ]
+}

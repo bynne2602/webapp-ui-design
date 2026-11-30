@@ -1,0 +1,28 @@
+{% import "_rules.j2" as r -%}
+<!-- {{ banner }} -->
+# AGENTS.md — webapp-ui-design
+
+Repo này là **thư viện tri thức + engine thiết kế UI** đa nền tảng (web, iOS, Android, tablet, desktop). Có hai vai trò cho agent:
+
+1. **Đóng góp vào repo** (sửa catalog, engine, token) → mục *Làm việc trong repo*.
+2. **Dùng skill để thiết kế UI** → mục *Thiết kế UI*; nguồn đầy đủ ở `skill/SKILL.md`.
+
+## Làm việc trong repo
+
+| Lớp | Thư mục | Lệnh kiểm |
+|---|---|---|
+| Contract | `taxonomy/`, `schemas/` | `uid validate --strict` |
+| Knowledge | `catalog/`, `tokens/`, `references/` | `uid validate`, `uid check contrast` |
+| Engine | `engine/ui_intel/` | `pytest -q` |
+| Skill | `skill/` (nguồn duy nhất) | `uid sync-skill --check` |
+| Distribution | `adapters/`, `.claude-plugin/`, `bin/` | `uid sync-skill` |
+
+- Cài: `pip install -e ".[dev]"` · build: `uid build` · eval: `python evals/run.py`.
+- Entity mới: `uid new <kind> <slug>` rồi điền mọi `TODO`; ID `prefix.slug` không đổi sau khi phát hành (đổi = `deprecated` + `replaced_by`).
+- **Không sửa tay** `AGENTS.md`, `CLAUDE.md`, `GEMINI.md`, `.cursor/`, `.windsurf/`, `.github/copilot-instructions.md`, `.claude/skills/`, `.agents/skills/` — sửa `skill/` hoặc `adapters/templates/` rồi `uid sync-skill`.
+- License: code MIT; catalog + token CC-BY-4.0. Guideline của Apple/Google/Microsoft chỉ **tóm tắt bằng lời mình + link**, không chép nguyên văn. Reference chỉ nhúng media khi license cho phép.
+- Văn bản cho người dùng: tiếng Việt; khóa/ID/code: tiếng Anh.
+
+## Thiết kế UI
+
+{{ r.body(ctx, "skill/scripts/uid") }}

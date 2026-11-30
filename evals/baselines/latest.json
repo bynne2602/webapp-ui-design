@@ -1,0 +1,11 @@
+{
+  "retrieval_recall@3": 0.9736842105263158,
+  "retrieval_mrr": 0.9273182957393484,
+  "retrieval_n": 76,
+  "audit_recall": 1.0,
+  "audit_false_positive_errors": 0,
+  "generation_brief": 1.0,
+  "generation_note": "chỉ kiểm brief; chất lượng code chấm tay theo rubrics/generation.md",
+  "visual_pass_rate": 1.0,
+  "visual_mean_score": 0.995
+}

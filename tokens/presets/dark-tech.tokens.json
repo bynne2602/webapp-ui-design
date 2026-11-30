@@ -1,0 +1,196 @@
+{
+  "$description": "Dark tech: tối là chế độ chính, chữ đơn sắc, một màu xanh ngọc bão hoà vừa cho hành động (không neon, không glow — COL-07), mono cho số và mã. Hợp dev tool, AI infra, API, bảo mật.",
+  "color": {
+    "$type": "color",
+    "bg": {
+      "default": {
+        "$value": "#fbfbfa"
+      },
+      "subtle": {
+        "$value": "#f4f4f3"
+      },
+      "inverse": {
+        "$value": "#0b0b0c"
+      }
+    },
+    "surface": {
+      "default": {
+        "$value": "#ffffff"
+      },
+      "raised": {
+        "$value": "#ffffff"
+      },
+      "sunken": {
+        "$value": "#f2f2f0"
+      },
+      "overlay": {
+        "$value": "#ffffff"
+      }
+    },
+    "text": {
+      "default": {
+        "$value": "#0b0b0c"
+      },
+      "muted": {
+        "$value": "#52525b"
+      },
+      "subtle": {
+        "$value": "#5f5f67"
+      },
+      "link": {
+        "$value": "#0d6e5a"
+      },
+      "inverse": {
+        "$value": "#fbfbfa"
+      }
+    },
+    "border": {
+      "subtle": {
+        "$value": "#ececec"
+      },
+      "default": {
+        "$value": "#e4e4e7"
+      },
+      "strong": {
+        "$value": "#71717a"
+      }
+    },
+    "action": {
+      "primary": {
+        "$value": "#0b0b0c"
+      },
+      "primary-hover": {
+        "$value": "#27272a"
+      },
+      "on-primary": {
+        "$value": "#ffffff"
+      },
+      "secondary": {
+        "$value": "#f2f2f0"
+      },
+      "on-secondary": {
+        "$value": "#0b0b0c"
+      }
+    },
+    "focus": {
+      "ring": {
+        "$value": "#0d6e5a"
+      }
+    }
+  },
+  "radius": {
+    "$type": "dimension",
+    "sm": {
+      "$value": "4px"
+    },
+    "md": {
+      "$value": "6px"
+    },
+    "lg": {
+      "$value": "8px"
+    },
+    "xl": {
+      "$value": "12px"
+    }
+  },
+  "font": {
+    "family": {
+      "$type": "fontFamily",
+      "display": {
+        "$value": [
+          "Geist",
+          "Inter Tight",
+          "Inter",
+          "system-ui",
+          "sans-serif"
+        ]
+      }
+    }
+  },
+  "$extensions": {
+    "dev.uid": {
+      "themes": {
+        "dark": {
+          "color": {
+            "$type": "color",
+            "bg": {
+              "default": {
+                "$value": "#111214"
+              },
+              "subtle": {
+                "$value": "#15161a"
+              },
+              "inverse": {
+                "$value": "#fafafa"
+              }
+            },
+            "surface": {
+              "default": {
+                "$value": "#18191c"
+              },
+              "raised": {
+                "$value": "#1f2024"
+              },
+              "sunken": {
+                "$value": "#0d0e10"
+              },
+              "overlay": {
+                "$value": "#1f2024"
+              }
+            },
+            "text": {
+              "default": {
+                "$value": "#e9e9ec"
+              },
+              "muted": {
+                "$value": "#a1a1aa"
+              },
+              "subtle": {
+                "$value": "#8e8e97"
+              },
+              "link": {
+                "$value": "#7fd6b8"
+              },
+              "inverse": {
+                "$value": "#09090b"
+              }
+            },
+            "border": {
+              "subtle": {
+                "$value": "#24252a"
+              },
+              "default": {
+                "$value": "#2e3036"
+              },
+              "strong": {
+                "$value": "#71717a"
+              }
+            },
+            "action": {
+              "primary": {
+                "$value": "#7fd6b8"
+              },
+              "primary-hover": {
+                "$value": "#9be2c9"
+              },
+              "on-primary": {
+                "$value": "#0b1512"
+              },
+              "secondary": {
+                "$value": "#24252a"
+              },
+              "on-secondary": {
+                "$value": "#fafafa"
+              }
+            },
+            "focus": {
+              "ring": {
+                "$value": "#7fd6b8"
+              }
+            }
+          }
+        }
+      }
+    }
+  }
+}

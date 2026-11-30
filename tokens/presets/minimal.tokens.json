@@ -1,0 +1,58 @@
+{
+  "$description": "Minimal: đen trắng, một accent, bo nhỏ, không bóng.",
+  "color": {
+    "$type": "color",
+    "action": {
+      "primary": {
+        "$value": "{color.neutral.900}"
+      },
+      "primary-hover": {
+        "$value": "{color.neutral.700}"
+      },
+      "on-primary": {
+        "$value": "{color.neutral.0}"
+      }
+    },
+    "focus": {
+      "ring": {
+        "$value": "{color.blue.600}"
+      }
+    }
+  },
+  "radius": {
+    "$type": "dimension",
+    "md": {
+      "$value": "6px"
+    },
+    "lg": {
+      "$value": "8px"
+    }
+  },
+  "$extensions": {
+    "dev.uid": {
+      "themes": {
+        "dark": {
+          "color": {
+            "$type": "color",
+            "action": {
+              "primary": {
+                "$value": "{color.neutral.50}"
+              },
+              "primary-hover": {
+                "$value": "{color.neutral.200}"
+              },
+              "on-primary": {
+                "$value": "{color.neutral.950}"
+              }
+            },
+            "focus": {
+              "ring": {
+                "$value": "{color.blue.400}"
+              }
+            }
+          }
+        }
+      }
+    }
+  }
+}

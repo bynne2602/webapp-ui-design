@@ -1,0 +1,201 @@
+{
+  "$description": "Luxe: đen ngà, đồng/sâm-panh, serif mảnh, bo gần 0, chữ nhãn giãn rộng, nhiều khoảng thở. Hợp khách sạn, thời trang, bất động sản cao cấp, trang sức.",
+  "color": {
+    "$type": "color",
+    "bg": {
+      "default": {
+        "$value": "#f7f5f0"
+      },
+      "subtle": {
+        "$value": "#efebe3"
+      },
+      "inverse": {
+        "$value": "#141414"
+      }
+    },
+    "surface": {
+      "default": {
+        "$value": "#fffefb"
+      },
+      "raised": {
+        "$value": "#fffefb"
+      },
+      "sunken": {
+        "$value": "#eeeae1"
+      },
+      "overlay": {
+        "$value": "#fffefb"
+      }
+    },
+    "text": {
+      "default": {
+        "$value": "#141414"
+      },
+      "muted": {
+        "$value": "#4d4a44"
+      },
+      "subtle": {
+        "$value": "#5a564f"
+      },
+      "link": {
+        "$value": "#7a5c2e"
+      },
+      "inverse": {
+        "$value": "#f7f5f0"
+      }
+    },
+    "border": {
+      "subtle": {
+        "$value": "#e6e1d6"
+      },
+      "default": {
+        "$value": "#dcd6c8"
+      },
+      "strong": {
+        "$value": "#8a8478"
+      }
+    },
+    "action": {
+      "primary": {
+        "$value": "#141414"
+      },
+      "primary-hover": {
+        "$value": "#2b2b2b"
+      },
+      "on-primary": {
+        "$value": "#f7f5f0"
+      },
+      "secondary": {
+        "$value": "#ebe6db"
+      },
+      "on-secondary": {
+        "$value": "#141414"
+      }
+    },
+    "focus": {
+      "ring": {
+        "$value": "#7a5c2e"
+      }
+    },
+    "status": {
+      "warning": {
+        "$value": "#b45309"
+      }
+    }
+  },
+  "radius": {
+    "$type": "dimension",
+    "sm": {
+      "$value": "0px"
+    },
+    "md": {
+      "$value": "2px"
+    },
+    "lg": {
+      "$value": "2px"
+    },
+    "xl": {
+      "$value": "4px"
+    }
+  },
+  "font": {
+    "family": {
+      "$type": "fontFamily",
+      "display": {
+        "$value": [
+          "Cormorant Garamond",
+          "Playfair Display",
+          "Noto Serif",
+          "Georgia",
+          "serif"
+        ]
+      }
+    }
+  },
+  "$extensions": {
+    "dev.uid": {
+      "themes": {
+        "dark": {
+          "color": {
+            "$type": "color",
+            "bg": {
+              "default": {
+                "$value": "#0e0d0b"
+              },
+              "subtle": {
+                "$value": "#131210"
+              },
+              "inverse": {
+                "$value": "#f3efe6"
+              }
+            },
+            "surface": {
+              "default": {
+                "$value": "#161411"
+              },
+              "raised": {
+                "$value": "#1d1a16"
+              },
+              "sunken": {
+                "$value": "#090807"
+              },
+              "overlay": {
+                "$value": "#1d1a16"
+              }
+            },
+            "text": {
+              "default": {
+                "$value": "#f3efe6"
+              },
+              "muted": {
+                "$value": "#bdb5a5"
+              },
+              "subtle": {
+                "$value": "#a39b8b"
+              },
+              "link": {
+                "$value": "#d8c59a"
+              },
+              "inverse": {
+                "$value": "#0e0d0b"
+              }
+            },
+            "border": {
+              "subtle": {
+                "$value": "#25221c"
+              },
+              "default": {
+                "$value": "#2f2b24"
+              },
+              "strong": {
+                "$value": "#7d7567"
+              }
+            },
+            "action": {
+              "primary": {
+                "$value": "#d8c59a"
+              },
+              "primary-hover": {
+                "$value": "#e6d7b4"
+              },
+              "on-primary": {
+                "$value": "#0e0d0b"
+              },
+              "secondary": {
+                "$value": "#25221c"
+              },
+              "on-secondary": {
+                "$value": "#f3efe6"
+              }
+            },
+            "focus": {
+              "ring": {
+                "$value": "#d8c59a"
+              }
+            }
+          }
+        }
+      }
+    }
+  }
+}

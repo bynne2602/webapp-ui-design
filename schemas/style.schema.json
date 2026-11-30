@@ -1,0 +1,59 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://webapp-ui-design.dev/schemas/style.schema.json",
+  "title": "Style",
+  "type": "object",
+  "allOf": [
+    {
+      "$ref": "entity.base.schema.json"
+    }
+  ],
+  "properties": {
+    "kind": {
+      "const": "style"
+    },
+    "visual_traits": {
+      "type": "object",
+      "required": [
+        "color",
+        "surface",
+        "border",
+        "shadow",
+        "radius",
+        "typography",
+        "imagery"
+      ]
+    },
+    "token_preset": {
+      "type": "string"
+    },
+    "era": {
+      "type": "string"
+    },
+    "pairs_well_with": {
+      "$ref": "_defs.schema.json#/$defs/entity_ids"
+    },
+    "conflicts_with": {
+      "$ref": "_defs.schema.json#/$defs/entity_ids"
+    },
+    "performance_cost": {
+      "enum": [
+        "low",
+        "medium",
+        "high"
+      ]
+    },
+    "a11y_risks": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      },
+      "minItems": 1
+    }
+  },
+  "required": [
+    "visual_traits",
+    "a11y_risks",
+    "performance_cost"
+  ]
+}

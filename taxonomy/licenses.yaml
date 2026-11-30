@@ -1,0 +1,11 @@
+# license → có được phân phối media trong bản public không
+version: 1
+values:
+  CC-BY-4.0:        {redistributable: true,  attribution: required}
+  CC0-1.0:          {redistributable: true,  attribution: none}
+  MIT:              {redistributable: true,  attribution: required}
+  own:              {redistributable: true,  attribution: none, note: "do repo tự tạo (chụp từ demo tự viết)"}
+  link-only:        {redistributable: false, attribution: required, note: "chỉ lưu metadata + URL, không lưu media"}
+  fair-use-internal: {redistributable: false, attribution: required, note: "chỉ dùng nội bộ, không public"}
+  proprietary:      {redistributable: false, attribution: required}
+  unknown:          {redistributable: false, attribution: required, blocks_build: true}

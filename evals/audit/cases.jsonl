@@ -1,0 +1,3 @@
+{"id":"a01","query":"audit form đăng ký lỗi","fixture":"bad-signup.html","expected_issues":["anti.placeholder-as-label","anti.multiple-primary-cta","anti.removed-focus-outline","anti.disabled-zoom"]}
+{"id":"a02","query":"audit landing lỗi ảnh và link","fixture":"bad-landing.html","expected_issues":["anti.missing-alt-text","anti.unannounced-new-tab","anti.div-as-button","anti.unlabeled-icon-button","anti.confirmshaming"]}
+{"id":"a03","query":"audit trang sạch","fixture":"good-page.html","expected_issues":[]}

@@ -1,0 +1,10 @@
+version: 1
+values:
+  any:     {name: "Mọi nền tảng"}
+  web:     {name: Web, versions: ["baseline-2024", "baseline-2025"]}
+  ios:     {name: iOS / iPadOS, versions: ["17", "18", "26"], note: "iPadOS = ios + form_factor tablet"}
+  android: {name: Android, versions: ["14", "15", "16"]}
+  windows: {name: Windows, versions: ["10", "11"]}
+  macos:   {name: macOS, versions: ["14", "15", "26"]}
+  linux:   {name: Linux, versions: ["gnome-46", "kde-6"]}
+aliases: {iphone: ios, ipados: ios, ipad: ios, mac: macos, osx: macos, win: windows, browser: web, gnome: linux}

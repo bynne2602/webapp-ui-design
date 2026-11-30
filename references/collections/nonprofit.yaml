@@ -1,0 +1,23 @@
+id: nonprofit
+title: Phi lợi nhuận — site thật (link-only)
+entities:
+- cmp.navbar
+- cmp.video-player
+- ind.nonprofit
+- ptn.multi-step-form
+- ptn.section-donation
+- ptn.section-hero
+- ptn.section-stats
+items:
+- ref: ref-000056
+  note: form quyên góp ngay trang chủ, kèm video
+- ref: ref-000057
+  note: kêu gọi khẩn trên trang chủ; form quyên góp 3 bước
+- ref: ref-000058
+  note: số liệu tác động ở trang chủ, CTA minh hoạ sáng màu
+- ref: ref-000059
+  note: mức quyên góp gợi ý; trang tác động riêng
+- ref: ref-000060
+  note: lưới khối màu; quyên góp 1 chạm từ mọi trang
+- ref: ref-000061
+  note: camera động vật trực tiếp; nút ủng hộ góc trên phải

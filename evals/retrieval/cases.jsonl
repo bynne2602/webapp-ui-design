@@ -1,0 +1,76 @@
+{"id":"r01","query":"bottom navigation","facets":{"platform":"ios"},"expect_any":["cmp.tab-bar"]}
+{"id":"r02","query":"thanh tab dưới cho app ngân hàng","expect_any":["cmp.tab-bar"]}
+{"id":"r03","query":"hamburger menu desktop","expect_any":["anti.hamburger-on-desktop","anti.hamburger-hides-primary-nav"]}
+{"id":"r04","query":"modal popup xác nhận xoá","expect_any":["cmp.dialog"]}
+{"id":"r05","query":"bottom sheet bộ lọc","facets":{"platform":"android"},"expect_any":["cmp.sheet"]}
+{"id":"r06","query":"thông báo ngắn sau khi lưu","expect_any":["cmp.toast"]}
+{"id":"r07","query":"nút tạo mới nổi góc phải","facets":{"platform":"android"},"expect_any":["cmp.fab"]}
+{"id":"r08","query":"bảng dữ liệu sort filter phân trang","expect_any":["cmp.data-table"]}
+{"id":"r09","query":"skeleton loading","expect_any":["cmp.skeleton","mot.skeleton-shimmer","ptn.loading-state"]}
+{"id":"r10","query":"trạng thái rỗng chưa có dữ liệu","expect_any":["ptn.empty-state"]}
+{"id":"r11","query":"command palette ctrl k","expect_any":["ptn.command-palette"]}
+{"id":"r12","query":"bảng giá 3 gói","expect_any":["ptn.pricing"]}
+{"id":"r13","query":"onboarding màn hình chào mừng","expect_any":["ptn.onboarding"]}
+{"id":"r14","query":"đăng nhập OTP","expect_any":["ptn.authentication","cmp.otp-input"]}
+{"id":"r15","query":"thanh toán giỏ hàng","expect_any":["ptn.checkout"]}
+{"id":"r16","query":"kéo xuống để làm mới","expect_any":["ptn.pull-to-refresh"]}
+{"id":"r17","query":"vuốt để xoá item trong danh sách","expect_any":["int.swipe-actions"]}
+{"id":"r18","query":"glassmorphism frosted blur","expect_any":["sty.glassmorphism"]}
+{"id":"r19","query":"neo brutalism viền đen dày","expect_any":["sty.neo-brutalism"]}
+{"id":"r20","query":"bento grid","expect_any":["sty.bento"]}
+{"id":"r21","query":"SaaS dashboard KPI chart","expect_any":["lay.saas-dashboard"]}
+{"id":"r22","query":"landing page hero CTA","expect_any":["lay.landing-page"]}
+{"id":"r23","query":"master detail tablet hai cột","expect_any":["lay.master-detail","lay.tablet-split","cmp.split-view"]}
+{"id":"r24","query":"placeholder thay cho label","expect_any":["anti.placeholder-as-label"]}
+{"id":"r25","query":"focus outline bị xoá","expect_any":["anti.removed-focus-outline","a11y.focus-visible"]}
+{"id":"r26","query":"độ tương phản chữ","expect_any":["fnd.color-contrast","anti.low-contrast-text"]}
+{"id":"r27","query":"vùng chạm quá nhỏ","expect_any":["anti.tiny-touch-target","a11y.target-size"]}
+{"id":"r28","query":"reduced motion","expect_any":["mot.reduced-motion"]}
+{"id":"r29","query":"hiệu ứng xuất hiện khi cuộn","expect_any":["mot.scroll-reveal"]}
+{"id":"r30","query":"chuyển màn hình push","facets":{"platform":"ios"},"expect_any":["mot.screen-push"]}
+{"id":"r31","query":"chế độ tối","expect_any":["fnd.dark-mode"]}
+{"id":"r32","query":"thang chữ typography scale","expect_any":["fnd.type-scale"]}
+{"id":"r33","query":"font tiếng Việt dấu","expect_any":["fnd.vietnamese-typography"]}
+{"id":"r34","query":"ứng dụng ngân hàng chứng khoán","expect_any":["ind.fintech"]}
+{"id":"r35","query":"phòng khám đặt lịch bác sĩ","expect_any":["ind.healthcare"]}
+{"id":"r36","query":"Material 3 Android","expect_any":["plt.android-material3"]}
+{"id":"r37","query":"Windows Fluent app","expect_any":["plt.windows-fluent"]}
+{"id":"r38","query":"menu bar macOS phím tắt","expect_any":["plt.macos","cmp.menu-bar","int.keyboard-shortcuts"]}
+{"id":"r39","query":"xin quyền thông báo ngay khi mở app","expect_any":["anti.permission-on-launch","ptn.permission-request"]}
+{"id":"r40","query":"carousel tự chạy","expect_any":["anti.auto-advancing-carousel","cmp.carousel"]}
+{"id":"r41","query":"breadcrumb đường dẫn","expect_any":["cmp.breadcrumb"]}
+{"id":"r42","query":"chọn ngày","expect_any":["cmp.date-picker"]}
+{"id":"r43","query":"công tắc bật tắt","expect_any":["cmp.switch"]}
+{"id":"r44","query":"hoàn tác sau khi xoá","expect_any":["ptn.undo"]}
+{"id":"r45","query":"luật Fitts kích thước mục tiêu","expect_any":["ux.fitts-law"]}
+{"id":"r46","query":"date picker","expect_any":["cmp.date-picker"],"k":1,"note":"thêm sau khi phát hiện synonym 'picker' kéo cmp.select lên trước"}
+{"id":"r47","query":"dropdown chọn tỉnh thành","expect_any":["cmp.select"]}
+{"id":"u01","query":"progress bar upload","expect_any":["cmp.progress"],"note":"bộ 'unseen': viết sau, không chỉnh catalog theo nó"}
+{"id":"u02","query":"thanh trượt chọn giá","expect_any":["cmp.slider"],"note":"unseen"}
+{"id":"u03","query":"avatar người dùng","expect_any":["cmp.avatar"],"note":"unseen"}
+{"id":"u04","query":"chế độ xem lưới ảnh","expect_any":["lay.portfolio","cmp.image"],"note":"unseen — đang trượt"}
+{"id":"u05","query":"login with google","expect_any":["ptn.authentication"],"note":"unseen"}
+{"id":"u06","query":"giỏ hàng trống","expect_any":["ptn.empty-state"],"note":"unseen — đang trượt"}
+{"id":"u07","query":"tooltip giải thích icon","expect_any":["cmp.tooltip"],"note":"unseen"}
+{"id":"u08","query":"split view ipad","expect_any":["cmp.split-view","lay.tablet-split"],"note":"unseen"}
+{"id":"u09","query":"infinite scroll feed","expect_any":["ptn.infinite-scroll"],"note":"unseen"}
+{"id":"u10","query":"notification badge số","expect_any":["cmp.badge"],"note":"unseen"}
+{"id":"u11","query":"toggle dark mode","expect_any":["fnd.dark-mode","cmp.switch"],"note":"unseen"}
+{"id":"u12","query":"search bar có gợi ý","expect_any":["cmp.search-field"],"note":"unseen"}
+{"id":"u13","query":"hamburger iphone","expect_any":["anti.hamburger-hides-primary-nav"],"note":"unseen"}
+{"id":"r48","query":"header dính khi cuộn trang","expect_any":["ptn.sticky-header"]}
+{"id":"r49","query":"mega menu cho shop nhiều danh mục","expect_any":["cmp.mega-menu"]}
+{"id":"r50","query":"chân trang website có newsletter","expect_any":["cmp.footer","ptn.section-newsletter"]}
+{"id":"r51","query":"popup thu email giảm giá","expect_any":["ptn.lead-capture-popup"]}
+{"id":"r52","query":"cookie consent banner","expect_any":["cmp.cookie-consent"]}
+{"id":"r53","query":"popup khi khách sắp rời trang","expect_any":["ptn.exit-intent"]}
+{"id":"r54","query":"xem ảnh phóng to gallery","expect_any":["cmp.lightbox","lay.gallery-grid"]}
+{"id":"r55","query":"nút bong bóng phồng balloon button","expect_any":["cmp.button"]}
+{"id":"r56","query":"thực đơn nhà hàng đặt món","expect_any":["ptn.section-menu","ind.food-beverage"]}
+{"id":"r57","query":"tra mã vận đơn trang chủ logistics","expect_any":["ptn.section-tracking","ind.logistics"]}
+{"id":"r58","query":"form quyên góp từ thiện","expect_any":["ptn.section-donation","ind.nonprofit"]}
+{"id":"r59","query":"bộ cấu hình xe giá trực tiếp","expect_any":["ptn.section-configurator","ind.automotive"]}
+{"id":"r60","query":"dải logo khách hàng","expect_any":["ptn.section-logo-cloud"]}
+{"id":"r61","query":"menu chuột phải","expect_any":["cmp.context-menu"]}
+{"id":"r62","query":"thanh khuyến mãi miễn phí ship trên cùng","expect_any":["cmp.announcement-bar"]}
+{"id":"r63","query":"giao diện chất AI gradient tím","expect_any":["anti.ai-generic-look"]}

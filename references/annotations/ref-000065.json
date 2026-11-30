@@ -1,0 +1,12 @@
+{
+ "ref": "ref-000065",
+ "review_status": "reviewed",
+ "reviewed_by": "claude (tự duyệt, từ bài nghiên cứu)",
+ "items": [
+  {
+   "entity": "cmp.before-after",
+   "confidence": 0.7,
+   "by": "claude"
+  }
+ ]
+}

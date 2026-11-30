@@ -1,0 +1,22 @@
+{
+ "ref": "ref-000008",
+ "review_status": "reviewed",
+ "reviewed_by": "claude (tự duyệt)",
+ "items": [
+  {
+   "entity": "sty.dark-tech",
+   "confidence": 0.8,
+   "by": "claude"
+  },
+  {
+   "entity": "cmp.text-field",
+   "confidence": 0.8,
+   "by": "claude"
+  },
+  {
+   "entity": "ptn.form-validation",
+   "confidence": 0.8,
+   "by": "claude"
+  }
+ ]
+}

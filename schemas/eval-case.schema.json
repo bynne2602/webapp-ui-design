@@ -1,0 +1,45 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://webapp-ui-design.dev/schemas/eval-case.schema.json",
+  "title": "Eval case",
+  "type": "object",
+  "required": [
+    "id",
+    "query"
+  ],
+  "properties": {
+    "id": {
+      "type": "string"
+    },
+    "query": {
+      "type": "string"
+    },
+    "facets": {
+      "type": "object"
+    },
+    "expect_any": {
+      "$ref": "_defs.schema.json#/$defs/entity_ids"
+    },
+    "expect_all": {
+      "$ref": "_defs.schema.json#/$defs/entity_ids"
+    },
+    "k": {
+      "type": "integer"
+    },
+    "note": {
+      "type": "string"
+    },
+    "brief": {
+      "type": "object"
+    },
+    "rubric": {
+      "type": "string"
+    },
+    "fixture": {
+      "type": "string"
+    },
+    "expected_issues": {
+      "$ref": "_defs.schema.json#/$defs/entity_ids"
+    }
+  }
+}

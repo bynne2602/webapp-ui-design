@@ -1,0 +1,62 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://webapp-ui-design.dev/schemas/industry.schema.json",
+  "title": "Industry",
+  "type": "object",
+  "allOf": [
+    {
+      "$ref": "entity.base.schema.json"
+    }
+  ],
+  "properties": {
+    "kind": {
+      "const": "industry"
+    },
+    "user_expectations": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "trust_signals": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "regulations": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "data_density": {
+      "enum": [
+        "compact",
+        "comfortable",
+        "spacious"
+      ]
+    },
+    "color_semantics": {
+      "type": "object"
+    },
+    "must_have_patterns": {
+      "$ref": "_defs.schema.json#/$defs/entity_ids"
+    },
+    "forbidden": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "industry_constraints": {
+      "type": "object"
+    }
+  },
+  "required": [
+    "user_expectations",
+    "trust_signals",
+    "data_density",
+    "must_have_patterns"
+  ]
+}

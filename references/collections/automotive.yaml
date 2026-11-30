@@ -1,0 +1,19 @@
+id: automotive
+title: Ô tô / cấu hình — site thật (link-only)
+entities:
+- cmp.stepper
+- ptn.section-comparison
+- ptn.section-configurator
+items:
+- ref: ref-000076
+  note: giá cập nhật trực tiếp khi cấu hình, giao diện tối giản
+- ref: ref-000077
+  note: điều hướng so sánh mẫu song song
+- ref: ref-000078
+  note: xem xe 360°, so sánh giá
+- ref: ref-000079
+  note: preset theo năm/thị trường/công suất/ngân sách
+- ref: ref-000080
+  note: mặc định đề xuất; tab dọc trên màn hẹp
+- ref: ref-000081
+  note: drawer + stepper trước/sau

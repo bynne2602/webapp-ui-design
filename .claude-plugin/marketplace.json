@@ -1,0 +1,14 @@
+{
+  "name": "webapp-ui-design",
+  "owner": {
+    "name": "bynne2602"
+  },
+  "plugins": [
+    {
+      "name": "webapp-ui-design",
+      "source": "./",
+      "description": "Bộ quy chuẩn thiết kế UI: luật có mã và nguồn, ngành, màu, sáng/tối, responsive, thư viện component từ site thật.",
+      "version": "3.1.0"
+    }
+  ]
+}

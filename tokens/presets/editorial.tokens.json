@@ -1,0 +1,196 @@
+{
+  "$description": "Editorial: giấy ngà, chữ mực, tiêu đề serif, một màu nhấn gỉ sét cho link. Hợp tạp chí, blog dài, báo cáo thường niên, nhà xuất bản.",
+  "color": {
+    "$type": "color",
+    "bg": {
+      "default": {
+        "$value": "#faf8f3"
+      },
+      "subtle": {
+        "$value": "#f3efe7"
+      },
+      "inverse": {
+        "$value": "#1a1a1a"
+      }
+    },
+    "surface": {
+      "default": {
+        "$value": "#ffffff"
+      },
+      "raised": {
+        "$value": "#ffffff"
+      },
+      "sunken": {
+        "$value": "#f1ede4"
+      },
+      "overlay": {
+        "$value": "#ffffff"
+      }
+    },
+    "text": {
+      "default": {
+        "$value": "#1a1a1a"
+      },
+      "muted": {
+        "$value": "#555048"
+      },
+      "subtle": {
+        "$value": "#625c52"
+      },
+      "link": {
+        "$value": "#8a2b0e"
+      },
+      "inverse": {
+        "$value": "#faf8f3"
+      }
+    },
+    "border": {
+      "subtle": {
+        "$value": "#ebe6dc"
+      },
+      "default": {
+        "$value": "#e2ddd2"
+      },
+      "strong": {
+        "$value": "#8c8577"
+      }
+    },
+    "action": {
+      "primary": {
+        "$value": "#1a1a1a"
+      },
+      "primary-hover": {
+        "$value": "#333333"
+      },
+      "on-primary": {
+        "$value": "#ffffff"
+      },
+      "secondary": {
+        "$value": "#efeae0"
+      },
+      "on-secondary": {
+        "$value": "#1a1a1a"
+      }
+    },
+    "focus": {
+      "ring": {
+        "$value": "#8a2b0e"
+      }
+    }
+  },
+  "radius": {
+    "$type": "dimension",
+    "sm": {
+      "$value": "2px"
+    },
+    "md": {
+      "$value": "4px"
+    },
+    "lg": {
+      "$value": "6px"
+    },
+    "xl": {
+      "$value": "8px"
+    }
+  },
+  "font": {
+    "family": {
+      "$type": "fontFamily",
+      "display": {
+        "$value": [
+          "Source Serif 4",
+          "Fraunces",
+          "Noto Serif",
+          "Georgia",
+          "serif"
+        ]
+      }
+    }
+  },
+  "$extensions": {
+    "dev.uid": {
+      "themes": {
+        "dark": {
+          "color": {
+            "$type": "color",
+            "bg": {
+              "default": {
+                "$value": "#15130f"
+              },
+              "subtle": {
+                "$value": "#1b1814"
+              },
+              "inverse": {
+                "$value": "#f1ece2"
+              }
+            },
+            "surface": {
+              "default": {
+                "$value": "#1d1a15"
+              },
+              "raised": {
+                "$value": "#24201a"
+              },
+              "sunken": {
+                "$value": "#100e0b"
+              },
+              "overlay": {
+                "$value": "#24201a"
+              }
+            },
+            "text": {
+              "default": {
+                "$value": "#f1ece2"
+              },
+              "muted": {
+                "$value": "#b8b0a2"
+              },
+              "subtle": {
+                "$value": "#a29a8c"
+              },
+              "link": {
+                "$value": "#f0a07f"
+              },
+              "inverse": {
+                "$value": "#15130f"
+              }
+            },
+            "border": {
+              "subtle": {
+                "$value": "#2c2720"
+              },
+              "default": {
+                "$value": "#3a342b"
+              },
+              "strong": {
+                "$value": "#7a7264"
+              }
+            },
+            "action": {
+              "primary": {
+                "$value": "#f1ece2"
+              },
+              "primary-hover": {
+                "$value": "#ffffff"
+              },
+              "on-primary": {
+                "$value": "#15130f"
+              },
+              "secondary": {
+                "$value": "#2c2720"
+              },
+              "on-secondary": {
+                "$value": "#f1ece2"
+              }
+            },
+            "focus": {
+              "ring": {
+                "$value": "#f0a07f"
+              }
+            }
+          }
+        }
+      }
+    }
+  }
+}

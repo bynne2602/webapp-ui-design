@@ -1,0 +1,13 @@
+dist/
+references/media/
+pipeline/inbox/*
+!pipeline/inbox/.gitkeep
+__pycache__/
+*.egg-info/
+.pytest_cache/
+.venv/
+node_modules/
+.DS_Store
+Thumbs.db
+.env
+*.local.json

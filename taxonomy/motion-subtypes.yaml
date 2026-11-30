@@ -1,0 +1,8 @@
+version: 1
+values:
+  principle: {}
+  easing: {}
+  duration: {}
+  transition: {}
+  micro-interaction: {}
+  effect: {}

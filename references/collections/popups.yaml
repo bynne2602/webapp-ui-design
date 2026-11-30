@@ -1,0 +1,22 @@
+id: popups
+title: Popup & lớp phủ — site thật (link-only)
+entities:
+- cmp.cookie-consent
+- cmp.drawer
+- cmp.lightbox
+- cmp.popover
+- cmp.slide-in
+- ptn.lead-capture-popup
+items:
+- ref: ref-000099
+  note: popup welcome nhiều bước rẽ nhánh (nhà cung cấp báo +50% đăng ký)
+- ref: ref-000100
+  note: promo sản phẩm nhỏ ở góc, không chặn
+- ref: ref-000101
+  note: consent cookie dạng modal mờ nền
+- ref: ref-000102
+  note: bảng chọn font light-dismiss khi click ngoài
+- ref: ref-000103
+  note: giỏ hàng overlay một phần, dễ nhận biết (ví dụ tốt)
+- ref: ref-000104
+  note: nút Back trình duyệt đóng overlay toàn màn

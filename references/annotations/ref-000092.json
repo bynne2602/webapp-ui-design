@@ -1,0 +1,17 @@
+{
+ "ref": "ref-000092",
+ "review_status": "reviewed",
+ "reviewed_by": "claude (tự duyệt, từ bài nghiên cứu)",
+ "items": [
+  {
+   "entity": "cmp.footer",
+   "confidence": 0.7,
+   "by": "claude"
+  },
+  {
+   "entity": "ptn.section-logo-cloud",
+   "confidence": 0.7,
+   "by": "claude"
+  }
+ ]
+}

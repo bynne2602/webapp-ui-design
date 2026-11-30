@@ -1,0 +1,68 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://webapp-ui-design.dev/schemas/component.schema.json",
+  "title": "Component",
+  "type": "object",
+  "allOf": [
+    {
+      "$ref": "entity.base.schema.json"
+    }
+  ],
+  "properties": {
+    "kind": {
+      "const": "component"
+    },
+    "anatomy": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      },
+      "minItems": 1
+    },
+    "variants": {
+      "type": "array"
+    },
+    "sizes": {
+      "type": "array"
+    },
+    "states": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      },
+      "minItems": 2
+    },
+    "props": {
+      "type": "object"
+    },
+    "behavior": {
+      "type": "object",
+      "properties": {
+        "role": {
+          "type": "string"
+        },
+        "keyboard": {
+          "type": "array"
+        },
+        "focus": {
+          "type": "string"
+        }
+      }
+    },
+    "content_rules": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "native_equivalent": {
+      "type": "object"
+    }
+  },
+  "required": [
+    "anatomy",
+    "variants",
+    "states",
+    "behavior"
+  ]
+}

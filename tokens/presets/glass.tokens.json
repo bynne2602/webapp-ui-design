@@ -1,0 +1,96 @@
+{
+  "$description": "Glassmorphism: nền gradient, lớp kính mờ. Màu kính có alpha nằm ở glass.*; semantic giữ màu đặc để đảm bảo contrast.",
+  "color": {
+    "$type": "color",
+    "action": {
+      "primary": {
+        "$value": "{color.violet.600}"
+      },
+      "primary-hover": {
+        "$value": "{color.violet.700}"
+      },
+      "on-primary": {
+        "$value": "{color.neutral.0}"
+      }
+    },
+    "focus": {
+      "ring": {
+        "$value": "{color.violet.600}"
+      }
+    },
+    "text": {
+      "link": {
+        "$value": "{color.violet.700}"
+      }
+    }
+  },
+  "glass": {
+    "bg": {
+      "$type": "color",
+      "$value": "#ffffffb3"
+    },
+    "border": {
+      "$type": "color",
+      "$value": "#ffffff66"
+    },
+    "blur": {
+      "$type": "dimension",
+      "$value": "16px"
+    },
+    "saturate": {
+      "$type": "number",
+      "$value": 1.4
+    }
+  },
+  "radius": {
+    "$type": "dimension",
+    "lg": {
+      "$value": "20px"
+    },
+    "xl": {
+      "$value": "28px"
+    }
+  },
+  "$extensions": {
+    "dev.uid": {
+      "themes": {
+        "dark": {
+          "color": {
+            "$type": "color",
+            "action": {
+              "primary": {
+                "$value": "{color.violet.400}"
+              },
+              "primary-hover": {
+                "$value": "{color.violet.300}"
+              },
+              "on-primary": {
+                "$value": "{color.neutral.950}"
+              }
+            },
+            "focus": {
+              "ring": {
+                "$value": "{color.violet.400}"
+              }
+            },
+            "text": {
+              "link": {
+                "$value": "{color.violet.300}"
+              }
+            }
+          },
+          "glass": {
+            "bg": {
+              "$type": "color",
+              "$value": "#12151c99"
+            },
+            "border": {
+              "$type": "color",
+              "$value": "#ffffff1f"
+            }
+          }
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,12 @@
+{
+ "ref": "ref-000031",
+ "review_status": "reviewed",
+ "reviewed_by": "claude (tự duyệt)",
+ "items": [
+  {
+   "entity": "mot.reduced-motion",
+   "confidence": 0.9,
+   "by": "claude"
+  }
+ ]
+}

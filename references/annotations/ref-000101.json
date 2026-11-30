@@ -1,0 +1,12 @@
+{
+ "ref": "ref-000101",
+ "review_status": "reviewed",
+ "reviewed_by": "claude (tự duyệt, từ bài nghiên cứu)",
+ "items": [
+  {
+   "entity": "cmp.cookie-consent",
+   "confidence": 0.7,
+   "by": "claude"
+  }
+ ]
+}

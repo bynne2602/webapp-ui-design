@@ -1,0 +1,182 @@
+{
+  "$description": "Clinical: xanh mòng két dịu, nhiều khoảng trắng, chữ rõ, không màu báo động trừ trạng thái. Hợp phòng khám, bảo hiểm, y tế, dược.",
+  "color": {
+    "$type": "color",
+    "bg": {
+      "default": {
+        "$value": "#f6fafa"
+      },
+      "subtle": {
+        "$value": "#edf4f4"
+      },
+      "inverse": {
+        "$value": "#0f2a2e"
+      }
+    },
+    "surface": {
+      "default": {
+        "$value": "#ffffff"
+      },
+      "raised": {
+        "$value": "#ffffff"
+      },
+      "sunken": {
+        "$value": "#ebf3f3"
+      },
+      "overlay": {
+        "$value": "#ffffff"
+      }
+    },
+    "text": {
+      "default": {
+        "$value": "#0f2a2e"
+      },
+      "muted": {
+        "$value": "#44605f"
+      },
+      "subtle": {
+        "$value": "#4f6a69"
+      },
+      "link": {
+        "$value": "#0b6e68"
+      },
+      "inverse": {
+        "$value": "#f6fafa"
+      }
+    },
+    "border": {
+      "subtle": {
+        "$value": "#e2eded"
+      },
+      "default": {
+        "$value": "#d5e4e3"
+      },
+      "strong": {
+        "$value": "#6d8a89"
+      }
+    },
+    "action": {
+      "primary": {
+        "$value": "#0b6e68"
+      },
+      "primary-hover": {
+        "$value": "#085853"
+      },
+      "on-primary": {
+        "$value": "#ffffff"
+      },
+      "secondary": {
+        "$value": "#e6f0ef"
+      },
+      "on-secondary": {
+        "$value": "#0f2a2e"
+      }
+    },
+    "focus": {
+      "ring": {
+        "$value": "#0b6e68"
+      }
+    }
+  },
+  "radius": {
+    "$type": "dimension",
+    "sm": {
+      "$value": "6px"
+    },
+    "md": {
+      "$value": "10px"
+    },
+    "lg": {
+      "$value": "14px"
+    },
+    "xl": {
+      "$value": "20px"
+    }
+  },
+  "$extensions": {
+    "dev.uid": {
+      "themes": {
+        "dark": {
+          "color": {
+            "$type": "color",
+            "bg": {
+              "default": {
+                "$value": "#0b1716"
+              },
+              "subtle": {
+                "$value": "#0f1d1c"
+              },
+              "inverse": {
+                "$value": "#e8f3f2"
+              }
+            },
+            "surface": {
+              "default": {
+                "$value": "#10201f"
+              },
+              "raised": {
+                "$value": "#152a28"
+              },
+              "sunken": {
+                "$value": "#071110"
+              },
+              "overlay": {
+                "$value": "#152a28"
+              }
+            },
+            "text": {
+              "default": {
+                "$value": "#e8f3f2"
+              },
+              "muted": {
+                "$value": "#a6c0be"
+              },
+              "subtle": {
+                "$value": "#8eaaa8"
+              },
+              "link": {
+                "$value": "#7fe0d7"
+              },
+              "inverse": {
+                "$value": "#0b1716"
+              }
+            },
+            "border": {
+              "subtle": {
+                "$value": "#1b3331"
+              },
+              "default": {
+                "$value": "#24403e"
+              },
+              "strong": {
+                "$value": "#5f807e"
+              }
+            },
+            "action": {
+              "primary": {
+                "$value": "#4fd1c5"
+              },
+              "primary-hover": {
+                "$value": "#7fe0d7"
+              },
+              "on-primary": {
+                "$value": "#0b1716"
+              },
+              "secondary": {
+                "$value": "#1b3331"
+              },
+              "on-secondary": {
+                "$value": "#e8f3f2"
+              }
+            },
+            "focus": {
+              "ring": {
+                "$value": "#4fd1c5"
+              }
+            }
+          }
+        }
+      }
+    }
+  }
+}

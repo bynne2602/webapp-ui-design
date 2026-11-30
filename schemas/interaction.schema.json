@@ -1,0 +1,40 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://webapp-ui-design.dev/schemas/interaction.schema.json",
+  "title": "Interaction",
+  "type": "object",
+  "allOf": [
+    {
+      "$ref": "entity.base.schema.json"
+    }
+  ],
+  "properties": {
+    "kind": {
+      "const": "interaction"
+    },
+    "gesture": {
+      "type": "string"
+    },
+    "affordance": {
+      "type": "string"
+    },
+    "feedback": {
+      "type": "object"
+    },
+    "conflicts": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "discoverability": {
+      "type": "string"
+    }
+  },
+  "required": [
+    "gesture",
+    "affordance",
+    "feedback",
+    "discoverability"
+  ]
+}

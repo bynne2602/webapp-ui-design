@@ -1,0 +1,280 @@
+url,industry,status,bg,surface,text,muted,accent,on_accent,dark,accent_bg_share,neon_share,gradient_count,gradient_area,gradient_text,glow,backdrop_blur,font1,radius1,libs
+https://a24films.com,entertainment,ok,#ffffff,#fcfbfa,#ffffff,,#0e0e0d,#ffffff,0,0.0,0.0,0,0,0,0,0,neueMontreal,0px,nextjs
+https://about.gitlab.com,productivity,ok,#18171d,#28272d,#f7f7f5,#a2a1a6,#fcfbfc,#18171d,1,0.0,0.0,5,0.314,9,0,10,GitLab Sans,4px,
+https://acehotel.com,travel,ok,#ffffff,#ffffff,#ffffff,,#ff944c,,0,0.001,0.0,0,0,0,0,0,Bianco Sans,0px,wordpress
+https://www.aesop.com,beauty,ok,#333333,#252525,#333333,,#945c26,,1,0.0,0.0,3,0.1,0,0,0,SuisseIntl,0px,
+https://www.ahamove.com,logistics,ok,#ffffff,#ffffff,#121619,#343a3f,#fe5f00,,0,0.002,0.0,0,0,0,0,1,gilroy,0px,nextjs|swiper
+https://www.airbnb.com,travel,ok,#f7f7f7,#f7f7f7,#222222,#6c6c6c,#da1249,,0,0.001,0.0,1,0.093,0,0,0,Airbnb Cereal VF,8px,
+https://www.airtable.com,productivity,ok,#ffffff,#faf5e8,#ffffff,,#912e1f,,0,0.123,0.0,0,0,0,0,1,Archivo,0px,nextjs|slick
+https://www.allbirds.com,ecommerce-fashion,ok,#ffffff,#ffffff,#000000,#ffffff,#9c0f0f,,0,0.0,0.0,3,0.177,0,0,0,Geograph,0px,shopify|tailwind|swiper
+https://www.aman.com,travel,ok,#ffffff,#fdf9f5,#313131,#585858,#404040,#fdf9f5,0,0.0,0.0,0,0,0,0,0,Lyon Display Web,0px,slick
+https://www.anthropic.com,ai,ok,#faf9f5,#f5f4ed,#141413,#30302e,#30302e,#e8e6dc,0,0.0,0.0,0,0,0,0,0,anthropicSans,9999px,nextjs|lottie
+https://www.apple.com,hardware,ok,#f5f5f7,#f5f5f7,#000000,#f5f5f7,#000f3e,,0,0.11,0.0,18,0.606,0,0,1,SF Pro Text,980px,
+https://arc.net,productivity,ok,,,,,,,,,,0,0,0,0,0,Times New Roman,,
+https://www.arcteryx.com,sports-outdoor,ok,#ffffff,#ffffff,#ffffff,,#c15050,,0,0.0,0.0,10,0.008,0,0,0,helvetica-now-display,0px,nextjs|swiper
+https://www.arket.com,ecommerce-fashion,skipped-robots,,,,,,,,,,,,,,,,,
+https://www.article.com,home-furniture,ok,#777676,#777676,#ffffff,#2e2e2e,#ff6458,,0,0.008,0.0,26,0.315,0,0,0,proxima_nova_bold,100px,
+https://asana.com,productivity,ok,#ffffff,#fafafa,#0d0d0d,#ffffff,#ffc9ff,,0,0.001,0.0,0,0,0,0,0,TWK Lausanne,100px,nextjs|slick
+https://attio.com,saas,ok,#ffffff,#fbfbfb,#242629,#75777c,#266df0,,0,0.008,0.0,45,0.756,1,0,7,inter,10px,nextjs|tailwind
+https://www.audo.com,home-furniture,http-404,,,,,,,,,,,,,,,,,
+https://www.australia.gov.au,government,ok,#ffffff,#ffffff,#000000,#ffffff,#66d3ee,,0,0.103,0.0,0,0,0,0,0,Roboto,8px,
+https://www.bachhoaxanh.com,ecommerce-general,ok,#e9edf0,#f7f7f7,#000000,#515764,#007e42,#f0fff3,0,0.007,0.0,20,0.012,0,0,0,Arial,0px,nextjs|tailwind|swiper
+https://www.baoviet.com.vn,insurance,ok,#ffffff,#ffffff,#ffffff,,#149be6,,0,0.054,0.0,18,3.876,4,0,0,SVN-Helvetica Now Text,6px,gsap|swiper
+https://www.barrys.com,fitness,ok,#f7f7f7,#ffffff,#ffffff,,#ff0000,,0,0.001,0.0,4,0.058,0,0,0,Antenna,40px,webflow|swiper
+https://www.base.vn,saas,ok,#ffffff,#f8fafc,#858ea0,#ffffff,#0070f3,#ffffff,0,0.007,0.0,36,0.999,5,36,16,Inter,9999px,tailwind
+https://www.basicagency.com,agency,ok,#f4f4f4,#f4f4f4,#f9cdcd,#ffffff,,,0,0.0,0.0,0,0,0,0,0,SctoGroteskA,50%,nextjs
+https://batdongsan.com.vn,real-estate,ok,#ffffff,#f2f2f2,#2c2c2c,#505050,#e03c31,,0,0.0,0.0,0,0,0,0,0,Lexend Medium,8px,swiper|slick
+https://www.big.dk,architecture-interior,ok,#ffffff,#ffffff,#000000,#767676,,,0,0.0,0.0,0,0,0,0,0,everett,0px,lenis|nextjs|tailwind
+https://www.bloomberg.com,media,http-403,,,,,,,,,,,,,,,,,
+https://bluebottlecoffee.com,food-beverage,ok,#ffffff,#f6f6f3,#000000,#ffffff,#4a6a8b,,0,0.0,0.0,0,0,0,0,0,ABC Diatype Regular,0px,nextjs|tailwind
+https://www.booking.com,travel,ok,#ffffff,#f5f5f5,#1a1a1a,#595959,#003b95,,0,0.053,0.0,8,0.082,0,0,0,BlinkMacSystemFont,50%,
+https://www.bose.com,hardware,ok,#ffffff,#f8f7f6,#131317,#ffffff,#15803d,,0,0.001,0.0,0,0,0,0,0,Bose Text,0px,
+https://www.brex.com,fintech,ok,#ffffff,#f3f3f7,#15191e,#b9bbc6,#ff3d00,,0,0.001,0.0,0,0,0,0,0,inter,6px,nextjs
+https://brilliant.org,education,ok,#ffffff,#f5f3f1,#000000,#ffffff,#29cc57,,0,0.0,0.0004,1,0.11,1,0,0,CoFo Brilliant,0px,nextjs|tailwind
+https://burrow.com,home-furniture,ok,#ffffff,#f5f3f1,#262626,#ffffff,#562e20,,0,0.085,0.0,0,0,0,0,0,Suisse Intl,1.012px,shopify|swiper
+https://cake.vn,fintech,ok,#ffffff,#f3f2f8,#ffffff,,#ff38a5,,0,0.011,0.0,1,0.051,0,0,0,Be Vietnam Pro,9999px,nextjs|tailwind|swiper
+https://cal.com,saas,ok,#ffffff,#f3f4f6,#242424,#858993,#242424,#ffffff,0,0.0,0.0,1,0.003,1,0,4,calSans,12px,nextjs|tailwind
+https://www.calm.com,healthcare,http-403,,,,,,,,,,,,,,,,,
+https://www.canada.ca/en.html,government,ok,#f5f5f5,#f8f8f8,#333333,#ffffff,#284162,#ffffff,0,0.0,0.0,0,0,0,0,0,Noto Sans,0px,
+https://cellphones.com.vn,ecommerce-general,ok,#ffffff,#f2f2f3,#18181b,#ffffff,#3b82f6,#ffffff,0,0.021,0.0,17,0.112,1,0,0,Inter,pill,nextjs|tailwind|swiper
+https://www.cfyc.com.vn,fitness,skipped-robots,,,,,,,,,,,,,,,,,
+https://www.cgv.vn,entertainment,skipped-robots,,,,,,,,,,,,,,,,,
+https://www.charitywater.org,nonprofit,ok,#ffffff,#faf7f0,#ffffff,,#ffca0a,,0,0.011,0.0,2,0.471,0,0,0,Proxima Nova,4px,swiper
+https://www.chewy.com,pets,http-403,,,,,,,,,,,,,,,,,
+https://www.chime.com,fintech,skipped-robots,,,,,,,,,,,,,,,,,
+https://www.chipotle.com,food-beverage,ok,#ffffff,#f7f2ed,#451400,#786259,#b68207,,0,0.026,0.0,10,0.08,1,0,0,Trade Gothic LT Bold,4px,tailwind
+https://www.chotot.com,real-estate,ok,#ffffff,#ffffff,#777777,#8c8c8c,#ffd400,,0,0.001,0.0,25,0.169,0,0,0,Reddit Sans,0px,nextjs
+https://classpass.com,fitness,ok,#ffffff,#f7f7f7,#000000,#ffffff,#fce172,,0,0.027,0.0,0,0,0,0,0,norms,0px,nextjs
+https://clerk.com,saas,ok,#f7f7f8,#ffffff,#131316,#9394a1,,,0,0.0,0.0,32,0.132,0,1,17,ui-sans-serif,0px,nextjs|tailwind
+https://clickup.com,productivity,ok,#ffffff,#f8f9fa,#646464,#ffffff,#0091ff,#edf6fd,0,0.0,0.0,36,0.45,8,1,42,Inter,0px,nextjs|tailwind
+https://www.clio.com,legal,ok,#ffffff,#f5f5f5,#0a0a0a,#ffffff,#012587,#ffffff,0,0.069,0.0,1,0.069,0,0,0,Facility,8px,wordpress
+https://cocoonvietnam.com,beauty,ok,#fefbf4,#fcffe9,#1f1c17,#ffffff,#c5a25d,#fefbf4,0,0.297,0.0,3,0.006,0,0,0,Vollkorn,0px,nuxt|tailwind|slick
+https://www.compass.com,real-estate,ok,#dadada,#dadada,#ffffff,#f4f4f4,#171717,#ffffff,0,0.0,0.0,3,0.069,0,0,0,Compass Sans,0px,
+https://www.coolmate.me,ecommerce-fashion,ok,#ffffff,#f2f2f2,#525252,#ffffff,#273bce,,0,0.008,0.0025,23,0.206,0,0,0,pangea,9999px,nextjs|tailwind
+https://www.cos.com,ecommerce-fashion,skipped-robots,,,,,,,,,,,,,,,,,
+https://www.coursera.org,education,ok,#ffffff,#f2f5fa,#0d0f12,#48546e,#0056d2,#ffffff,0,0.081,0.0,6,0.081,0,0,0,Source Sans Pro,8px,
+https://www.craft.do,productivity,ok,#ffffff,#f7f7f7,#030302,#ffffff,#b8caf5,,0,0.367,0.0,14,0.153,2,0,2,Untitled Serif,pill,tailwind|splide
+https://www.decathlon.com,sports-outdoor,ok,#ffffff,#ffffff,#000000,#ffffff,#0082c3,#ffffff,0,0.015,0.0,1,0.014,0,0,0,Inter,32px,shopify
+https://dichvucong.gov.vn,government,ok,#ffffff,#f5f5f5,#1e2f41,#ffffff,#ce7a58,#ffffff,0,0.42,0.0,0,0,0,0,0,Nunito Sans,8px,tailwind
+https://digital.gov,government,ok,#ffffff,#ffffff,#1b1b1b,#ffffff,#0b4778,,0,0.15,0.0,0,0,0,0,0,Public Sans Web,4px,tailwind
+https://docs.stripe.com,developer-tools,ok,#ffffff,#f7fafc,#414552,#50617a,#5469d4,#ffffff,0,0.017,0.0,2,1.013,0,0,1,-apple-system,8px,
+https://dogstudio.co,agency,ok,#000000,#131419,#bbc2e5,,#e43333,,1,0.07,0.0,0,0,0,0,0,Heebo,0px,
+https://www.dominos.com,food-beverage,ok,#eeeeee,#eeeeee,#858585,#ffffff,#10789f,,0,0.048,0.0,0,0,0,0,0,One Dot Condensed Bold,3px,
+https://www.duolingo.com,education,ok,#ffffff,#ffffff,#777777,#ffffff,#58cc02,,0,0.0,0.16,0,0,0,0,0,duolingo-sans,12px,
+https://www.dyson.com,hardware,ok,#000000,#242424,#333333,,#79b928,,1,0.003,0.0,0,0,0,0,0,Dyson Futura Regular,0px,
+https://www.easypost.com,logistics,ok,#ffffff,#ffffff,#061340,#ffffff,#061340,#99f5df,0,0.005,0.0,44,0.599,0,0,0,Poppins,8px,wordpress|splide
+https://www.edx.org,education,ok,#ffffff,#f9f8f6,#ffffff,,#00262b,#e7e3da,0,0.005,0.0,9,0.439,0,0,0,Inter,94px,nextjs|tailwind
+https://elevenlabs.io,ai,ok,#fdfcfc,#f5f3f1,#000000,#777169,#052f70,,0,0.0,0.0,17,0.068,0,0,0,Inter,9999px,nextjs|tailwind
+https://elizabethsrestaurantnola.com,food-beverage,ok,#ffffff,#ffffff,#ffffff,,#d67915,,0,0.012,0.0,0,0,0,0,1,Arvo,20px,wordpress
+https://elsaspeak.com,education,ok,#ffffff,#f4f4f4,#171f48,#ffffff,#171f48,,0,0.0,0.0,22,0.067,4,4,0,SF Pro Display,50px,wordpress|swiper|slick
+https://www.equinox.com,fitness,ok,#000000,#000000,#ffffff,#aaaaaa,#3860be,,1,0.0,0.0,0,0,0,0,0,Equinox Sans,0px,lenis|nextjs
+https://www.etsy.com,ecommerce-general,http-403,,,,,,,,,,,,,,,,,
+https://www.eventbrite.com,events-ticketing,ok,#261b36,#1e0a3c,#000000,#161719,#1e0a3c,,1,0.123,0.0,60,1.164,0,0,0,Founders Grotesk R,40px,nextjs
+https://www.everlane.com,ecommerce-fashion,ok,#f8f6f5,#ffffff,#000000,#ffffff,#603535,,0,0.327,0.0,4,0.015,0,0,0,Maison Neue Book,0px,shopify
+https://f45training.com,fitness,ok,#211551,#000000,#ffffff,#000000,#211551,,1,0.486,0.0,0,0,0,0,0,Gotham,25.2px,gsap|wordpress|swiper
+https://fentybeauty.com,beauty,ok,#ffffff,#ffffff,#2d2929,#ffffff,#bd0100,,0,0.0,0.0,0,0,0,0,0,Brown,0px,shopify|tailwind
+https://www.figma.com,saas,ok,#ffffff,#ffffff,#000000,#ffffff,,,0,0.0,0.0,1,0,0,0,0,figmaSans,9999px,nextjs
+https://www.flexport.com,logistics,ok,#ffffff,#ffffff,#39414d,#ffffff,#566ae5,#ffffff,0,0.001,0.0,6,0.522,0,0,3,Zalando Sans,0px,
+https://www.forhims.com,healthcare,skipped-robots,,,,,,,,,,,,,,,,,
+https://www.fosterandpartners.com,architecture-interior,skipped-robots,,,,,,,,,,,,,,,,,
+https://www.fpt.edu.vn,education,ok,#f36523,#f36523,#ffffff,#515151,#f36523,,0,0.698,0.0,0,0,0,0,0,HelveticaNeue-Light,0px,
+https://fpt.vn,telecom-utility,ok,#ffffff,#ffffff,#3d3d3d,#ffffff,#4564ed,#f0f3fe,0,0.032,0.0,0,0,0,0,4,sfProDisplay,pill,nextjs|tailwind
+https://fptplay.vn,entertainment,ok,#2c2c2c,#2c2c2c,#ffffff,#f5f5f4,,,1,0.0,0.0,2,0.011,0,0,1,Roboto,0px,nextjs|tailwind
+https://fptshop.com.vn,ecommerce-general,ok,#f3f4f6,#ffffff,#090d14,#ffffff,#dc2626,#ffffff,0,0.054,0.0,9,0.06,0,0,0,Inter,9999px,nextjs|tailwind|swiper
+https://frame.work,hardware,skipped-robots,,,,,,,,,,,,,,,,,
+https://www.framer.com,saas,ok,#000000,#111111,#ffffff,#999999,#d67a5c,,1,0.0,0.0,6,0.034,1,0,1,Inter Variable,5px,framer
+https://www.galaxycine.vn,entertainment,ok,#ffffff,#ffffff,#4a4a4a,#ffffff,#f26b38,,0,0.026,0.0,0,0,0,0,0,Nunito Sans,4px,nextjs|tailwind|slick
+https://www.ganni.com,ecommerce-fashion,ok,#000000,#000000,#000000,,#234923,,1,0.0,0.0,0,0,0,0,0,Helvetica Neue For Ganni,0px,swiper
+https://www.getfly.vn,saas,skipped-robots,,,,,,,,,,,,,,,,,
+https://www.getyourguide.com,travel,skipped-robots,,,,,,,,,,,,,,,,,
+https://ghn.vn,logistics,ok,#fafafa,#ffffff,#ffffff,,#007ed4,,0,0.014,0.0,3,0.16,0,0,8,Exo,4px,
+https://ghtk.vn,logistics,ok,#ffffff,#f6f6f6,#000000,#ffffff,#01b53b,,0,0.008,0.0082,13,0.895,0,0,0,FormaDJRText,8px,nextjs|tailwind|swiper
+https://github.com,productivity,ok,#ffffff,#f2f5f3,#000000,#58635b,#8534f3,,0,0.006,0.0017,0,0,0,0,13,Mona Sans,9999px,
+https://www.givedirectly.org,nonprofit,ok,#ffffff,#f9f7f6,#4d4d4d,#ffffff,#095845,#e6f4f1,0,0.009,0.0,7,0.208,0,0,1,Inter,4px,slick
+https://www.glossier.com,beauty,ok,#f7f7f7,#ffffff,#000000,#666666,#0600ff,,0,0.009,0.0,12,0.018,0,0,0,Apercu,0px,shopify
+https://goshippo.com,logistics,ok,#25d695,#09c68d,#000000,#1c1c1c,#25d695,,0,0.992,0.0,2,0.268,0,0,2,Rethink Sans,0px,webflow|swiper
+https://www.gov.sg,government,ok,#f3f4f6,#ffffff,#374151,#ffffff,#c30000,,0,0.171,0.0,0,0,0,0,0,Inter,0px,nextjs|tailwind
+https://www.gov.uk,government,ok,#f4f8fb,#ffffff,#0b0c0c,#ffffff,#1d70b8,#d2e2f1,0,0.256,0.0,0,0,0,0,0,GDS Transport,0px,
+https://www.gymshark.com,ecommerce-fashion,ok,#dee0e3,#dee0e3,#767a7f,#ffffff,#c84d28,,0,0.012,0.0,3,0.049,0,0,20,SN Skandia,0px,nextjs|slick
+https://www.habitat.org,nonprofit,ok,#ffffff,#ffffff,#ffffff,,#0099cc,#ffffff,0,0.087,0.0,2,0.032,0,0,0,Neue Haas Grotesk Text,3px,
+https://hasaki.vn,ecommerce-general,ok,#ffffff,#ffffff,#333333,#787878,#ff6600,#ffffff,0,0.14,0.0,5,0.19,0,0,36,Inter,9999px,nextjs|tailwind
+https://www.hay.com,home-furniture,ok,#f2f2f2,#ffffff,#0a0a0a,#ffffff,#000000,#ffffff,0,0.0,0.0,0,0,0,0,0,ITCNewBaskervilleRoman,5px,
+https://www.headspace.com,healthcare,ok,#ffce00,#ffce00,#2d2c2b,#ffffff,#0061ef,#f9f4f2,0,0.784,0.0,1,0.067,0,0,0,Headspace Apercu,24px,nextjs
+https://hellobacsi.com,healthcare,ok,#e3f2ff,#f5edff,#262626,#404040,#2743ad,,0,0.345,0.0,1,0.004,0,0,0,Inter,32px,nextjs|tailwind
+https://www.highlandscoffee.com.vn,food-beverage,ok,#fffbf4,#fffbf4,#333333,#ffffff,#b22830,,0,0.279,0.0,0,0,0,0,0,Roboto,100%,slick
+https://www.hippo.com,insurance,ok,#11312b,#007848,#ffffff,#171a19,#007848,,1,0.114,0.0018,2,0.001,0,0,0,font,0px,nextjs|tailwind
+https://www.hm.com,ecommerce-fashion,skipped-robots,,,,,,,,,,,,,,,,,
+https://hocmai.vn,education,ok,#ffffff,#ffffff,#444444,#888888,#28b1ff,,0,0.069,0.0,0,0,0,1,0,Montserrat,0px,
+https://www.honda.com.vn,automotive,ok,#f6f6f6,#ffffff,#212529,#ffffff,#cc0000,,0,0.002,0.0,0,0,0,0,0,BeVietnamPro-ExtraBold,4px,
+https://www.houzz.com,architecture-interior,ok,#ffffff,#fbfbf9,#222222,#333333,#b0ec93,,0,0.0,0.0,0,0,0,0,0,Figtree,0px,
+https://www.ikea.com,ecommerce-general,ok,#000000,#223488,#ffffff,#111111,#cc0008,,1,0.526,0.0,17,0.555,0,0,0,Omani Rial,50%,
+https://www.indeed.com,recruitment-hr,http-403,,,,,,,,,,,,,,,,,
+https://www.innisfree.com,beauty,ok,#000000,#000000,#000000,,#00bc70,,1,0.4,0.0,0,0,0,0,0,Pretendard,0px,nuxt|swiper
+https://www.instrument.com,agency,ok,#e8e8e9,#e8e8e9,#e8e8e9,,,,0,0.0,0.0,1,0.01,0,0,0,Instrument-Sans,0px,nuxt|swiper
+https://www.intercom.com,saas,ok,#ffffff,#faf9f6,#111111,#ffffff,#0007cb,,0,0.006,0.0,1,0.039,0,0,1,Saans,4px,nextjs|tailwind
+https://itviec.com,recruitment-hr,ok,#ffffff,#f7f7f7,#121212,#414042,#ed1b2f,,0,0.002,0.0,11,0.341,0,0,0,Lexend,0px,swiper
+https://kenh14.vn,media,ok,#ffffff,#ffffff,#333333,#4d4d4d,#f0a52b,,0,0.007,0.0,7,0.005,0,0,0,SFD-Bold,0px,swiper
+https://kfcvietnam.com.vn,food-beverage,ok,#ffffff,#ffffff,#202124,#6b6e79,#df1717,,0,0.004,0.0,0,0,0,0,0,Helvetica Neue,25px,
+https://www.khanacademy.org,education,ok,#ffffff,#ffffff,#151521,#ffffff,#252368,,0,0.256,0.0,0,0,0,0,0,Plus Jakarta Sans,8px,
+https://www.klarna.com,fintech,ok,#ffffff,#f9f8f5,#0b051d,#c4c3ca,#000000,#ffffff,0,0.0,0.0,0,0,0,0,0,Klarna Text,99999px,
+https://www.klook.com,travel,http-403,,,,,,,,,,,,,,,,,
+https://www.lazada.vn,ecommerce-general,ok,#ffffff,#f4f4f6,#888888,#9e9e9e,#ff38d3,,0,0.009,0.0,25,0.03,0,0,0,NotoSans-Regular,0px,swiper
+https://www.legalzoom.com,legal,ok,#f5f2ee,#ffffff,#000000,#ffffff,#64ccc9,,0,0.094,0.0,0,0,0,0,0,Work Sans,0px,tailwind
+https://www.lemonade.com,insurance,ok,#f7f7f7,#ffffff,#4a4a4a,#b7b7b7,#ff0083,,0,0.006,0.0,1,0.096,0,4,0,Lato,5px,nextjs
+https://letterboxd.com,entertainment,ok,#14181c,#202830,#99aabb,#667788,#00ac1c,,1,0.001,0.0,2,0.017,0,0,0,GraphikWeb,3px,
+https://linear.app,saas,ok,#08090a,#0f1011,#f7f8f8,#d0d6e0,#e4f222,,1,0.009,0.0084,41,0.249,0,0,2,Inter Variable,0px,nextjs
+https://www.linkedin.com/jobs,recruitment-hr,skipped-robots,,,,,,,,,,,,,,,,,
+https://locomotive.ca,agency,skipped-robots,,,,,,,,,,,,,,,,,
+https://login.gov,government,ok,#ffffff,#f2f9ff,#454545,#ffffff,#112e51,,0,0.307,0.0,0,0,0,0,0,Public Sans Web,0px,
+https://www.loom.com,saas,ok,#ffffff,#ffffff,#101214,#ffffff,#1868db,,0,0.187,0.0,2,0.043,0,0,0,Charlie Display,9999px,nextjs|tailwind
+https://lu.ma,events-ticketing,ok,#ffffff,#ffffff,#151515,#ffffff,#dd664d,,0,0.0,0.0,46,0.327,2,0,1,-apple-system,0px,nextjs
+https://luatvietnam.vn,legal,ok,#f3f3f3,#f2f2f2,#222222,#666666,#a67942,,0,0.018,0.0,0,0,0,0,0,arial,0px,swiper
+https://lucidmotors.com,automotive,ok,#0f0f0f,#333333,#7f7f7f,#323232,#d7be96,,1,0.009,0.0,9,0.248,0,0,9,Lucid Sans VF,0px,nextjs
+https://www.macfarlanes.com,legal,ok,#002846,#4b6e50,#37323c,,#002846,,1,0.429,0.0,6,0.663,0,0,0,larken,3.75px,tailwind|swiper
+https://www.maersk.com,logistics,ok,#ffffff,#ffffff,#141414,#ffffff,#00243d,,0,0.081,0.0,1,0.025,0,0,0,Maersk Text,5px,
+https://www.manulife.com.vn,insurance,skipped-robots,,,,,,,,,,,,,,,,,
+https://www.masterclass.com,education,ok,#000000,#272c33,#ffffff,#f4f4f5,#e32652,,1,0.008,0.0006,11,0.136,0,0,0,Sohne,8px,nextjs|slick
+https://medium.com,media,skipped-robots,,,,,,,,,,,,,,,,,
+https://medlatec.vn,healthcare,ok,#e8eef3,#f0f9ff,#534e56,#ffffff,#00508e,,0,0.051,0.0,2,0.031,0,0,0,Open Sans,100%,slick
+https://mercury.com,fintech,ok,#171721,#171721,#ededf3,#c3c3cc,#5266eb,,1,0.001,0.0,1,0.039,0,0,8,arcadia,4px,nextjs|tailwind
+https://www.metalab.com,agency,ok,#000000,#000000,#000000,,,,1,0.0,0.0,0,0,0,0,12,PP Eiko,50px,lenis|nextjs
+https://www.midjourney.com,ai,skipped-robots,,,,,,,,,,,,,,,,,
+https://www.mintmobile.com,telecom-utility,skipped-robots,,,,,,,,,,,,,,,,,
+https://miro.com,productivity,ok,#fbfaf7,#ffffff,#ffffff,,#33aaff,,0,0.001,0.0,8,0.947,0,0,4,Roobert PRO Regular,8px,framer|tailwind
+https://misa.vn,saas,ok,#ffffff,#f8faff,#ffffff,,#2662ff,#ffffff,0,0.0,0.0,13,0.11,2,0,0,GoogleSans,999px,wordpress|swiper|lottie
+https://www.momo.vn,fintech,ok,#ffffff,#faf9fa,#1c171a,#ffffff,#d42a87,,0,0.008,0.0,2,0.022,0,0,0,Momo Trust Sans,0px,nextjs|tailwind|swiper
+https://monzo.com,fintech,ok,#f2f8f3,#ffffff,#091723,#ffffff,#ff4f40,,0,0.004,0.0,0,0,0,0,1,MonzoSansText,4px,nextjs
+https://www.msf.org,nonprofit,ok,#ffffff,#f6f6f6,#ffffff,,#14284f,,0,0.074,0.0,0,0,0,0,0,Tiempos Headline Light,0px,tailwind
+https://www.muji.com,home-furniture,skipped-robots,,,,,,,,,,,,,,,,,
+https://mytour.vn,travel,ok,#ffffff,#fafcff,#ffffff,,#ff3366,#ffffff,0,0.021,0.0,25,0.079,0,0,0,Be Vietnam Pro,50%,nextjs|slick
+https://n26.com,fintech,skipped-robots,,,,,,,,,,,,,,,,,
+https://www.netflix.com,entertainment,skipped-robots,,,,,,,,,,,,,,,,,
+https://nhathuoclongchau.com.vn,healthcare,ok,#eaeffa,#edf0f3,#020b27,#ffffff,#1250dc,#eaeffa,0,0.067,0.0,36,0.054,0,0,10,Inter,50px,nextjs|tailwind
+https://nhaxinh.com,home-furniture,ok,#ffffff,#f7f7f7,#0a0a0b,#ffffff,#fe0808,,0,0.002,0.0,0,0,0,0,0,NeueEinstellung,999px,wordpress
+https://www.nintendo.com,gaming,ok,#e60012,#e60012,#3c3c3c,#767676,#e60012,,0,1.0,0.0,4,0.018,0,0,0,Inter,,
+https://nothing.tech,hardware,ok,#f4f4f4,#ffffff,#040404,#ffffff,#ffc700,,0,0.002,0.0,2,0.123,0,0,11,NType82-Regular,6px,lenis|shopify|tailwind
+https://www.notion.com,saas,ok,#f6f5f4,#ffffff,#000000,#b9b8b5,#000000,#f6f5f4,0,0.0,0.0,10,0.011,0,0,1,Die Grotesk,8px,nextjs|tailwind
+https://www.nytimes.com,media,http-403,,,,,,,,,,,,,,,,,
+https://www.oatly.com,food-beverage,ok,#fffef6,#ffffff,#000000,#ffffff,#2c622c,,0,0.001,0.0,0,0,0,0,0,Margo Pro Regular,0px,nextjs
+https://obsidian.md,productivity,ok,#1f1f1f,#171717,#bcbcbc,#b3b3b3,#a78bfa,,1,0.137,0.0,1,0.01,0,0,0,ui-sans-serif,8px,tailwind
+https://octopus.energy,telecom-utility,ok,#180048,#100030,#f0ffff,,#100030,#f050f8,1,0.988,0.0058,0,0,0,0,1,Chromatophore,12px,nextjs
+https://www.onemedical.com,healthcare,skipped-robots,,,,,,,,,,,,,,,,,
+https://www.onepeloton.com,fitness,ok,#ffffff,#f5f7f9,#181a1d,#65666a,#df1c2f,,0,0.007,0.0,66,1.856,0,0,33,Inter,0px,nextjs
+https://openai.com,ai,ok,#f1f1f1,#f1f1f1,#000000,#ffffff,#000000,#f1f1f1,0,0.0,0.0,0,0,0,0,1,OpenAI Sans,0px,nextjs|tailwind
+https://www.opendoor.com,real-estate,ok,#fbf9f9,#f4efec,#23201d,#5e564e,#0042e6,,0,0.003,0.0,9,0.317,0,0,6,graphik,0px,nextjs|tailwind
+https://www.operationsmile.org,nonprofit,ok,#ffffff,#f5f5f5,#0051a7,#ffffff,#0051a7,#f5f5f5,0,0.083,0.0,61,0.783,0,0,0,Inter,0px,wordpress|swiper
+https://www.oscarhealth.com,healthcare,ok,#f3efe3,#f3efe3,#1f0d05,#f3efe3,#ecceff,,0,0.121,0.0,5,0.052,0,0,3,Parafina,0px,lenis|tailwind
+https://www.patagonia.com,ecommerce-fashion,ok,,,,,,,,,,0,0,0,0,0,AvenirNextLTW02-Regular,,
+https://www.pentagram.com,agency,ok,#ffffff,#ffffff,#ffffff,,#1a1a1a,#ffffff,0,0.0,0.0,0,0,0,0,2,Plain,4px,gsap|tailwind|swiper
+https://www.perplexity.ai,ai,ok,#ffffff,#ffffff,#0b2833,#fbfbfb,#016a71,,0,0.0,0.0,3,0.128,0,0,0,pplxSans,9999px,tailwind
+https://www.pethouse.com.vn,pets,ok,#ffffff,#ffffff,#ffffff,,#1564cb,,0,0.106,0.0002,0,0,0,0,0,Roboto,0px,wordpress
+https://www.petsmart.com,pets,ok,#000000,#000000,#ffffff,#131313,#206ef6,#ffffff,1,0.327,0.0,4,0.002,0,0,0,euclid,100%,nextjs|swiper
+https://www.pharmacity.vn,healthcare,ok,#ffffff,#f8fafc,#5c5c5c,#ffffff,#1b51a3,#ffffff,0,0.176,0.0,14,0.06,0,0,1,Inter,8px,nextjs|tailwind
+https://phuclong.com.vn,food-beverage,ok,#ffffff,#ffffff,#333333,#546e7a,#006f3c,,0,0.08,0.0,0,0,0,0,0,Arimo,4px,nextjs
+https://pizza4ps.com,food-beverage,ok,#f4f2ef,#eae6dc,#242e52,#ffffff,#242e52,,0,0.126,0.0,6,0.008,0,0,0,Century Condensed,,gsap|wordpress|threejs
+https://www.playstation.com,gaming,ok,#09101a,#003697,#ffffff,#000000,#0172ce,#ffffff,1,0.257,0.0,16,0.736,0,0,1,SST,0px,nextjs
+https://www.polestar.com,automotive,ok,#ffffff,#ffffff,#000000,#ffffff,,,0,0.0,0.0,0,0,0,0,0,Polestar Unica,0px,
+https://www.porsche.com,automotive,ok,#000000,#010205,#000000,,,,1,0.0,0.0,12,0.145,0,0,0,Porsche Next,,
+https://posthog.com,saas,ok,#fdfdf8,#ffffff,#65675e,#9ea096,#b62ad9,,0,0.098,0.0,1,1,0,0,3,RoundHog,4px,gatsby|tailwind
+https://www.postman.com,developer-tools,ok,#0e0704,#141312,#cdbfad,#bab9b9,#ffe0c4,#120a06,1,0.041,0.0,21,6.16,0,0,0,inter,0px,nextjs|tailwind
+https://prep.vn,education,ok,#f7fafc,#ffffff,#23242d,#ffffff,#2170d1,#dff1ff,0,0.053,0.0,29,0.458,1,0,0,Inter,48px,lenis|nextjs|tailwind|swiper
+https://www.progressive.com,insurance,skipped-robots,,,,,,,,,,,,,,,,,
+https://www.prudential.com.vn,insurance,ok,#f8f9fb,#ffffff,#1c1d1b,#ffffff,#6d150e,#fbeae8,0,0.163,0.0,0,0,0,0,0,Open Sans,0px,
+https://www.ragged-edge.com,agency,ok,#ffffff,#ffffff,#333333,#ffffff,#8fcfab,#114977,0,0.042,0.0,0,0,0,0,0,Open Sans,0px,wordpress
+https://ramp.com,fintech,ok,,,,,,,,,,5,0.038,0,0,10,Lausanne,6px,nextjs|tailwind|lottie
+https://www.rarebeauty.com,beauty,ok,#fdf6f0,#fdfbf8,#000914,#ffffff,#7f2549,,0,0.001,0.0,1,0.001,0,0,0,Neue Hass Unica Regular,0px,shopify
+https://www.raycast.com,saas,error,,,,,,,,,,,,,,,,,
+https://www.redfin.com,real-estate,http-405,,,,,,,,,,,,,,,,,
+https://www.refineryhotelnewyork.com,travel,ok,#000000,#000000,#000000,,#0aabc9,,1,0.001,0.0,0,0,0,0,0,GothamBold,0px,
+https://www.rei.com,sports-outdoor,skipped-robots,,,,,,,,,,,,,,,,,
+https://resend.com,saas,ok,#000000,#000000,#a1a4a5,#434a4d,#00a3ff,,1,0.0,0.0,100,2.709,11,0,4,Inter Website,0px,nextjs|tailwind
+https://www.revolut.com,fintech,ok,#000000,#191c1f,#1f1f1f,#000000,#ffffff,#1f1f1f,1,0.0,0.0,2,0.133,0,0,5,Inter,9999px,nextjs
+https://www.rightmove.co.uk,real-estate,ok,#000433,#000433,#000433,,#000433,#00deb6,1,0.465,0.0,0,0,0,0,1,Effra,8px,
+https://www.riotgames.com,gaming,ok,#f1f5f1,#ebebeb,#f9f9f9,#f0f0f0,#d1363a,,0,0.002,0.0,0,0,0,0,0,Inter V Latin,4px,
+https://www.rippling.com,recruitment-hr,ok,#ffffff,#ffffff,#000000,#ffffff,#4a0039,,0,0.143,0.0,0,0,0,0,0,basel,0px,nextjs|tailwind
+https://rivian.com,automotive,ok,#f2f2f2,#ececec,#ffffff,,#ffac00,,0,0.007,0.0,7,0.291,0,0,0,Adventure,40px,nextjs|tailwind
+https://www.rmit.edu.vn,education,ok,#f5f5f5,#ffffff,#ffffff,,#000054,#ffffff,0,0.232,0.0,0,0,0,0,0,Arial,0px,slick
+https://ro.co,healthcare,skipped-robots,,,,,,,,,,,,,,,,,
+https://www.rocketlawyer.com,legal,ok,#ffffff,#f5f5f0,#5d5b56,#f5f5f0,#016630,,0,0.0,0.0,12,0.128,0,0,0,pretendardLatin,10px,nextjs|tailwind
+https://routine.vn,ecommerce-fashion,ok,#ffffff,#ffffff,#000000,#ffffff,#f60404,,0,0.001,0.0,0,0,0,0,0,Roboto Condensed,50%,nextjs|tailwind
+https://www.rover.com,pets,http-403,,,,,,,,,,,,,,,,,
+https://runwayml.com,ai,ok,#0c0c0c,#0c0c0c,#ffffff,#404040,#2b22fa,,1,0.017,0.0,0,0,0,0,2,abcNormal,0px,nextjs|tailwind
+https://saffysla.com,food-beverage,ok,#faebda,#faebda,#482840,#ffffff,#6e445a,,0,0.626,0.0,0,0,0,0,0,Varela Round,3px,wordpress|swiper
+https://saladin.vn,insurance,ok,#f8f8fa,#f1f5e8,#181819,#ffffff,#e06d06,,0,0.003,0.0,2,0.086,0,0,0,Noto Sans,0px,nextjs|tailwind|swiper
+https://schneider.com,logistics,skipped-robots,,,,,,,,,,,,,,,,,
+https://www.sentry.io,developer-tools,ok,#150f23,#1f1633,#ffffff,#6a737d,#362d59,#f6f6f8,1,0.006,0.0,13,0.234,0,0,0,Rubik,0px,tailwind
+https://www.sephora.com,beauty,skipped-robots,,,,,,,,,,,,,,,,,
+https://shakeshack.com,food-beverage,ok,#000000,#000000,#ffffff,#000000,#418613,#ffffff,1,0.002,0.0,0,0,0,0,0,Jost,30px,slick
+https://www.sixsenses.com,travel,skipped-robots,,,,,,,,,,,,,,,,,
+https://www.snohetta.com,architecture-interior,ok,#ffffff,#ffffff,#000000,#949494,#000000,#f2f2f2,0,0.0,0.0,0,0,0,0,1,Dovre,0px,lottie
+https://www.sonos.com,hardware,skipped-robots,,,,,,,,,,,,,,,,,
+https://www.spotify.com,entertainment,ok,#121212,#000000,#000000,,#1ed760,,1,0.0,0.0003,2,0.279,0,0,0,SpotifyMixUI,9999px,
+https://ssstutter.com,ecommerce-fashion,skipped-robots,,,,,,,,,,,,,,,,,
+https://www.starbucks.com,food-beverage,ok,#006242,#006242,#000000,,#00754a,#ffffff,1,0.745,0.0,0,0,0,0,0,SoDoSans,50px,tailwind
+https://store.steampowered.com,gaming,skipped-robots,,,,,,,,,,,,,,,,,
+https://www.strava.com,fitness,ok,#ffffff,#f9f8f5,#ffffff,,#fc5200,,0,0.008,0.0,0,0,0,0,0,Boathouse,4px,nextjs|splide
+https://stripe.com,saas,ok,#ffffff,#f8fafd,#061b31,#64748d,#533afd,#e2e4ff,0,0.127,0.0,19,0.308,3,4,4,sohne-var,4px,nextjs
+https://www.studiomcgee.com,architecture-interior,ok,#f2ede7,#f2ede7,#ffffff,,,,0,0.0,0.0,1,0.101,0,0,0,ftBureau,0px,nextjs|tailwind
+https://substack.com,media,ok,#ffffff,#ffffff,#363737,#ffffff,#ff6719,,0,0.0,0.0,3,0.099,0,0,2,system-ui,8px,
+https://supabase.com,saas,ok,#0c0f24,#002533,#ffffff,#525252,#15593b,,1,0.0,0.0,11,0.122,0,0,1,Inter,0px,nextjs|tailwind
+https://superhuman.com,productivity,ok,#f7f5f2,#f7f5f2,#292827,#ffffff,#281647,,0,0.123,0.0,10,0.16,0,0,7,Super Sans VF,0px,nextjs
+https://www.sweetgreen.com,food-beverage,ok,#d8e5d6,#e8dcc6,#0e150e,#f4f3e7,#00473c,#e6ff55,0,0.015,0.0,0,0,0,0,0,SweetSansText,1000px,
+https://www.t-mobile.com,telecom-utility,skipped-robots,,,,,,,,,,,,,,,,,
+https://www.target.com,ecommerce-general,ok,#ffffff,#f7f7f7,#ffffff,,#17605c,,0,0.119,0.0,1,0.038,0,0,0,Helvetica for Target,0px,nextjs|tailwind
+https://techcombank.com,fintech,ok,#333333,#333333,#ffffff,#616161,#ed1c24,,1,0.013,0.0,0,0,0,0,0,SF Pro Display,0px,slick
+https://teenage.engineering,hardware,ok,#000000,#000000,#e1560d,,#e1560d,,1,0.0,0.0,0,0,0,0,0,TechnoType,0px,
+https://www.tesla.com,automotive,skipped-robots,,,,,,,,,,,,,,,,,
+https://thanhnien.vn,media,ok,#f1f1f1,#f6f6f6,#292929,#454545,#0098d1,,0,0.0,0.0,0,0,0,0,0,Merriweather,0px,swiper
+https://thecoffeehouse.com,food-beverage,ok,#ffffff,#ffffff,#e8672a,#ffffff,#e8672a,,0,0.041,0.0,1,0.077,0,0,0,Plus Jakarta Sans,100px,nuxt
+https://www.thefarmersdog.com,pets,ok,#f7f5f0,#ede8d9,#173b33,#ffffff,#3c725e,#ffffff,0,0.057,0.0,0,0,0,0,0,neue-haas-grotesk-display,0px,
+https://www.thegioididong.com,ecommerce-general,ok,#ffffff,#f2f4f7,#252a31,#667085,#2a83e9,#f1f8fe,0,0.314,0.0,0,0,0,0,0,Inter,4px,nextjs|tailwind
+https://www.theguardian.com,media,ok,#ffffff,#f6f6f6,#121212,#ffffff,#052962,,0,0.051,0.0,15,0.441,0,0,9,GH Guardian Headline,36px,
+https://thehoxton.com,travel,ok,#fef2e3,#fef9f2,#3e3a37,#ffffff,#7f2006,#ff9272,0,0.004,0.0,0,0,0,0,0,GT America Light,0px,wordpress|swiper
+https://www.theknot.com,events-ticketing,skipped-robots,,,,,,,,,,,,,,,,,
+https://theordinary.com,beauty,ok,#ffffff,#f8f8f8,#333333,#ffffff,#007aff,#ffffff,0,0.0,0.0,0,0,0,0,0,Raleway,0px,swiper|slick
+https://www.theverge.com,media,ok,#ffffff,#ffffff,#131313,#4a4a4a,#3cffd0,,0,0.001,0.0,2,0.023,0,0,1,polySans,0px,nextjs
+https://thuvienphapluat.vn,legal,ok,#ffffff,#f8f4f3,#000000,#181819,#ffaf40,,0,0.007,0.0,0,0,0,0,0,Arial,5px,
+https://ticketbox.vn,events-ticketing,ok,#27272a,#515158,#ffffff,#2a2d34,#2dc275,,1,0.017,0.0,38,0.04,7,0,31,Inter,4px,nextjs|slick
+https://www.ticketmaster.com,events-ticketing,ok,#ffffff,#f6f6f6,#646464,#ffffff,#024ddf,,0,0.03,0.0,0,0,0,0,0,Averta,4px,nextjs
+https://tiki.vn,ecommerce-general,ok,#ffffff,#f5f5fa,#27272a,#808089,#ffaaaf,,0,0.004,0.0,1,0.036,0,0,0,Inter,0px,nextjs
+https://timo.vn,fintech,ok,#ffffff,#f1faff,#101820,#ffffff,#563d82,#563d82,0,0.102,0.0,1,0.193,0,0,0,Open Sans,8px,wordpress
+https://www.todoist.com,productivity,ok,#ffffff,#f4fbf7,#25221e,#6f6d6b,#e44232,,0,0.025,0.0,1,0.058,0,0,2,Inter,8px,
+https://www.topcv.vn,recruitment-hr,ok,#ffffff,#f5f5f5,#212f3f,#263a4d,#263a4d,#ffffff,0,0.017,0.0044,23,0.318,0,0,0,Inter,1000px,slick|lottie
+https://www.toyota.com.vn,automotive,ok,#e9e9e9,#f5f5f5,#101010,#ffffff,#eb0a1e,,0,0.014,0.0,0,0,0,8,0,Toyota Type,0px,swiper
+https://tpb.vn,fintech,skipped-robots,,,,,,,,,,,,,,,,,
+https://www.traveloka.com,travel,skipped-robots,,,,,,,,,,,,,,,,,
+https://tuoitre.vn,media,ok,#fafafc,#f1f1f1,#222222,#565656,#3b6fd8,,0,0.003,0.0,11,0.074,0,0,3,Roboto,0px,swiper
+https://www.twitch.tv,entertainment,ok,#000000,#330c6e,#0e0e10,#000000,#330c6e,,1,0.355,0.0,3,0.045,0,0,0,Inter,pill,
+https://www.unicef.org,nonprofit,ok,#f1f1f1,#f1f1f1,#111111,#ffffff,#d14808,#ffffff,0,0.258,0.0,0,0,0,0,0,Noto Sans,5px,gsap
+https://www.uniqlo.com/vn/vi/,ecommerce-fashion,skipped-robots,,,,,,,,,,,,,,,,,
+https://www.usa.gov,government,ok,#d2ebf1,#f0f0f0,#1b1b1b,#ffffff,#112f4e,,0,0.157,0.0,0,0,0,0,0,Source Sans Pro Web,0px,tailwind
+https://vercel.com,saas,ok,#fafafa,#ffffff,#171717,#4d4d4d,#171717,#ffffff,0,0.0,0.0,9,0.156,0,0,0,GeistSans,0px,nextjs|tailwind
+https://www.vietjetair.com,travel,ok,#ffffff,#f6f7f8,#ffffff,,#ee4037,#ffffff,0,0.123,0.0,46,1.168,0,0,4,KoHo,999px,slick
+https://www.vietnamairlines.com,travel,ok,#f2f7f9,#ffffff,#292929,#525252,#006885,#006885,0,0.277,0.0,1,0.861,0,0,0,Open Sans,0px,
+https://www.vietnamworks.com,recruitment-hr,ok,#ffffff,#f4f4f7,#333333,#ffffff,#003699,,0,0.006,0.0,2,0.155,0,0,0,Inter,48px,nextjs|swiper
+https://viettel.vn,telecom-utility,ok,#ffffff,#f7f7f7,#2c2f31,#ffffff,#d11313,,0,0.192,0.0,0,0,0,0,0,FS PFBeauSansPro,12px,slick
+https://viettelpost.com.vn,logistics,ok,#f6f3ee,#ffffff,#8b8b8b,#ffffff,#ee0033,,0,0.141,0.0,0,0,0,0,0,pfb,0px,wordpress
+https://vinaphone.com.vn,telecom-utility,skipped-robots,,,,,,,,,,,,,,,,,
+https://vinfastauto.com,automotive,ok,#ffffff,#f5f5f5,#0b0b0b,#727272,#1464f4,#ffffff,0,0.004,0.0,2,0.203,0,0,0,Mulish,0px,swiper
+https://vinhomes.vn,real-estate,skipped-robots,,,,,,,,,,,,,,,,,
+https://www.vinmec.com,healthcare,ok,#ffffff,#f3f7fb,#333333,#ffffff,#091e42,#ffffff,0,0.16,0.0,1,0.014,0,0,0,Inter,999px,splide
+https://vinpearl.com,travel,ok,#000000,#151b40,#ffffff,#616971,#151b40,,1,0.158,0.0,3,0.005,0,0,0,EB Garamond,10px,swiper
+https://www.vitra.com,home-furniture,ok,#f7f7f7,#ffffff,#333333,#ffffff,#9e3a2b,,0,0.057,0.0,14,0.059,0,0,0,vitraFutura,0px,
+https://vnexpress.net,media,ok,#f4f4f4,#fafafc,#4f4f4f,#757575,#9f224e,,0,0.0,0.0,0,0,0,0,0,arial,3px,
+https://www.vnexpress.net/the-thao,sports-outdoor,ok,#f4f4f4,#ffffff,#4f4f4f,#626262,#5fae2e,,0,0.0,0.0,0,0,0,0,0,arial,3px,
+https://vnggames.com,gaming,ok,#ffffff,#ffffff,#ffffff,,#f05a22,,0,0.012,0.0,1,0.05,0,0,0,Inter Variable,pill,lenis|tailwind
+https://www.volvocars.com,automotive,http-403,,,,,,,,,,,,,,,,,
+https://www.vpbank.com.vn,fintech,ok,#ffffff,#ffffff,#000000,,,,0,0.0,0.0,2,0.042,2,1,0,SVNGilroy,pill,nextjs|tailwind
+https://www.vtnarchitects.net,architecture-interior,ok,#ffffff,#ffffff,#000000,#999999,#333333,#cccccc,0,0.0,0.0,0,0,0,0,0,Myriad Pro,0px,swiper
+https://www.wearecollins.com,agency,ok,#140700,#140700,#f8f8f7,#d0d0c8,#ff4500,,1,0.103,0.0,0,0,0,0,5,COLLINS Portrait Text Web,96px,nuxt
+https://wellfound.com,recruitment-hr,ok,#ffffff,#fafafa,#051316,#535353,#d11f68,,0,0.003,0.0,3,0.075,0,5,1,Graphik,999px,
+https://www.westelm.com,home-furniture,http-403,,,,,,,,,,,,,,,,,
+https://www.whoop.com,fitness,skipped-robots,,,,,,,,,,,,,,,,,
+https://wise.com,fintech,ok,#ffffff,#ffffff,#163300,#454745,#163300,#9fe870,0,0.354,0.0,1,0.001,0,0,0,Inter,9999px,nextjs|tailwind
+https://www.worldwildlife.org,nonprofit,ok,#0d403b,#0f0f0f,#0f0f0f,#4b4b4b,#cb4328,,1,0.003,0.0,0,0,0,0,0,Open Sans,pill,tailwind
+https://zalopay.vn,fintech,ok,#ffffff,#f2f7ff,#001932,#66798b,#0068ff,,0,0.011,0.0005,0,0,0,0,0,SF Pro,100px,nextjs|swiper
+https://www.zillow.com,real-estate,http-403,,,,,,,,,,,,,,,,,
+https://zingmp3.vn,entertainment,ok,#170f23,#000000,#ffffff,#dadada,#33104c,,1,0.151,0.0,11,0.401,1,0,11,Inter,999px,
+https://znews.vn,media,ok,#ffffff,#f7f7f7,#333333,#ffffff,#096ffa,,0,0.0,0.0,2,0.039,0,0,0,Arial,0px,
+https://www.zocdoc.com,healthcare,skipped-robots,,,,,,,,,,,,,,,,,
+https://www.zola.com,events-ticketing,ok,#005759,#77133f,#f9f9f9,#d7f5d9,#005759,,1,0.488,0.0,2,0.041,0,0,0,circular,0px,nextjs

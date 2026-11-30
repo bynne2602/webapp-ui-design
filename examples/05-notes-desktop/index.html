@@ -1,0 +1,145 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sổ Tay — ghi chú</title>
+<!-- UI cho app desktop (Tauri/Electron). Entity: plt.macos, lay.desktop-editor, cmp.sidebar, ptn.command-palette,
+     int.keyboard-shortcuts, ptn.undo, ptn.empty-state, anti.web-chrome-in-desktop-app -->
+<link rel="stylesheet" href="../../tokens/exports/default/tokens.css">
+<link rel="stylesheet" href="../shared/base.css">
+<style>
+html,body{height:100%}
+body{display:grid;grid-template-columns:var(--size-sidebar-expanded) 300px 1fr;grid-template-rows:auto 1fr;font-size:var(--font-size-sm);user-select:none}
+.titlebar{grid-column:1/-1;height:40px;display:flex;align-items:center;gap:var(--space-2);padding:0 var(--space-3) 0 80px;border-bottom:1px solid var(--color-border-subtle);background:var(--color-surface-sunken);-webkit-app-region:drag}
+.titlebar button{-webkit-app-region:no-drag}
+.titlebar .grow{flex:1;text-align:center;color:var(--color-text-muted)}
+kbd{font-family:var(--font-family-sans);font-size:var(--font-size-xs);border:1px solid var(--color-border-default);border-bottom-width:2px;border-radius:var(--radius-sm);padding:0 var(--space-1);color:var(--color-text-muted)}
+.tb{min-height:28px;padding:0 var(--space-2);border-radius:var(--radius-sm);border:0;background:transparent;color:var(--color-text-muted);display:inline-flex;gap:var(--space-2);align-items:center;cursor:default}
+.tb:hover{background:var(--color-bg-subtle);color:var(--color-text-default)}
+aside.side{background:var(--color-surface-sunken);border-right:1px solid var(--color-border-subtle);padding:var(--space-3) var(--space-2);overflow:auto}
+.side h2{font-size:var(--font-size-xs);text-transform:uppercase;letter-spacing:var(--font-tracking-label);color:var(--color-text-muted);padding:var(--space-3) var(--space-2) var(--space-1)}
+.side button{width:100%;text-align:left;border:0;background:transparent;color:inherit;font:inherit;min-height:28px;padding:0 var(--space-2);border-radius:var(--radius-sm);display:flex;justify-content:space-between;cursor:default}
+.side button[aria-current=true]{background:var(--color-action-primary);color:var(--color-action-on-primary)}
+.side button:not([aria-current=true]):hover{background:var(--color-bg-subtle)}
+.list{border-right:1px solid var(--color-border-subtle);overflow:auto;background:var(--color-surface-default)}
+.list [role=option]{padding:var(--space-3) var(--space-4);border-bottom:1px solid var(--color-border-subtle);cursor:default}
+.list [role=option][aria-selected=true]{background:var(--color-bg-subtle);box-shadow:inset 3px 0 0 var(--color-action-primary)}
+.list b{display:block}.list small{color:var(--color-text-muted);font-size:var(--font-size-xs)}
+.editor{overflow:auto;padding:var(--space-8) var(--space-12);background:var(--color-surface-default);user-select:text}
+.editor h1{font-size:var(--font-size-3xl);outline:none}
+.editor .body{max-width:68ch;margin-top:var(--space-4);font-size:var(--font-size-md);line-height:var(--font-line-height-vietnamese);outline:none;min-height:50vh}
+.editor h1:focus-visible,.editor .body:focus-visible{outline:var(--focus-width) solid var(--color-focus-ring);outline-offset:var(--space-2);border-radius:var(--radius-sm)}
+dialog input:focus-visible{box-shadow:inset 0 -2px 0 var(--color-focus-ring)}
+.meta{color:var(--color-text-subtle);font-size:var(--font-size-xs);margin-top:var(--space-1)}
+.empty{display:grid;place-content:center;text-align:center;height:100%;color:var(--color-text-muted);gap:var(--space-2)}
+/* command palette */
+dialog{border:1px solid var(--color-border-default);border-radius:var(--radius-lg);padding:0;width:min(560px,90vw);background:var(--color-surface-overlay);color:inherit;box-shadow:var(--shadow-4);margin-top:12vh}
+dialog::backdrop{background:var(--color-overlay-scrim)}
+dialog[open]{animation:pop var(--motion-duration-fast) var(--motion-easing-decelerate)}
+@keyframes pop{from{opacity:0;transform:scale(.98)}}
+dialog input{width:100%;border:0;border-bottom:1px solid var(--color-border-subtle);padding:var(--space-4);font-size:var(--font-size-lg);background:transparent;outline:none}
+dialog ul{list-style:none;margin:0;padding:var(--space-2);max-height:320px;overflow:auto}
+dialog li{display:flex;justify-content:space-between;align-items:center;padding:var(--space-2) var(--space-3);border-radius:var(--radius-sm);cursor:default}
+dialog li[aria-selected=true]{background:var(--color-action-primary);color:var(--color-action-on-primary)}
+dialog li[aria-selected=true] kbd{color:inherit;border-color:currentColor}
+.toast{position:fixed;bottom:var(--space-6);left:50%;transform:translateX(-50%);background:var(--color-bg-inverse);color:var(--color-text-inverse);padding:var(--space-2) var(--space-2) var(--space-2) var(--space-4);border-radius:var(--radius-md);display:flex;gap:var(--space-3);align-items:center;box-shadow:var(--shadow-3)}
+.toast[hidden]{display:none}
+.toast button{background:transparent;border:0;color:var(--color-text-inverse);font:inherit;font-weight:var(--font-weight-semibold);text-decoration:underline;min-height:28px;cursor:default}
+@media (max-width:900px){body{grid-template-columns:200px 1fr}.list{display:none}}
+</style>
+</head>
+<body>
+<header class="titlebar">
+  <button class="tb" id="newBtn" type="button" title="Ghi chú mới (⌘N)">＋ Mới</button>
+  <span class="grow" id="winTitle">Sổ Tay</span>
+  <button class="tb" id="paletteBtn" type="button" aria-haspopup="dialog">Lệnh <kbd>⌘K</kbd></button>
+</header>
+<aside class="side" aria-label="Thư mục">
+  <h2>Thư viện</h2>
+  <button aria-current="true" type="button">Tất cả ghi chú <span id="cnt">0</span></button>
+  <button type="button">Ghim</button>
+  <h2>Thư mục</h2>
+  <button type="button">Công việc</button><button type="button">Cá nhân</button><button type="button">Đọc sách</button>
+</aside>
+<section class="list" role="listbox" aria-label="Danh sách ghi chú" id="list" tabindex="0"></section>
+<main class="editor" id="editor"></main>
+
+<dialog id="palette" aria-label="Bảng lệnh">
+  <label class="sr-only" for="cmd">Gõ để tìm lệnh</label>
+  <input id="cmd" role="combobox" aria-controls="cmds" aria-expanded="true" aria-autocomplete="list" autocomplete="off" placeholder="Gõ lệnh hoặc tên ghi chú…">
+  <ul id="cmds" role="listbox"></ul>
+</dialog>
+<div class="toast" id="toast" role="status" hidden><span id="toastMsg"></span><button type="button" id="undo">Hoàn tác <kbd>⌘Z</kbd></button></div>
+
+<script>
+const mac = /Mac/.test(navigator.platform); const MOD = mac ? '⌘' : 'Ctrl+';
+document.querySelectorAll('kbd').forEach(k => k.textContent = k.textContent.replace('⌘', MOD));
+let notes = [
+  {id:1,title:'Kế hoạch quý 1',body:'Ba mục tiêu: ra bản mobile, giảm thời gian tải 30%, tuyển 2 kỹ sư.',at:'28/11/2026'},
+  {id:2,title:'Ghi chú họp sprint',body:'Lan lo phần đăng nhập OTP. Khoa xem lại bảng giá.',at:'27/11/2026'},
+  {id:3,title:'Sách nên đọc',body:'Thiết kế cho người dùng thật; Đừng để tôi phải nghĩ.',at:'20/11/2026'}];
+let sel = 1, trash = null, nextId = 4;
+const $ = id => document.getElementById(id);
+const esc = s => s.replace(/[&<>]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;'}[c]));
+function render(){
+  $('cnt').textContent = notes.length;
+  $('list').innerHTML = notes.map(n => `<div role="option" id="n${n.id}" aria-selected="${n.id===sel}" data-id="${n.id}"><b>${esc(n.title)}</b><small>${n.at} · ${esc(n.body.slice(0,40))}</small></div>`).join('');
+  $('list').setAttribute('aria-activedescendant', 'n'+sel);
+  const n = notes.find(x => x.id === sel);
+  $('editor').innerHTML = n
+    ? `<h1 contenteditable="true" id="t" aria-label="Tiêu đề">${esc(n.title)}</h1><p class="meta">Sửa lần cuối ${n.at}</p><div class="body" contenteditable="true" role="textbox" aria-multiline="true" aria-label="Nội dung" id="b">${esc(n.body)}</div>`
+    : `<div class="empty"><b>Chưa có ghi chú nào</b><span>Tạo ghi chú mới với <kbd>${MOD}N</kbd></span></div>`;
+  $('winTitle').textContent = n ? n.title + ' — Sổ Tay' : 'Sổ Tay';
+  if (n) { $('t').oninput = e => { n.title = e.target.textContent; }; $('b').oninput = e => { n.body = e.target.textContent; }; }
+}
+const actions = [
+  {label:'Ghi chú mới', key:'N', run:() => { notes.unshift({id:nextId,title:'Không tiêu đề',body:'',at:new Intl.DateTimeFormat('vi-VN').format(new Date())}); sel = nextId++; render(); $('t')?.focus(); }},
+  {label:'Xoá ghi chú đang mở', key:'⌫', run:() => del()},
+  {label:'Chuyển chế độ tối/sáng', key:'', run:() => document.documentElement.dataset.theme = document.documentElement.dataset.theme === 'dark' ? 'light' : 'dark'},
+];
+function del(){
+  const i = notes.findIndex(n => n.id === sel); if (i < 0) return;
+  trash = {note: notes[i], i}; notes.splice(i,1); sel = notes[Math.min(i, notes.length-1)]?.id;
+  render(); toast(`Đã xoá “${trash.note.title}”`);
+}
+function undo(){ if (!trash) return; notes.splice(trash.i, 0, trash.note); sel = trash.note.id; trash = null; $('toast').hidden = true; render(); }
+let tt; function toast(m){ $('toastMsg').textContent = m; $('toast').hidden = false; clearTimeout(tt); tt = setTimeout(() => $('toast').hidden = true, 6000); }
+// command palette — ptn.command-palette
+let items = [], ai = 0;
+function openPalette(){ $('cmd').value=''; filter(); $('palette').showModal(); $('cmd').focus(); }
+function filter(){
+  const q = $('cmd').value.toLowerCase();
+  items = [...actions.map(a => ({...a, type:'Lệnh'})), ...notes.map(n => ({label:n.title, type:'Ghi chú', run:() => { sel = n.id; render(); }}))]
+    .filter(x => x.label.toLowerCase().includes(q));
+  ai = 0; paint();
+}
+function paint(){
+  $('cmds').innerHTML = items.map((x,i) => `<li role="option" id="c${i}" aria-selected="${i===ai}" data-i="${i}"><span>${esc(x.label)}</span>${x.key?`<kbd>${MOD}${x.key}</kbd>`:`<small>${x.type}</small>`}</li>`).join('') || '<li>Không có kết quả</li>';
+  $('cmd').setAttribute('aria-activedescendant', items.length ? 'c'+ai : '');
+}
+$('cmd').addEventListener('input', filter);
+$('cmd').addEventListener('keydown', e => {
+  if (e.key === 'ArrowDown') { ai = Math.min(ai+1, items.length-1); paint(); e.preventDefault(); }
+  if (e.key === 'ArrowUp') { ai = Math.max(ai-1, 0); paint(); e.preventDefault(); }
+  if (e.key === 'Enter' && items[ai]) { $('palette').close(); items[ai].run(); }
+});
+$('cmds').addEventListener('click', e => { const li = e.target.closest('[data-i]'); if (li) { $('palette').close(); items[+li.dataset.i].run(); } });
+$('paletteBtn').onclick = openPalette; $('newBtn').onclick = actions[0].run; $('undo').onclick = undo;
+$('list').addEventListener('click', e => { const o = e.target.closest('[data-id]'); if (o) { sel = +o.dataset.id; render(); } });
+$('list').addEventListener('keydown', e => {
+  const i = notes.findIndex(n => n.id === sel);
+  if (e.key === 'ArrowDown' && notes[i+1]) { sel = notes[i+1].id; render(); e.preventDefault(); }
+  if (e.key === 'ArrowUp' && notes[i-1]) { sel = notes[i-1].id; render(); e.preventDefault(); }
+  if (e.key === 'Delete' || e.key === 'Backspace') del();
+});
+// int.keyboard-shortcuts — phím tắt chuẩn desktop
+addEventListener('keydown', e => {
+  const mod = mac ? e.metaKey : e.ctrlKey;
+  if (mod && e.key.toLowerCase() === 'k') { e.preventDefault(); openPalette(); }
+  if (mod && e.key.toLowerCase() === 'n') { e.preventDefault(); actions[0].run(); }
+  if (mod && e.key.toLowerCase() === 'z' && trash && !e.target.isContentEditable) { e.preventDefault(); undo(); }
+});
+render();
+</script>
+</body>
+</html>

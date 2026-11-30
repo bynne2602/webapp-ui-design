@@ -1,0 +1,27 @@
+{% macro body(ctx, wrapper) -%}
+### Bộ quy chuẩn
+
+Đọc `skill/rules/` theo chủ đề (mục lục: `skill/rules/README.md`): nguyên tắc đồ họa, typography, màu, lưới, luật UX, component, chuyển động, accessibility, nội dung, chống "chất AI", checklist review, design system, 32 ngành, kho màu, sáng/tối, responsive, hành vi người dùng, thư viện component đo từ site thật. Mỗi luật có mã, ví dụ đúng/sai và nguồn.
+
+### Tra cứu thêm (tuỳ chọn)
+
+Engine `uid` (Python ≥ 3.10, `pip install -e .` hoặc wrapper `{{ wrapper }}`) giúp tìm entity trong catalog và xuất token:
+
+```bash
+{{ wrapper }} search "<nhu cầu>" --platform <web|ios|android|windows|macos> --form-factor <phone|tablet|desktop> --limit 5
+{{ wrapper }} show <id> --platform <p> --form-factor <ff> --industry <i>
+{{ wrapper }} related <id>            # entity liên quan + anti-pattern
+{{ wrapper }} tokens export --to css|tailwind|swiftui|compose|flutter --preset <p>
+{{ wrapper }} check ux <file.html> ; {{ wrapper }} check contrast
+```
+
+### Luật bắt buộc
+
+{{ ctx.rules }}
+
+### Workflow
+
+{{ ctx.workflows }}
+
+Thứ tự kết quả: **Brief → Tokens → Code → Checklist** (`skill/references/output-contract.md`).
+{%- endmacro %}

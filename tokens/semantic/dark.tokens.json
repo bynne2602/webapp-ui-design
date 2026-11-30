@@ -1,0 +1,150 @@
+{
+  "color": {
+    "$type": "color",
+    "bg": {
+      "default": {
+        "$value": "{color.neutral.950}"
+      },
+      "subtle": {
+        "$value": "{color.neutral.900}"
+      },
+      "inverse": {
+        "$value": "{color.neutral.50}"
+      }
+    },
+    "surface": {
+      "default": {
+        "$value": "#12151c"
+      },
+      "raised": {
+        "$value": "#1a1e27"
+      },
+      "sunken": {
+        "$value": "#07080b"
+      },
+      "overlay": {
+        "$value": "#1a1e27"
+      }
+    },
+    "text": {
+      "default": {
+        "$value": "{color.neutral.100}"
+      },
+      "muted": {
+        "$value": "{color.neutral.400}"
+      },
+      "subtle": {
+        "$value": "{color.neutral.450}"
+      },
+      "link": {
+        "$value": "{color.blue.400}"
+      },
+      "inverse": {
+        "$value": "{color.neutral.900}"
+      }
+    },
+    "border": {
+      "subtle": {
+        "$value": "#1f2430"
+      },
+      "default": {
+        "$value": "#2a3040"
+      },
+      "strong": {
+        "$value": "{color.neutral.500}"
+      }
+    },
+    "action": {
+      "primary": {
+        "$value": "{color.blue.400}"
+      },
+      "primary-hover": {
+        "$value": "{color.blue.300}"
+      },
+      "on-primary": {
+        "$value": "{color.neutral.950}"
+      },
+      "secondary": {
+        "$value": "#1f2430"
+      },
+      "on-secondary": {
+        "$value": "{color.neutral.100}"
+      },
+      "danger": {
+        "$value": "{color.red.400}"
+      },
+      "on-danger": {
+        "$value": "{color.neutral.950}"
+      }
+    },
+    "status": {
+      "success": {
+        "$value": "{color.green.400}"
+      },
+      "success-bg": {
+        "$value": "{color.green.950}"
+      },
+      "success-text": {
+        "$value": "{color.green.300}"
+      },
+      "warning": {
+        "$value": "{color.amber.400}"
+      },
+      "warning-bg": {
+        "$value": "{color.amber.950}"
+      },
+      "warning-text": {
+        "$value": "{color.amber.200}"
+      },
+      "danger": {
+        "$value": "{color.red.400}"
+      },
+      "danger-bg": {
+        "$value": "{color.red.950}"
+      },
+      "danger-text": {
+        "$value": "{color.red.300}"
+      },
+      "info": {
+        "$value": "{color.blue.400}"
+      },
+      "info-bg": {
+        "$value": "{color.blue.950}"
+      },
+      "info-text": {
+        "$value": "{color.blue.300}"
+      }
+    },
+    "focus": {
+      "ring": {
+        "$value": "{color.blue.400}"
+      }
+    },
+    "overlay": {
+      "scrim": {
+        "$value": "#000000b3"
+      }
+    },
+    "data": {
+      "1": {
+        "$value": "{color.blue.400}"
+      },
+      "2": {
+        "$value": "{color.teal.400}"
+      },
+      "3": {
+        "$value": "{color.amber.400}"
+      },
+      "4": {
+        "$value": "{color.pink.400}"
+      },
+      "5": {
+        "$value": "{color.violet.400}"
+      },
+      "6": {
+        "$value": "{color.lime.400}"
+      }
+    }
+  },
+  "$description": "Semantic — theme dark. Kế thừa light, ghi đè màu."
+}

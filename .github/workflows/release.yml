@@ -1,0 +1,30 @@
+name: release
+on:
+  push: { tags: ["v*"] }
+permissions: { contents: write, id-token: write }
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    env: { NODE_AUTH_TOKEN: "${{ secrets.NPM_TOKEN }}" }
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.12", cache: pip }
+      - run: pip install -e ".[dev]"
+      - run: uid validate --strict && pytest -q && uid sync-skill --check && python evals/run.py
+      - run: uid build --vector && python tools/catalog-browser/build.py
+      - name: Gói skill cho claude.ai (zip)
+        run: cd .claude/skills && zip -r ../../dist/webapp-ui-design-skill.zip webapp-ui-design
+      - run: pip install build && python -m build
+      - uses: actions/setup-node@v4
+        with: { node-version: 20, registry-url: "https://registry.npmjs.org" }
+      - name: Publish npm (chỉ khi có NPM_TOKEN)
+        if: ${{ env.NODE_AUTH_TOKEN != '' }}
+        run: npm publish --provenance --access public
+      - uses: softprops/action-gh-release@v2
+        with:
+          files: |
+            dist/webapp-ui-design-skill.zip
+            dist/*.whl
+            dist/*.tar.gz
+            dist/catalog.json

@@ -1,0 +1,47 @@
+{
+ "ref": "ref-000003",
+ "review_status": "reviewed",
+ "reviewed_by": "claude (tự duyệt)",
+ "items": [
+  {
+   "entity": "sty.minimal",
+   "confidence": 0.8,
+   "by": "claude"
+  },
+  {
+   "entity": "sty.warm-light",
+   "confidence": 0.8,
+   "by": "claude"
+  },
+  {
+   "entity": "cmp.sidebar",
+   "confidence": 0.8,
+   "by": "claude"
+  },
+  {
+   "entity": "cmp.search-field",
+   "confidence": 0.8,
+   "by": "claude"
+  },
+  {
+   "entity": "cmp.breadcrumb",
+   "confidence": 0.8,
+   "by": "claude"
+  },
+  {
+   "entity": "cmp.accordion",
+   "confidence": 0.8,
+   "by": "claude"
+  },
+  {
+   "entity": "lay.blog-article",
+   "confidence": 0.8,
+   "by": "claude"
+  },
+  {
+   "entity": "lay.admin-panel",
+   "confidence": 0.8,
+   "by": "claude"
+  }
+ ]
+}

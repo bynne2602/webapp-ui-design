@@ -1,0 +1,7 @@
+id: saas-landing
+title: Landing SaaS tối
+entities: [lay.landing-page, sty.dark-tech, sty.bento, ptn.pricing]
+items:
+  - {ref: ref-000001, note: "Hero + số liệu, dark tech, một accent"}
+  - {ref: ref-000002, note: "Cùng trang ở 390px: CTA vẫn trong màn đầu"}
+  - {ref: ref-000012, note: "Lưới tính năng có icon, card viền mảnh"}

@@ -1,0 +1,151 @@
+<!doctype html>
+<html lang="vi">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Bếp Nhà Sen — Phở Nam Định</title>
+<!-- Golden screen: nhà hàng × warm-commerce: logo giữa, CTA đặt món + đặt bàn dính, menu HTML có nhóm dính, giờ/địa chỉ trong màn đầu Nội dung giả định cho ví dụ. -->
+<link rel="stylesheet" href="../../../tokens/exports/warm-commerce/tokens.css">
+<link rel="stylesheet" href="../../../skill/kit/kit.css">
+<style>
+body { margin: 0; }
+.wrap { width: min(100% - 2 * var(--space-gutter), var(--size-container-xl)); margin-inline: auto; }
+.sec { padding-block: clamp(var(--space-12), 8vw, var(--space-24)); }
+.sec--tint { background: var(--color-bg-subtle); }
+.eyebrow { font-size: var(--font-size-xs); letter-spacing: var(--font-tracking-label); text-transform: uppercase; color: var(--color-text-muted); font-weight: var(--font-weight-semibold); margin: 0 0 var(--space-3); }
+h1, h2, h3 { font-family: var(--font-family-display); line-height: var(--font-line-height-tight); margin: 0; letter-spacing: var(--font-tracking-tight); }
+h1 { font-size: clamp(var(--font-size-4xl), 5.5vw, var(--font-size-6xl)); }
+h2 { font-size: clamp(var(--font-size-2xl), 3.2vw, var(--font-size-4xl)); }
+h3 { font-size: var(--font-size-lg); line-height: var(--font-line-height-snug); }
+p { margin: 0; }
+.muted { color: var(--color-text-muted); }
+.lead { font-size: var(--font-size-lg); color: var(--color-text-muted); max-width: 60ch; }
+.stack > * + * { margin-top: var(--space-4); }
+.row { display: flex; flex-wrap: wrap; gap: var(--space-3); align-items: center; }
+.num { font-variant-numeric: tabular-nums; }
+td.num, b.num, output.num, strong.num, dd.num, span.num:not(.hint) { white-space: nowrap; }
+.ui-footer h3 { font-family: var(--font-family-sans); letter-spacing: normal; font-weight: var(--font-weight-semibold); }
+.art { display: block; width: 100%; height: 100%; }
+.field { display: grid; gap: var(--space-1); font-size: var(--font-size-sm); font-weight: var(--font-weight-medium); }
+.field input, .field select, .field textarea { font: inherit; font-weight: var(--font-weight-regular); min-height: var(--input-height); padding: var(--space-2) var(--space-3); border-radius: var(--input-radius);
+  border: var(--border-width-thin) solid var(--input-border); background: var(--input-bg); color: var(--color-text-default); width: 100%; }
+.field textarea { min-height: 120px; resize: vertical; }
+.hint { font-size: var(--font-size-sm); color: var(--color-text-muted); font-weight: var(--font-weight-regular); }
+.card { background: var(--card-bg); border: var(--border-width-thin) solid var(--card-border); border-radius: var(--card-radius); padding: var(--card-padding); }
+.seg { display: inline-flex; padding: var(--space-1); background: var(--color-surface-sunken); border-radius: var(--radius-md); gap: var(--space-1); }
+.seg button { font: inherit; font-size: var(--font-size-sm); min-height: var(--size-control-sm); padding: 0 var(--space-4); border: 0; border-radius: var(--radius-sm); background: none; color: var(--color-text-muted); cursor: pointer; }
+.seg button[aria-pressed="true"] { background: var(--color-surface-raised); color: var(--color-text-default); box-shadow: var(--shadow-1); font-weight: var(--font-weight-semibold); }
+table { border-collapse: collapse; width: 100%; font-size: var(--font-size-sm); }
+th, td { text-align: left; padding: var(--space-3); border-bottom: var(--border-width-thin) solid var(--color-border-subtle); }
+th { font-weight: var(--font-weight-semibold); color: var(--color-text-muted); font-size: var(--font-size-xs); letter-spacing: var(--font-tracking-label); text-transform: uppercase; }
+.tag { display: inline-block; font-size: var(--font-size-xs); padding: var(--space-1) var(--space-2); border-radius: var(--radius-sm); background: var(--color-status-info-bg); color: var(--color-status-info-text); font-weight: var(--font-weight-semibold); }
+.tag--ok { background: var(--color-status-success-bg); color: var(--color-status-success-text); }
+.tag--warn { background: var(--color-status-warning-bg); color: var(--color-status-warning-text); }
+.tap { display: inline-flex; align-items: center; min-block-size: var(--size-target-min); }
+input[type=radio], input[type=checkbox] { inline-size: var(--size-target-min); block-size: var(--size-target-min); margin: 0; accent-color: var(--color-action-primary); }
+
+.hero { display: grid; grid-template-columns: 1.05fr 1fr; gap: var(--space-12); align-items: center; padding-block: var(--space-12) var(--space-16); }
+.hero__img { aspect-ratio: 1; border-radius: var(--radius-2xl); overflow: hidden; }
+.facts { display: grid; grid-template-columns: repeat(3, auto); gap: var(--space-6); margin: var(--space-8) 0 0; padding-top: var(--space-6); border-top: var(--border-width-thin) solid var(--color-border-default); }
+.facts dt { font-size: var(--font-size-xs); color: var(--color-text-muted); } .facts dd { margin: var(--space-1) 0 0; font-weight: var(--font-weight-semibold); }
+.menu { display: grid; grid-template-columns: 220px 1fr; gap: var(--space-4) var(--space-12); }
+.menu__head { grid-column: 1 / -1; display: grid; gap: var(--space-3); }
+.menu__cats { display: grid; gap: var(--space-1); align-content: start; position: sticky; top: calc(var(--ui-header-h, 64px) + var(--space-4)); }
+.menu__cats a { padding: var(--space-2) var(--space-3); border-radius: var(--radius-md); color: var(--color-text-default); text-decoration: none; font-weight: var(--font-weight-medium); }
+.menu__cats a[aria-current] { background: var(--color-surface-raised); box-shadow: var(--shadow-1); }
+.menu__list { list-style: none; margin: 0; padding: 0; }
+.mitem { display: flex; justify-content: space-between; gap: var(--space-6); padding-block: var(--space-5); border-bottom: var(--border-width-thin) dashed var(--color-border-default); }
+.mitem h3 { font-family: var(--font-family-sans); } .mitem p { margin-top: var(--space-1); }
+.price { font-weight: var(--font-weight-bold); white-space: nowrap; }
+.book { display: grid; grid-template-columns: 1fr 2fr; gap: var(--space-8); align-items: end; }
+.book__form { display: grid; grid-template-columns: repeat(3, 1fr) auto; gap: var(--space-3); align-items: end; }
+.locs { display: grid; grid-template-columns: repeat(2, 1fr); gap: var(--space-6); margin-top: var(--space-6); }
+.story blockquote { font-family: var(--font-family-display); font-size: clamp(var(--font-size-xl), 3vw, var(--font-size-3xl)); line-height: var(--font-line-height-snug); margin: 0 0 var(--space-4); max-width: 30ch; }
+@media (max-width: 860px) { .hero, .book, .book__form, .locs { grid-template-columns: 1fr; } .hero__img { order: -1; aspect-ratio: 4 / 3; } .menu { grid-template-columns: 1fr; }
+  .menu__cats { position: static; display: flex; overflow-x: auto; } .facts { grid-template-columns: 1fr 1fr; } }
+</style></head>
+<body class="ui-root">
+<svg xmlns="http://www.w3.org/2000/svg" style="display:none">
+<!-- webapp-ui-design icons — tự vẽ, lưới 24px, nét 1.75, đầu tròn. MIT / CC-BY-4.0. Dùng: <svg class="ui-icon"><use href="icons.svg#i-menu"/></svg> -->
+<symbol id="i-menu" viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16"/></symbol>
+<symbol id="i-close" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></symbol>
+<symbol id="i-chevron-down" viewBox="0 0 24 24"><path d="M6 9l6 6 6-6"/></symbol>
+<symbol id="i-chevron-right" viewBox="0 0 24 24"><path d="M9 6l6 6-6 6"/></symbol>
+<symbol id="i-chevron-left" viewBox="0 0 24 24"><path d="M15 6l-6 6 6 6"/></symbol>
+<symbol id="i-arrow-right" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></symbol>
+<symbol id="i-arrow-up" viewBox="0 0 24 24"><path d="M12 19V5M6 11l6-6 6 6"/></symbol>
+<symbol id="i-search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="6.5"/><path d="M16 16l4 4"/></symbol>
+<symbol id="i-user" viewBox="0 0 24 24"><circle cx="12" cy="8" r="3.5"/><path d="M5 20c.8-3.5 3.6-5.5 7-5.5s6.2 2 7 5.5"/></symbol>
+<symbol id="i-cart" viewBox="0 0 24 24"><path d="M3 4h2l2.2 11h10.6L20 8H6.2"/><circle cx="9" cy="19.5" r="1.2"/><circle cx="17" cy="19.5" r="1.2"/></symbol>
+<symbol id="i-phone" viewBox="0 0 24 24"><path d="M6.5 3.5h3l1.5 4-2 1.3a11 11 0 005.2 5.2l1.3-2 4 1.5v3a2 2 0 01-2 2A16 16 0 014.5 5.5a2 2 0 012-2z"/></symbol>
+<symbol id="i-map-pin" viewBox="0 0 24 24"><path d="M12 21s-6.5-6-6.5-11a6.5 6.5 0 0113 0c0 5-6.5 11-6.5 11z"/><circle cx="12" cy="10" r="2.3"/></symbol>
+<symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 2"/></symbol>
+<symbol id="i-calendar" viewBox="0 0 24 24"><rect x="3.5" y="5" width="17" height="15" rx="2"/><path d="M3.5 10h17M8 3v4M16 3v4"/></symbol>
+<symbol id="i-check" viewBox="0 0 24 24"><path d="M5 12.5l4.2 4.2L19 7"/></symbol>
+<symbol id="i-info" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><path d="M12 11v5M12 8h.01"/></symbol>
+<symbol id="i-alert" viewBox="0 0 24 24"><path d="M12 4l9 16H3z"/><path d="M12 10v4M12 17h.01"/></symbol>
+<symbol id="i-gift" viewBox="0 0 24 24"><rect x="4" y="9" width="16" height="11" rx="1.5"/><path d="M4 13h16M12 9v11M12 9c-1.5-3-5-3.5-5-1.2C7 9 9 9 12 9zm0 0c1.5-3 5-3.5 5-1.2C17 9 15 9 12 9z"/></symbol>
+<symbol id="i-mail" viewBox="0 0 24 24"><rect x="3.5" y="5.5" width="17" height="13" rx="2"/><path d="M4 7l8 6 8-6"/></symbol>
+<symbol id="i-copy" viewBox="0 0 24 24"><rect x="8.5" y="8.5" width="11" height="11" rx="2"/><path d="M15.5 8.5V6a1.5 1.5 0 00-1.5-1.5H6A1.5 1.5 0 004.5 6v8A1.5 1.5 0 006 15.5h2.5"/></symbol>
+<symbol id="i-more" viewBox="0 0 24 24"><circle cx="6" cy="12" r="1.3"/><circle cx="12" cy="12" r="1.3"/><circle cx="18" cy="12" r="1.3"/></symbol>
+<symbol id="i-edit" viewBox="0 0 24 24"><path d="M4 20h4l10.5-10.5a2.1 2.1 0 00-3-3L5 17v3z"/></symbol>
+<symbol id="i-trash" viewBox="0 0 24 24"><path d="M4.5 7h15M9.5 7V4.5h5V7M6.5 7l1 13h9l1-13"/></symbol>
+<symbol id="i-truck" viewBox="0 0 24 24"><path d="M3 6.5h11v9H3zM14 10h4l3 3v2.5h-7"/><circle cx="7" cy="17.5" r="1.8"/><circle cx="17.5" cy="17.5" r="1.8"/></symbol>
+<symbol id="i-heart" viewBox="0 0 24 24"><path d="M12 20s-7.5-4.6-7.5-10A4.2 4.2 0 0112 7.6 4.2 4.2 0 0119.5 10c0 5.4-7.5 10-7.5 10z"/></symbol>
+<symbol id="i-star" viewBox="0 0 24 24"><path d="M12 3.8l2.5 5.2 5.6.7-4.1 3.9 1 5.6L12 16.5l-5 2.7 1-5.6-4.1-3.9 5.6-.7z"/></symbol>
+<symbol id="i-globe" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><path d="M3.5 12h17M12 3.5c2.5 2.7 2.5 14.3 0 17M12 3.5c-2.5 2.7-2.5 14.3 0 17"/></symbol>
+<symbol id="i-zoom-in" viewBox="0 0 24 24"><circle cx="11" cy="11" r="6.5"/><path d="M16 16l4 4M11 8.5v5M8.5 11h5"/></symbol>
+<symbol id="i-leaf" viewBox="0 0 24 24"><path d="M5 19c0-8 5-13 14-14-1 9-6 14-14 14zM5 19l7-7"/></symbol>
+<symbol id="i-flame" viewBox="0 0 24 24"><path d="M12 21c3.6 0 6-2.4 6-5.6 0-3.9-3.4-5.5-4-9.4-2.4 1.6-3.4 3.9-3.2 6-1-.6-1.8-1.7-2-3-1.8 1.8-2.8 4-2.8 6.4C6 18.6 8.4 21 12 21z"/></symbol>
+<symbol id="i-shield" viewBox="0 0 24 24"><path d="M12 3.5l7 2.8v5.4c0 4.3-3 7.6-7 8.8-4-1.2-7-4.5-7-8.8V6.3z"/><path d="M9 12l2.2 2.2L15.5 10"/></symbol>
+<symbol id="i-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="3.8"/><path d="M12 3v2M12 19v2M3 12h2M19 12h2M5.6 5.6l1.4 1.4M17 17l1.4 1.4M5.6 18.4L7 17M17 7l1.4-1.4"/></symbol>
+<symbol id="i-moon" viewBox="0 0 24 24"><path d="M19.5 14.5A7.5 7.5 0 019.5 4.5a7.5 7.5 0 1010 10z"/></symbol>
+</svg>
+
+<a class="ui-skip" href="#main">Bỏ qua tới nội dung</a>
+
+<header class="ui-header" data-headroom><div class="wrap"><nav class="ui-nav ui-nav--centered" aria-label="Chính">
+  <ul class="ui-nav__links"><li><a class="ui-nav__link" href="#menu">Thực đơn</a></li><li><a class="ui-nav__link" href="#chi-nhanh">Chi nhánh</a></li><li><a class="ui-nav__link" href="#chuyen">Câu chuyện</a></li></ul>
+  <a class="ui-nav__logo" href="#">Bếp Nhà Sen</a>
+  <div class="ui-nav__end"><a class="ui-btn ui-btn--outline ui-hide-sm" href="#dat-ban">Đặt bàn</a><a id="order" class="ui-btn ui-btn--primary" href="#menu">Đặt món</a></div>
+</nav></div></header>
+<main id="main">
+<section class="hero wrap">
+  <div class="hero__text stack">
+    <p class="eyebrow">Phở Nam Định · từ 1998</p>
+    <h1>Phở bò Nam Định, nấu từ 4 giờ sáng</h1>
+    <p class="lead">Nước dùng hầm 12 tiếng, bánh phở tráng mỗi ngày tại bếp. Đặt trực tiếp ở đây rẻ hơn app giao hàng 15%.</p>
+    <div class="row"><a class="ui-btn ui-btn--primary ui-btn--lg" href="#menu">Đặt món giao tận nơi</a><a class="ui-btn ui-btn--link" href="#dat-ban">Đặt bàn cho nhóm</a></div>
+    <dl class="facts"><div><dt>Hôm nay</dt><dd class="num">6:00–22:00</dd></div><div><dt>Giao trong</dt><dd>25–35 phút, Q.1 &amp; Q.3</dd></div><div><dt>Gọi</dt><dd><a href="tel:02838221234" class="num tap">028 3822 1234</a></dd></div></dl>
+  </div>
+  <div class="hero__img"><svg class="art" viewBox="0 0 600 600" role="img" aria-label="Bát phở bò" preserveAspectRatio="xMidYMid slice">
+<rect width="600" height="600" fill="var(--color-surface-sunken)"/><circle cx="300" cy="320" r="220" fill="var(--color-surface-raised)"/>
+<circle cx="300" cy="320" r="178" fill="var(--color-data-3)"/><path d="M160 300 C220 260 380 260 440 300" stroke="var(--color-surface-raised)" stroke-width="10" fill="none" stroke-linecap="round"/>
+<path d="M170 340 C240 300 360 300 430 340" stroke="var(--color-surface-raised)" stroke-width="10" fill="none" stroke-linecap="round"/>
+<circle cx="230" cy="260" r="34" fill="var(--color-data-4)"/><circle cx="370" cy="380" r="28" fill="var(--color-data-4)"/><g fill="var(--color-data-6)"><circle cx="330" cy="250" r="12"/><circle cx="350" cy="270" r="10"/><circle cx="250" cy="390" r="12"/></g>
+<rect x="420" y="80" width="12" height="260" rx="6" transform="rotate(25 426 210)" fill="var(--color-text-default)"/><rect x="446" y="86" width="12" height="260" rx="6" transform="rotate(25 452 216)" fill="var(--color-text-default)"/></svg></div>
+</section>
+<section id="menu" class="sec sec--tint"><div class="wrap menu">
+  <div class="menu__head"><h2>Thực đơn</h2><p class="muted">Giá đã gồm VAT. Phí giao 15.000 ₫, miễn phí từ 200.000 ₫.</p>
+    <div class="ui-chips ui-chips--scroll" role="group" aria-label="Lọc món"><button class="ui-chip" aria-pressed="false"><svg class="ui-icon ui-icon--sm" aria-hidden="true"><use href="#i-leaf"/></svg> Chay</button><button class="ui-chip" aria-pressed="false"><svg class="ui-icon ui-icon--sm" aria-hidden="true"><use href="#i-flame"/></svg> Cay</button><button class="ui-chip" aria-pressed="false">Dưới 70.000 ₫</button></div></div>
+  <nav class="menu__cats" aria-label="Nhóm món"><a href="#menu" aria-current="true">Phở</a><a href="#menu">Ăn kèm</a><a href="#menu">Đồ uống</a></nav>
+  <ul class="menu__list"><li class="mitem"><div><h3>Phở bò tái lăn</h3><p class="muted">Thịt bò xào gừng tỏi, nước dùng xương 12 tiếng</p> <span class="tag">Món bán chạy</span></div><span class="price num">75.000 ₫</span></li><li class="mitem"><div><h3>Phở gà ta</h3><p class="muted">Gà ta luộc lá chanh, mỡ gà phi hành</p></div><span class="price num">70.000 ₫</span></li><li class="mitem"><div><h3>Phở chay nấm</h3><p class="muted">Nước dùng rau củ, nấm đùi gà, đậu hũ non</p> <span class="tag tag--ok">Chay</span></div><span class="price num">65.000 ₫</span></li><li class="mitem"><div><h3>Phở trộn</h3><p class="muted">Bánh phở, bò tái, rau thơm, lạc rang, nước sốt chua ngọt</p> <span class="tag">Cay vừa</span></div><span class="price num">80.000 ₫</span></li><li class="mitem"><div><h3>Quẩy giòn</h3><p class="muted">Hai chiếc, chiên trong ngày</p></div><span class="price num">10.000 ₫</span></li><li class="mitem"><div><h3>Trà đá chanh</h3><p class="muted">Trà nhài, chanh vàng</p></div><span class="price num">15.000 ₫</span></li></ul>
+</div></section>
+<section id="dat-ban" class="sec"><div class="wrap book">
+  <div class="stack"><h2>Đặt bàn</h2><p class="muted">Nhóm từ 8 người vui lòng gọi trước. Giữ bàn 15 phút.</p></div>
+  <form class="book__form" onsubmit="event.preventDefault();UIKit.toast('Đã giữ bàn 4 người lúc 19:00, Thứ Bảy 28/11')">
+    <label class="field">Ngày<input type="date" value="2026-11-28"></label>
+    <label class="field">Giờ<select><option>18:00</option><option selected>19:00</option><option>20:00</option></select></label>
+    <label class="field">Số người<select><option>2</option><option selected>4</option><option>6</option></select></label>
+    <button class="ui-btn ui-btn--primary ui-btn--lg">Giữ bàn</button></form>
+</div></section>
+<section id="chi-nhanh" class="sec sec--tint"><div class="wrap"><h2>Chi nhánh</h2><div class="locs">
+  <article class="card stack"><h3>Lý Tự Trọng, Q.1</h3><p class="muted"><svg class="ui-icon ui-icon--sm" aria-hidden="true"><use href="#i-map-pin"/></svg> 12 Lý Tự Trọng, P. Bến Nghé</p><p class="num"><svg class="ui-icon ui-icon--sm" aria-hidden="true"><use href="#i-clock"/></svg> 6:00–22:00 hằng ngày</p><div class="row"><a class="ui-btn ui-btn--outline ui-btn--sm" href="tel:02838221234"><svg class="ui-icon ui-icon--sm" aria-hidden="true"><use href="#i-phone"/></svg> Gọi</a><a class="ui-btn ui-btn--ghost ui-btn--sm" href="#">Chỉ đường</a></div></article>
+  <article class="card stack"><h3>Võ Văn Tần, Q.3</h3><p class="muted"><svg class="ui-icon ui-icon--sm" aria-hidden="true"><use href="#i-map-pin"/></svg> 88 Võ Văn Tần, P. Võ Thị Sáu</p><p class="num"><svg class="ui-icon ui-icon--sm" aria-hidden="true"><use href="#i-clock"/></svg> 6:00–14:00 · 17:00–22:00</p><div class="row"><a class="ui-btn ui-btn--outline ui-btn--sm" href="tel:02839301234"><svg class="ui-icon ui-icon--sm" aria-hidden="true"><use href="#i-phone"/></svg> Gọi</a><a class="ui-btn ui-btn--ghost ui-btn--sm" href="#">Chỉ đường</a></div></article>
+</div></div></section>
+<section id="chuyen" class="sec"><div class="wrap story"><p class="eyebrow">Câu chuyện</p><blockquote>“Bố tôi mở hàng phở ở Nam Định năm 1998 với một nồi nước dùng. Bây giờ vẫn là một nồi mỗi sáng, chỉ to hơn.”</blockquote><p class="muted">— Trần Gia Huy, chủ bếp</p></div></section>
+</main>
+<footer class="ui-footer ui-footer--local"><div class="wrap"><div class="ui-footer__grid">
+<div><a class="ui-nav__logo" href="#">Bếp Nhà Sen</a></div><div><h3>Thực đơn</h3><ul><li><a href="#">Phở</a></li><li><a href="#">Ăn kèm</a></li><li><a href="#">Đồ uống</a></li></ul></div><div><h3>Hỗ trợ</h3><ul><li><a href="#">Giao hàng</a></li><li><a href="#">Hoá đơn VAT</a></li><li><a href="#">Liên hệ</a></li></ul></div><div><h3>Giờ mở cửa</h3><dl class="ui-hours"><dt class="is-today">Hôm nay</dt><dd class="is-today">6:00–22:00</dd><dt>Cả tuần</dt><dd>6:00–22:00</dd></dl></div></div>
+<div class="ui-footer__legal"><span>© 2026 Bếp Nhà Sen (giả định cho ví dụ)</span><span><a href="#">Điều khoản</a> · <a href="#">Quyền riêng tư</a> · <a href="#" data-ui-cookie-settings>Cài đặt cookie</a></span></div></div></footer>
+<div class="ui-cta-bar" data-ui-cta-bar="#order"><a class="ui-btn ui-btn--outline" href="#dat-ban">Đặt bàn</a><a class="ui-btn ui-btn--primary" href="#menu">Đặt món</a></div>
+<script src="../../../skill/kit/kit.js"></script><script>UIKit.init()</script>
+</body></html>

@@ -1,0 +1,102 @@
+{
+  "$description": "Fintech trust: xanh navy, số liệu tabular, màu tăng/giảm có token riêng (bảng giá chứng khoán VN: xanh tăng, đỏ giảm, vàng tham chiếu, tím trần, xanh lam sàn).",
+  "color": {
+    "$type": "color",
+    "action": {
+      "primary": {
+        "$value": "{color.blue.800}"
+      },
+      "primary-hover": {
+        "$value": "{color.blue.900}"
+      },
+      "on-primary": {
+        "$value": "{color.neutral.0}"
+      }
+    },
+    "text": {
+      "link": {
+        "$value": "{color.blue.800}"
+      }
+    },
+    "focus": {
+      "ring": {
+        "$value": "{color.blue.700}"
+      }
+    },
+    "finance": {
+      "gain": {
+        "$value": "{color.green.700}"
+      },
+      "loss": {
+        "$value": "{color.red.700}"
+      },
+      "reference": {
+        "$value": "{color.amber.700}"
+      },
+      "ceiling": {
+        "$value": "{color.violet.700}"
+      },
+      "floor": {
+        "$value": "{color.teal.700}"
+      }
+    }
+  },
+  "radius": {
+    "$type": "dimension",
+    "md": {
+      "$value": "8px"
+    },
+    "lg": {
+      "$value": "12px"
+    }
+  },
+  "$extensions": {
+    "dev.uid": {
+      "themes": {
+        "dark": {
+          "color": {
+            "$type": "color",
+            "action": {
+              "primary": {
+                "$value": "{color.blue.400}"
+              },
+              "primary-hover": {
+                "$value": "{color.blue.300}"
+              },
+              "on-primary": {
+                "$value": "{color.neutral.950}"
+              }
+            },
+            "text": {
+              "link": {
+                "$value": "{color.blue.300}"
+              }
+            },
+            "focus": {
+              "ring": {
+                "$value": "{color.blue.400}"
+              }
+            },
+            "finance": {
+              "gain": {
+                "$value": "{color.green.400}"
+              },
+              "loss": {
+                "$value": "{color.red.400}"
+              },
+              "reference": {
+                "$value": "{color.amber.400}"
+              },
+              "ceiling": {
+                "$value": "{color.violet.400}"
+              },
+              "floor": {
+                "$value": "{color.teal.400}"
+              }
+            }
+          }
+        }
+      }
+    }
+  }
+}

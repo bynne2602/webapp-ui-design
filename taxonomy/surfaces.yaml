@@ -1,0 +1,8 @@
+version: 1
+values:
+  website:     {name: "Website (marketing, nội dung)"}
+  web-app:     {name: "Web app"}
+  pwa:         {name: "Progressive Web App"}
+  native-app:  {name: "Ứng dụng native di động"}
+  desktop-app: {name: "Ứng dụng desktop"}
+aliases: {landing: website, site: website, saas: web-app, app: native-app, "mobile-app": native-app, electron: desktop-app}

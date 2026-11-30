@@ -1,0 +1,22 @@
+id: navigation
+title: Header dính & mega menu — site thật (link-only)
+entities:
+- cmp.dropdown-menu
+- cmp.mega-menu
+- cmp.navbar
+- ptn.sticky-header
+items:
+- ref: ref-000082
+  note: 'header dính desktop: nav + tìm kiếm + utility (ví dụ tốt)'
+- ref: ref-000083
+  note: header dính mobile gọn, tỉ lệ nội dung/khung ~13:1
+- ref: ref-000084
+  note: header bán dính, tốc độ ẩn/hiện gần tốc độ cuộn
+- ref: ref-000085
+  note: thanh dính > 5 mục dùng menu tràn
+- ref: ref-000086
+  note: mega menu 5 nhóm dễ quét
+- ref: ref-000087
+  note: mega menu có ảnh sản phẩm giúp so sánh
+- ref: ref-000088
+  note: mega menu danh mục nhiều cấp (Baymard examples)

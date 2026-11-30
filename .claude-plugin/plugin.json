@@ -1,0 +1,19 @@
+{
+  "name": "webapp-ui-design",
+  "version": "3.1.0",
+  "description": "Bộ quy chuẩn thiết kế UI và đồ hoạ cho web, iOS, Android, tablet, desktop: luật có mã, ví dụ đúng/sai, nguồn chính thống, dữ liệu từ site thật.",
+  "author": {
+    "name": "bynne2602"
+  },
+  "license": "MIT",
+  "keywords": [
+    "ui",
+    "design-system",
+    "design-tokens",
+    "accessibility",
+    "skill"
+  ],
+  "skills": "./.claude/skills/",
+  "homepage": "https://github.com/bynne2602/webapp-ui-design",
+  "repository": "https://github.com/bynne2602/webapp-ui-design"
+}

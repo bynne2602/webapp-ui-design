@@ -1,0 +1,133 @@
+<!doctype html>
+<html lang="vi">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Phố Cổ 1930 — khách sạn nhỏ ở Hàng Bạc</title>
+<!-- Golden screen: khách sạn × luxe: logo giữa, form đặt phòng dính có tổng giá gồm thuế, phòng 4:5 + CTA gạch chân Nội dung giả định cho ví dụ. -->
+<link rel="stylesheet" href="../../../tokens/exports/luxe/tokens.css">
+<link rel="stylesheet" href="../../../skill/kit/kit.css">
+<style>
+body { margin: 0; }
+.wrap { width: min(100% - 2 * var(--space-gutter), var(--size-container-xl)); margin-inline: auto; }
+.sec { padding-block: clamp(var(--space-12), 8vw, var(--space-24)); }
+.sec--tint { background: var(--color-bg-subtle); }
+.eyebrow { font-size: var(--font-size-xs); letter-spacing: var(--font-tracking-label); text-transform: uppercase; color: var(--color-text-muted); font-weight: var(--font-weight-semibold); margin: 0 0 var(--space-3); }
+h1, h2, h3 { font-family: var(--font-family-display); line-height: var(--font-line-height-tight); margin: 0; letter-spacing: var(--font-tracking-tight); }
+h1 { font-size: clamp(var(--font-size-4xl), 5.5vw, var(--font-size-6xl)); }
+h2 { font-size: clamp(var(--font-size-2xl), 3.2vw, var(--font-size-4xl)); }
+h3 { font-size: var(--font-size-lg); line-height: var(--font-line-height-snug); }
+p { margin: 0; }
+.muted { color: var(--color-text-muted); }
+.lead { font-size: var(--font-size-lg); color: var(--color-text-muted); max-width: 60ch; }
+.stack > * + * { margin-top: var(--space-4); }
+.row { display: flex; flex-wrap: wrap; gap: var(--space-3); align-items: center; }
+.num { font-variant-numeric: tabular-nums; }
+td.num, b.num, output.num, strong.num, dd.num, span.num:not(.hint) { white-space: nowrap; }
+.ui-footer h3 { font-family: var(--font-family-sans); letter-spacing: normal; font-weight: var(--font-weight-semibold); }
+.art { display: block; width: 100%; height: 100%; }
+.field { display: grid; gap: var(--space-1); font-size: var(--font-size-sm); font-weight: var(--font-weight-medium); }
+.field input, .field select, .field textarea { font: inherit; font-weight: var(--font-weight-regular); min-height: var(--input-height); padding: var(--space-2) var(--space-3); border-radius: var(--input-radius);
+  border: var(--border-width-thin) solid var(--input-border); background: var(--input-bg); color: var(--color-text-default); width: 100%; }
+.field textarea { min-height: 120px; resize: vertical; }
+.hint { font-size: var(--font-size-sm); color: var(--color-text-muted); font-weight: var(--font-weight-regular); }
+.card { background: var(--card-bg); border: var(--border-width-thin) solid var(--card-border); border-radius: var(--card-radius); padding: var(--card-padding); }
+.seg { display: inline-flex; padding: var(--space-1); background: var(--color-surface-sunken); border-radius: var(--radius-md); gap: var(--space-1); }
+.seg button { font: inherit; font-size: var(--font-size-sm); min-height: var(--size-control-sm); padding: 0 var(--space-4); border: 0; border-radius: var(--radius-sm); background: none; color: var(--color-text-muted); cursor: pointer; }
+.seg button[aria-pressed="true"] { background: var(--color-surface-raised); color: var(--color-text-default); box-shadow: var(--shadow-1); font-weight: var(--font-weight-semibold); }
+table { border-collapse: collapse; width: 100%; font-size: var(--font-size-sm); }
+th, td { text-align: left; padding: var(--space-3); border-bottom: var(--border-width-thin) solid var(--color-border-subtle); }
+th { font-weight: var(--font-weight-semibold); color: var(--color-text-muted); font-size: var(--font-size-xs); letter-spacing: var(--font-tracking-label); text-transform: uppercase; }
+.tag { display: inline-block; font-size: var(--font-size-xs); padding: var(--space-1) var(--space-2); border-radius: var(--radius-sm); background: var(--color-status-info-bg); color: var(--color-status-info-text); font-weight: var(--font-weight-semibold); }
+.tag--ok { background: var(--color-status-success-bg); color: var(--color-status-success-text); }
+.tag--warn { background: var(--color-status-warning-bg); color: var(--color-status-warning-text); }
+.tap { display: inline-flex; align-items: center; min-block-size: var(--size-target-min); }
+input[type=radio], input[type=checkbox] { inline-size: var(--size-target-min); block-size: var(--size-target-min); margin: 0; accent-color: var(--color-action-primary); }
+
+.hhero { position: relative; }
+.hhero__img { height: min(56vh, 520px); overflow: hidden; }
+.hhero__text { padding-block: var(--space-12) var(--space-8); max-width: var(--size-container-md); text-align: center; display: grid; justify-items: center; gap: var(--space-3); }
+.hhero h1 { font-weight: var(--font-weight-regular); }
+.booking { display: grid; grid-template-columns: 1fr 1fr 1.2fr auto auto; gap: var(--space-4); align-items: end; padding: var(--space-5); background: var(--color-surface-raised);
+  border: var(--border-width-thin) solid var(--color-border-default); position: sticky; top: calc(var(--ui-header-h, 64px) + var(--space-2)); z-index: 20; box-shadow: var(--shadow-2); }
+.booking__price { display: grid; } .booking__price strong { font-size: var(--font-size-lg); }
+.shead { display: flex; justify-content: space-between; align-items: end; gap: var(--space-6); flex-wrap: wrap; margin-bottom: var(--space-8); }
+.rooms { display: grid; grid-template-columns: repeat(4, 1fr); gap: var(--space-6); }
+.room { display: grid; gap: var(--space-2); align-content: start; }
+.room__img { aspect-ratio: 4 / 5; padding: 0; border: 0; overflow: hidden; cursor: zoom-in; background: none; margin-bottom: var(--space-2); }
+.room h3 { font-weight: var(--font-weight-regular); font-size: var(--font-size-xl); }
+.quote blockquote { font-family: var(--font-family-display); font-size: clamp(var(--font-size-xl), 3vw, var(--font-size-3xl)); margin: 0 0 var(--space-4); max-width: 32ch; line-height: var(--font-line-height-snug); }
+@media (max-width: 1000px) { .rooms { grid-template-columns: 1fr 1fr; } .booking { grid-template-columns: 1fr 1fr; position: static; } .booking .ui-btn { grid-column: 1 / -1; } }
+@media (max-width: 560px) { .rooms { grid-template-columns: none; grid-auto-flow: column; grid-auto-columns: 78%; overflow-x: auto; scroll-snap-type: x mandatory; padding-bottom: var(--space-3); } .room { scroll-snap-align: start; } .hhero__img { height: 34vh; } }
+</style></head>
+<body class="ui-root">
+<svg xmlns="http://www.w3.org/2000/svg" style="display:none">
+<!-- webapp-ui-design icons — tự vẽ, lưới 24px, nét 1.75, đầu tròn. MIT / CC-BY-4.0. Dùng: <svg class="ui-icon"><use href="icons.svg#i-menu"/></svg> -->
+<symbol id="i-menu" viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16"/></symbol>
+<symbol id="i-close" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></symbol>
+<symbol id="i-chevron-down" viewBox="0 0 24 24"><path d="M6 9l6 6 6-6"/></symbol>
+<symbol id="i-chevron-right" viewBox="0 0 24 24"><path d="M9 6l6 6-6 6"/></symbol>
+<symbol id="i-chevron-left" viewBox="0 0 24 24"><path d="M15 6l-6 6 6 6"/></symbol>
+<symbol id="i-arrow-right" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></symbol>
+<symbol id="i-arrow-up" viewBox="0 0 24 24"><path d="M12 19V5M6 11l6-6 6 6"/></symbol>
+<symbol id="i-search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="6.5"/><path d="M16 16l4 4"/></symbol>
+<symbol id="i-user" viewBox="0 0 24 24"><circle cx="12" cy="8" r="3.5"/><path d="M5 20c.8-3.5 3.6-5.5 7-5.5s6.2 2 7 5.5"/></symbol>
+<symbol id="i-cart" viewBox="0 0 24 24"><path d="M3 4h2l2.2 11h10.6L20 8H6.2"/><circle cx="9" cy="19.5" r="1.2"/><circle cx="17" cy="19.5" r="1.2"/></symbol>
+<symbol id="i-phone" viewBox="0 0 24 24"><path d="M6.5 3.5h3l1.5 4-2 1.3a11 11 0 005.2 5.2l1.3-2 4 1.5v3a2 2 0 01-2 2A16 16 0 014.5 5.5a2 2 0 012-2z"/></symbol>
+<symbol id="i-map-pin" viewBox="0 0 24 24"><path d="M12 21s-6.5-6-6.5-11a6.5 6.5 0 0113 0c0 5-6.5 11-6.5 11z"/><circle cx="12" cy="10" r="2.3"/></symbol>
+<symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 2"/></symbol>
+<symbol id="i-calendar" viewBox="0 0 24 24"><rect x="3.5" y="5" width="17" height="15" rx="2"/><path d="M3.5 10h17M8 3v4M16 3v4"/></symbol>
+<symbol id="i-check" viewBox="0 0 24 24"><path d="M5 12.5l4.2 4.2L19 7"/></symbol>
+<symbol id="i-info" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><path d="M12 11v5M12 8h.01"/></symbol>
+<symbol id="i-alert" viewBox="0 0 24 24"><path d="M12 4l9 16H3z"/><path d="M12 10v4M12 17h.01"/></symbol>
+<symbol id="i-gift" viewBox="0 0 24 24"><rect x="4" y="9" width="16" height="11" rx="1.5"/><path d="M4 13h16M12 9v11M12 9c-1.5-3-5-3.5-5-1.2C7 9 9 9 12 9zm0 0c1.5-3 5-3.5 5-1.2C17 9 15 9 12 9z"/></symbol>
+<symbol id="i-mail" viewBox="0 0 24 24"><rect x="3.5" y="5.5" width="17" height="13" rx="2"/><path d="M4 7l8 6 8-6"/></symbol>
+<symbol id="i-copy" viewBox="0 0 24 24"><rect x="8.5" y="8.5" width="11" height="11" rx="2"/><path d="M15.5 8.5V6a1.5 1.5 0 00-1.5-1.5H6A1.5 1.5 0 004.5 6v8A1.5 1.5 0 006 15.5h2.5"/></symbol>
+<symbol id="i-more" viewBox="0 0 24 24"><circle cx="6" cy="12" r="1.3"/><circle cx="12" cy="12" r="1.3"/><circle cx="18" cy="12" r="1.3"/></symbol>
+<symbol id="i-edit" viewBox="0 0 24 24"><path d="M4 20h4l10.5-10.5a2.1 2.1 0 00-3-3L5 17v3z"/></symbol>
+<symbol id="i-trash" viewBox="0 0 24 24"><path d="M4.5 7h15M9.5 7V4.5h5V7M6.5 7l1 13h9l1-13"/></symbol>
+<symbol id="i-truck" viewBox="0 0 24 24"><path d="M3 6.5h11v9H3zM14 10h4l3 3v2.5h-7"/><circle cx="7" cy="17.5" r="1.8"/><circle cx="17.5" cy="17.5" r="1.8"/></symbol>
+<symbol id="i-heart" viewBox="0 0 24 24"><path d="M12 20s-7.5-4.6-7.5-10A4.2 4.2 0 0112 7.6 4.2 4.2 0 0119.5 10c0 5.4-7.5 10-7.5 10z"/></symbol>
+<symbol id="i-star" viewBox="0 0 24 24"><path d="M12 3.8l2.5 5.2 5.6.7-4.1 3.9 1 5.6L12 16.5l-5 2.7 1-5.6-4.1-3.9 5.6-.7z"/></symbol>
+<symbol id="i-globe" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><path d="M3.5 12h17M12 3.5c2.5 2.7 2.5 14.3 0 17M12 3.5c-2.5 2.7-2.5 14.3 0 17"/></symbol>
+<symbol id="i-zoom-in" viewBox="0 0 24 24"><circle cx="11" cy="11" r="6.5"/><path d="M16 16l4 4M11 8.5v5M8.5 11h5"/></symbol>
+<symbol id="i-leaf" viewBox="0 0 24 24"><path d="M5 19c0-8 5-13 14-14-1 9-6 14-14 14zM5 19l7-7"/></symbol>
+<symbol id="i-flame" viewBox="0 0 24 24"><path d="M12 21c3.6 0 6-2.4 6-5.6 0-3.9-3.4-5.5-4-9.4-2.4 1.6-3.4 3.9-3.2 6-1-.6-1.8-1.7-2-3-1.8 1.8-2.8 4-2.8 6.4C6 18.6 8.4 21 12 21z"/></symbol>
+<symbol id="i-shield" viewBox="0 0 24 24"><path d="M12 3.5l7 2.8v5.4c0 4.3-3 7.6-7 8.8-4-1.2-7-4.5-7-8.8V6.3z"/><path d="M9 12l2.2 2.2L15.5 10"/></symbol>
+<symbol id="i-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="3.8"/><path d="M12 3v2M12 19v2M3 12h2M19 12h2M5.6 5.6l1.4 1.4M17 17l1.4 1.4M5.6 18.4L7 17M17 7l1.4-1.4"/></symbol>
+<symbol id="i-moon" viewBox="0 0 24 24"><path d="M19.5 14.5A7.5 7.5 0 019.5 4.5a7.5 7.5 0 1010 10z"/></symbol>
+</svg>
+
+<a class="ui-skip" href="#main">Bỏ qua tới nội dung</a>
+
+<header class="ui-header"><div class="wrap"><nav class="ui-nav ui-nav--centered" aria-label="Chính">
+  <ul class="ui-nav__links"><li><a class="ui-nav__link" href="#rooms">Phòng</a></li><li><a class="ui-nav__link" href="#">Nhà hàng</a></li><li><a class="ui-nav__link" href="#">Khu phố</a></li></ul>
+  <a class="ui-nav__logo" href="#">PHỐ CỔ 1930</a>
+  <div class="ui-nav__end"><a class="ui-nav__link ui-hide-sm" href="#">EN</a><a class="ui-btn ui-btn--primary" href="#book">Đặt phòng</a></div>
+</nav></div></header>
+<main id="main">
+<section class="hhero"><div class="hhero__img"><svg class="art" viewBox="0 0 1220 500" role="img" aria-label="Minh hoạ: dãy nhà ống mái ngói trên phố Hàng Bạc" preserveAspectRatio="xMidYMax slice"><rect width="1220" height="500" fill="var(--color-surface-sunken)"/><rect x="10" y="200" width="162" height="300" fill="var(--color-surface-raised)" stroke="var(--color-text-default)" stroke-width="2"/><path d="M4 200 L91.0 154 L178 200Z" fill="var(--color-text-muted)" opacity=".55"/><rect x="34" y="240" width="114" height="70" fill="var(--color-text-muted)" opacity=".3"/><rect x="26" y="320" width="130" height="8" fill="var(--color-text-default)"/><rect x="44" y="370" width="94" height="130" fill="var(--color-text-default)" opacity=".12"/><rect x="180" y="160" width="142" height="340" fill="var(--color-surface-sunken)" stroke="var(--color-text-default)" stroke-width="2"/><path d="M174 160 L251.0 114 L328 160Z" fill="var(--color-text-muted)" opacity=".55"/><rect x="204" y="200" width="94" height="70" fill="var(--color-text-muted)" opacity=".3"/><rect x="196" y="280" width="110" height="8" fill="var(--color-text-default)"/><rect x="214" y="330" width="74" height="170" fill="var(--color-text-default)" opacity=".12"/><rect x="330" y="220" width="182" height="280" fill="var(--color-surface-raised)" stroke="var(--color-text-default)" stroke-width="2"/><path d="M324 220 L421.0 174 L518 220Z" fill="var(--color-text-muted)" opacity=".55"/><rect x="354" y="260" width="134" height="70" fill="var(--color-text-muted)" opacity=".3"/><rect x="346" y="340" width="150" height="8" fill="var(--color-text-default)"/><rect x="364" y="390" width="114" height="110" fill="var(--color-text-default)" opacity=".12"/><rect x="520" y="140" width="152" height="360" fill="var(--color-surface-sunken)" stroke="var(--color-text-default)" stroke-width="2"/><path d="M514 140 L596.0 94 L678 140Z" fill="var(--color-text-muted)" opacity=".55"/><rect x="544" y="180" width="104" height="70" fill="var(--color-text-muted)" opacity=".3"/><rect x="536" y="260" width="120" height="8" fill="var(--color-text-default)"/><rect x="554" y="310" width="84" height="190" fill="var(--color-text-default)" opacity=".12"/><rect x="680" y="190" width="172" height="310" fill="var(--color-surface-raised)" stroke="var(--color-text-default)" stroke-width="2"/><path d="M674 190 L766.0 144 L858 190Z" fill="var(--color-text-muted)" opacity=".55"/><rect x="704" y="230" width="124" height="70" fill="var(--color-text-muted)" opacity=".3"/><rect x="696" y="310" width="140" height="8" fill="var(--color-text-default)"/><rect x="714" y="360" width="104" height="140" fill="var(--color-text-default)" opacity=".12"/><rect x="860" y="170" width="142" height="330" fill="var(--color-surface-sunken)" stroke="var(--color-text-default)" stroke-width="2"/><path d="M854 170 L931.0 124 L1008 170Z" fill="var(--color-text-muted)" opacity=".55"/><rect x="884" y="210" width="94" height="70" fill="var(--color-text-muted)" opacity=".3"/><rect x="876" y="290" width="110" height="8" fill="var(--color-text-default)"/><rect x="894" y="340" width="74" height="160" fill="var(--color-text-default)" opacity=".12"/><rect x="1010" y="210" width="192" height="290" fill="var(--color-surface-raised)" stroke="var(--color-text-default)" stroke-width="2"/><path d="M1004 210 L1106.0 164 L1208 210Z" fill="var(--color-text-muted)" opacity=".55"/><rect x="1034" y="250" width="144" height="70" fill="var(--color-text-muted)" opacity=".3"/><rect x="1026" y="330" width="160" height="8" fill="var(--color-text-default)"/><rect x="1044" y="380" width="124" height="120" fill="var(--color-text-default)" opacity=".12"/></svg></div>
+  <div class="hhero__text wrap"><p class="eyebrow">Hàng Bạc, Hà Nội</p><h1>Mười hai phòng nhìn ra phố cổ</h1><p class="lead">Nhà phố 1930 phục dựng, cách Hồ Gươm 4 phút đi bộ.</p></div></section>
+<form id="book" class="booking wrap" aria-label="Kiểm tra phòng trống" onsubmit="event.preventDefault();UIKit.toast('Còn 3 phòng cho 12–14/12')">
+  <label class="field">Nhận phòng<input type="date" value="2026-12-12"></label><label class="field">Trả phòng<input type="date" value="2026-12-14"></label>
+  <label class="field">Khách<select><option>2 người lớn</option><option>2 người lớn, 1 trẻ em</option></select></label>
+  <div class="booking__price"><span class="hint">2 đêm từ</span><strong class="num">4.800.000 ₫</strong><span class="hint">đã gồm thuế, phí</span></div>
+  <button class="ui-btn ui-btn--primary ui-btn--lg">Kiểm tra phòng trống</button></form>
+<section id="rooms" class="sec"><div class="wrap"><div class="shead"><h2>Phòng</h2><p class="muted">Huỷ miễn phí trước 48 giờ. Bữa sáng ở sân trong, 7:00–10:30.</p></div><div class="rooms"><article class="room"><button class="room__img" aria-label="Phòng Phố"><svg class="art" viewBox="0 0 400 500" role="img" aria-label="Phòng Phố" preserveAspectRatio="xMidYMid slice"><rect width="400" height="500" fill="var(--color-surface-sunken)"/>
+<rect x="40" y="60" width="150" height="190" fill="var(--color-text-muted)" opacity=".28"/><rect x="40" y="60" width="150" height="190" fill="none" stroke="var(--color-text-default)" stroke-width="3"/><path d="M115 60v190M40 155h150" stroke="var(--color-text-default)" stroke-width="2"/>
+<rect x="60" y="320" width="280" height="90" rx="6" fill="var(--color-surface-raised)"/><rect x="60" y="300" width="90" height="40" rx="10" fill="var(--color-surface-default)"/><rect x="60" y="410" width="280" height="14" fill="var(--color-text-default)"/>
+<circle cx="300" cy="150" r="34" fill="var(--color-surface-raised)"/><path d="M300 184v100" stroke="var(--color-text-default)" stroke-width="3"/></svg></button><h3>Phòng Phố</h3><p class="muted">22 m² · giường đôi · cửa sổ ra phố Hàng Bạc</p><p class="num">Từ 2.400.000 ₫ / đêm</p><a class="ui-btn ui-btn--underline" href="#book">Xem phòng</a></article><article class="room"><button class="room__img" aria-label="Phòng Ban công"><svg class="art" viewBox="0 0 400 500" role="img" aria-label="Phòng Ban công" preserveAspectRatio="xMidYMid slice"><rect width="400" height="500" fill="var(--color-surface-sunken)"/>
+<rect x="40" y="60" width="150" height="190" fill="var(--color-text-muted)" opacity=".4"/><rect x="40" y="60" width="150" height="190" fill="none" stroke="var(--color-text-default)" stroke-width="3"/><path d="M115 60v190M40 155h150" stroke="var(--color-text-default)" stroke-width="2"/>
+<rect x="60" y="320" width="280" height="90" rx="6" fill="var(--color-surface-raised)"/><rect x="60" y="300" width="90" height="40" rx="10" fill="var(--color-surface-default)"/><rect x="60" y="410" width="280" height="14" fill="var(--color-text-default)"/>
+<circle cx="300" cy="150" r="34" fill="var(--color-surface-raised)"/><path d="M300 184v100" stroke="var(--color-text-default)" stroke-width="3"/></svg></button><h3>Phòng Ban công</h3><p class="muted">28 m² · ban công riêng · bồn tắm</p><p class="num">Từ 3.150.000 ₫ / đêm</p><a class="ui-btn ui-btn--underline" href="#book">Xem phòng</a></article><article class="room"><button class="room__img" aria-label="Phòng Gác mái"><svg class="art" viewBox="0 0 400 500" role="img" aria-label="Phòng Gác mái" preserveAspectRatio="xMidYMid slice"><rect width="400" height="500" fill="var(--color-surface-sunken)"/>
+<rect x="40" y="60" width="150" height="190" fill="var(--color-text-muted)" opacity=".52"/><rect x="40" y="60" width="150" height="190" fill="none" stroke="var(--color-text-default)" stroke-width="3"/><path d="M115 60v190M40 155h150" stroke="var(--color-text-default)" stroke-width="2"/>
+<rect x="60" y="320" width="280" height="90" rx="6" fill="var(--color-surface-raised)"/><rect x="60" y="300" width="90" height="40" rx="10" fill="var(--color-surface-default)"/><rect x="60" y="410" width="280" height="14" fill="var(--color-text-default)"/>
+<circle cx="300" cy="150" r="34" fill="var(--color-surface-raised)"/><path d="M300 184v100" stroke="var(--color-text-default)" stroke-width="3"/></svg></button><h3>Phòng Gác mái</h3><p class="muted">34 m² · trần gỗ · góc đọc sách</p><p class="num">Từ 3.600.000 ₫ / đêm</p><a class="ui-btn ui-btn--underline" href="#book">Xem phòng</a></article><article class="room"><button class="room__img" aria-label="Căn Hiên trong"><svg class="art" viewBox="0 0 400 500" role="img" aria-label="Căn Hiên trong" preserveAspectRatio="xMidYMid slice"><rect width="400" height="500" fill="var(--color-surface-sunken)"/>
+<rect x="40" y="60" width="150" height="190" fill="var(--color-text-muted)" opacity=".64"/><rect x="40" y="60" width="150" height="190" fill="none" stroke="var(--color-text-default)" stroke-width="3"/><path d="M115 60v190M40 155h150" stroke="var(--color-text-default)" stroke-width="2"/>
+<rect x="60" y="320" width="280" height="90" rx="6" fill="var(--color-surface-raised)"/><rect x="60" y="300" width="90" height="40" rx="10" fill="var(--color-surface-default)"/><rect x="60" y="410" width="280" height="14" fill="var(--color-text-default)"/>
+<circle cx="300" cy="150" r="34" fill="var(--color-surface-raised)"/><path d="M300 184v100" stroke="var(--color-text-default)" stroke-width="3"/></svg></button><h3>Căn Hiên trong</h3><p class="muted">45 m² · sân trong riêng · 2 người lớn + 1 trẻ</p><p class="num">Từ 4.900.000 ₫ / đêm</p><a class="ui-btn ui-btn--underline" href="#book">Xem phòng</a></article></div></div></section>
+<section class="sec sec--tint"><div class="wrap quote"><p class="eyebrow">Khách viết</p><blockquote>“Sáng mở cửa ban công là nghe tiếng rao bánh mì. Phòng nhỏ nhưng mọi thứ đều đúng chỗ.”</blockquote><p class="muted">Lê Thu Hà · ở 3 đêm, tháng 10/2026 · đánh giá trên Google Maps</p></div></section>
+</main>
+<footer class="ui-footer"><div class="wrap"><div class="ui-footer__grid">
+<div><a class="ui-nav__logo" href="#">PHỐ CỔ 1930</a></div><div><h3>Khách sạn</h3><ul><li><a href="#">Phòng</a></li><li><a href="#">Nhà hàng</a></li><li><a href="#">Sự kiện nhỏ</a></li></ul></div><div><h3>Thông tin</h3><ul><li><a href="#">Chính sách huỷ</a></li><li><a href="#">Đưa đón sân bay</a></li><li><a href="#">Câu hỏi thường gặp</a></li></ul></div></div>
+<div class="ui-footer__legal"><span>© 2026 Phố Cổ 1930 (giả định cho ví dụ) · 36 Hàng Bạc, Hoàn Kiếm, Hà Nội</span><span><a href="#">Điều khoản</a> · <a href="#">Quyền riêng tư</a> · <a href="#" data-ui-cookie-settings>Cài đặt cookie</a></span></div></div></footer>
+<script src="../../../skill/kit/kit.js"></script><script>UIKit.init()</script>
+</body></html>

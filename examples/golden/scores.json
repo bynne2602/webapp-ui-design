@@ -1,0 +1,106 @@
+[
+ {
+  "slug": "01-restaurant-warm",
+  "score": 100,
+  "pass": true,
+  "parts": {
+   "polish": 100,
+   "ux": 100,
+   "responsive": 100,
+   "targets": 100,
+   "runtime": 100
+  },
+  "minor": 0
+ },
+ {
+  "slug": "02-hotel-luxe",
+  "score": 98,
+  "pass": true,
+  "parts": {
+   "polish": 96,
+   "ux": 100,
+   "responsive": 100,
+   "targets": 100,
+   "runtime": 100
+  },
+  "minor": 2
+ },
+ {
+  "slug": "03-law-editorial",
+  "score": 100,
+  "pass": true,
+  "parts": {
+   "polish": 100,
+   "ux": 100,
+   "responsive": 100,
+   "targets": 100,
+   "runtime": 100
+  },
+  "minor": 0
+ },
+ {
+  "slug": "04-nonprofit-playful",
+  "score": 100,
+  "pass": true,
+  "parts": {
+   "polish": 100,
+   "ux": 100,
+   "responsive": 100,
+   "targets": 100,
+   "runtime": 100
+  },
+  "minor": 0
+ },
+ {
+  "slug": "05-fitness-darktech",
+  "score": 100,
+  "pass": true,
+  "parts": {
+   "polish": 100,
+   "ux": 100,
+   "responsive": 100,
+   "targets": 100,
+   "runtime": 100
+  },
+  "minor": 0
+ },
+ {
+  "slug": "06-logistics-default",
+  "score": 100,
+  "pass": true,
+  "parts": {
+   "polish": 100,
+   "ux": 100,
+   "responsive": 100,
+   "targets": 100,
+   "runtime": 100
+  },
+  "minor": 0
+ },
+ {
+  "slug": "07-auto-configurator-darktech",
+  "score": 100,
+  "pass": true,
+  "parts": {
+   "polish": 100,
+   "ux": 100,
+   "responsive": 100,
+   "targets": 100,
+   "runtime": 100
+  },
+  "minor": 0
+ },
+ {
+  "slug": "08-gov-service-clinical",
+  "score": 100,
+  "pass": true,
+  "parts": {
+   "polish": 100,
+   "ux": 100,
+   "responsive": 100,
+   "targets": 100,
+   "runtime": 100
+  },
+  "minor": 0
+ }
+]

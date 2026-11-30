@@ -1,0 +1,13 @@
+# Bộ sưu tập: tham khảo cho onboarding / đăng nhập app tài chính.
+# Hiện mới có reference tự chụp + link guideline; bổ sung ảnh app thật khi pipeline có license hợp lệ.
+id: fintech-onboarding
+title: Onboarding & đăng nhập cho fintech
+title_en: Fintech onboarding
+entities: [ptn.onboarding, ptn.authentication, cmp.otp-input, ind.fintech]
+items:
+  - ref: ref-000007
+    note: Form tối giản, label nổi + gạch chân chạy — tham khảo trạng thái focus/error cho ô SĐT, OTP.
+    ref: ref-000026
+    note: Bottom sheet (Material 3) — dùng cho bước chọn ngân hàng liên kết trên Android.
+  - ref: ref-000015
+    note: Phản hồi nhấn nút; với fintech giữ chuyển động tiết chế.

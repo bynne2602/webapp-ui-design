@@ -1,0 +1,26 @@
+name: Gửi reference
+description: Ảnh/video UI để minh hoạ entity
+labels: [reference]
+body:
+  - type: input
+    id: url
+    attributes: { label: "URL nguồn" }
+    validations: { required: true }
+  - type: dropdown
+    id: license
+    attributes:
+      label: License
+      options: ["own (tôi tự làm)", "CC-BY-4.0", "CC0-1.0", "MIT", "link-only (chỉ lưu link)", "không rõ"]
+    validations: { required: true }
+  - type: input
+    id: entities
+    attributes: { label: "Entity minh hoạ", placeholder: "cmp.sheet, ptn.search-filter" }
+  - type: checkboxes
+    id: rules
+    attributes:
+      label: Xác nhận
+      options:
+        - label: Ảnh không chứa dữ liệu cá nhân
+          required: true
+        - label: Thu thập không vi phạm robots.txt / điều khoản của trang
+          required: true

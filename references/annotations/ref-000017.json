@@ -1,0 +1,32 @@
+{
+ "ref": "ref-000017",
+ "review_status": "reviewed",
+ "reviewed_by": "claude (tự duyệt)",
+ "items": [
+  {
+   "entity": "sty.warm-light",
+   "confidence": 0.8,
+   "by": "claude"
+  },
+  {
+   "entity": "sty.minimal",
+   "confidence": 0.8,
+   "by": "claude"
+  },
+  {
+   "entity": "cmp.top-app-bar",
+   "confidence": 0.8,
+   "by": "claude"
+  },
+  {
+   "entity": "cmp.switch",
+   "confidence": 0.8,
+   "by": "claude"
+  },
+  {
+   "entity": "cmp.badge",
+   "confidence": 0.8,
+   "by": "claude"
+  }
+ ]
+}

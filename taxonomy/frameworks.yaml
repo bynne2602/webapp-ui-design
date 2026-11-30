@@ -1,0 +1,19 @@
+version: 1
+values:
+  html-css:     {name: "HTML + CSS", platforms: [web]}
+  kit:          {name: "webapp-ui-design kit (HTML + kit.css/kit.js)", platforms: [web]}
+  react:        {name: React, platforms: [web]}
+  nextjs:       {name: Next.js, platforms: [web]}
+  vue:          {name: Vue, platforms: [web]}
+  svelte:       {name: Svelte, platforms: [web]}
+  swiftui:      {name: SwiftUI, platforms: [ios, macos]}
+  uikit:        {name: UIKit, platforms: [ios]}
+  compose:      {name: Jetpack Compose, platforms: [android]}
+  flutter:      {name: Flutter, platforms: [ios, android, web, windows, macos, linux]}
+  react-native: {name: React Native, platforms: [ios, android]}
+  electron:     {name: Electron, platforms: [windows, macos, linux]}
+  tauri:        {name: Tauri, platforms: [windows, macos, linux]}
+  css:          {name: "CSS (motion)", platforms: [web]}
+  framer-motion: {name: "Framer Motion / Motion", platforms: [web]}
+  lottie:       {name: Lottie, platforms: [web, ios, android]}
+aliases: {next: nextjs, rn: react-native, jetpack: compose, html: html-css, tailwind: html-css, motion: framer-motion}

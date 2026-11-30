@@ -1,0 +1,18 @@
+name: Đề xuất entity mới
+description: Component, pattern, layout, style… chưa có trong catalog
+labels: [content, new-entity]
+body:
+  - type: input
+    id: id
+    attributes: { label: "ID đề xuất", placeholder: "cmp.chip" }
+    validations: { required: true }
+  - type: textarea
+    id: why
+    attributes: { label: "Vấn đề nó giải quyết", description: "Đã `uid search` mà không thấy?" }
+    validations: { required: true }
+  - type: textarea
+    id: platforms
+    attributes: { label: "Khác biệt theo nền tảng / thiết bị" }
+  - type: textarea
+    id: sources
+    attributes: { label: "Nguồn (link guideline, nghiên cứu)", description: "Chỉ link + tóm tắt bằng lời của bạn." }

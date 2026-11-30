@@ -1,0 +1,15 @@
+name: Lỗi engine / CLI
+description: uid chạy sai, crash, xuất token sai
+labels: [bug, engine]
+body:
+  - type: input
+    id: cmd
+    attributes: { label: "Lệnh", placeholder: "uid tokens export --to swiftui" }
+    validations: { required: true }
+  - type: textarea
+    id: out
+    attributes: { label: "Kết quả / traceback", render: text }
+    validations: { required: true }
+  - type: input
+    id: env
+    attributes: { label: "OS, Python, `uid version`" }

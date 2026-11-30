@@ -1,0 +1,24 @@
+id: fitness
+title: Fitness / wellness — site thật (link-only)
+entities:
+- cmp.before-after
+- cmp.chip
+- ptn.section-booking-widget
+- ptn.section-faq
+- ptn.section-hero
+- sty.dark-tech
+items:
+- ref: ref-000062
+  note: lịch lớp lọc theo ngày, HLV, phòng, loại
+- ref: ref-000063
+  note: bản đồ studio/chỗ ngồi tương tác để đặt lớp
+- ref: ref-000064
+  note: hai CTA lớp miễn phí ở đầu trang
+- ref: ref-000065
+  note: ảnh trước/sau kéo để so sánh
+- ref: ref-000066
+  note: lịch ở trang chủ cho người quay lại đặt tiếp
+- ref: ref-000067
+  note: video full-width cho thấy cơ sở và con người
+- ref: ref-000068
+  note: FAQ cho người mới

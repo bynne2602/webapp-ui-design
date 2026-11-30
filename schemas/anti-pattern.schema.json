@@ -1,0 +1,61 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://webapp-ui-design.dev/schemas/anti-pattern.schema.json",
+  "title": "Anti-pattern",
+  "type": "object",
+  "allOf": [
+    {
+      "$ref": "entity.base.schema.json"
+    }
+  ],
+  "properties": {
+    "kind": {
+      "const": "anti-pattern"
+    },
+    "severity": {
+      "enum": [
+        "critical",
+        "major",
+        "minor"
+      ]
+    },
+    "symptom": {
+      "type": "string"
+    },
+    "why_bad": {
+      "type": "string"
+    },
+    "detect": {
+      "type": "object",
+      "required": [
+        "method"
+      ],
+      "properties": {
+        "method": {
+          "enum": [
+            "html",
+            "css",
+            "tokens",
+            "visual",
+            "manual"
+          ]
+        },
+        "rule": {
+          "type": "string"
+        },
+        "selector": {
+          "type": "string"
+        }
+      }
+    },
+    "fix": {
+      "$ref": "_defs.schema.json#/$defs/entity_ids"
+    }
+  },
+  "required": [
+    "symptom",
+    "why_bad",
+    "detect",
+    "fix"
+  ]
+}

@@ -1,0 +1,222 @@
+{
+  "space": {
+    "$type": "dimension",
+    "$description": "Thang spacing bội số 4px",
+    "px": {
+      "$value": "1px"
+    },
+    "0": {
+      "$value": "0px"
+    },
+    "1": {
+      "$value": "4px"
+    },
+    "2": {
+      "$value": "8px"
+    },
+    "3": {
+      "$value": "12px"
+    },
+    "4": {
+      "$value": "16px"
+    },
+    "5": {
+      "$value": "20px"
+    },
+    "6": {
+      "$value": "24px"
+    },
+    "8": {
+      "$value": "32px"
+    },
+    "10": {
+      "$value": "40px"
+    },
+    "12": {
+      "$value": "48px"
+    },
+    "16": {
+      "$value": "64px"
+    },
+    "20": {
+      "$value": "80px"
+    },
+    "24": {
+      "$value": "96px"
+    },
+    "32": {
+      "$value": "128px"
+    },
+    "section": {
+      "$value": "clamp(64px, 10vw, 160px)",
+      "$description": "padding dọc của section marketing (fluid)"
+    },
+    "gutter": {
+      "$value": "clamp(16px, 4vw, 48px)"
+    }
+  },
+  "radius": {
+    "$type": "dimension",
+    "none": {
+      "$value": "0px"
+    },
+    "xs": {
+      "$value": "2px"
+    },
+    "sm": {
+      "$value": "4px"
+    },
+    "md": {
+      "$value": "8px"
+    },
+    "lg": {
+      "$value": "12px"
+    },
+    "xl": {
+      "$value": "16px"
+    },
+    "2xl": {
+      "$value": "24px"
+    },
+    "pill": {
+      "$value": "9999px"
+    }
+  },
+  "size": {
+    "$type": "dimension",
+    "target": {
+      "min": {
+        "$value": "24px",
+        "$description": "WCAG 2.2 SC 2.5.8 (AA)"
+      },
+      "touch": {
+        "$value": "44px",
+        "$description": "khuyến nghị iOS 44pt"
+      },
+      "touch-android": {
+        "$value": "48px",
+        "$description": "khuyến nghị Android 48dp"
+      }
+    },
+    "control": {
+      "sm": {
+        "$value": "32px"
+      },
+      "md": {
+        "$value": "40px"
+      },
+      "lg": {
+        "$value": "48px"
+      }
+    },
+    "icon": {
+      "sm": {
+        "$value": "16px"
+      },
+      "md": {
+        "$value": "20px"
+      },
+      "lg": {
+        "$value": "24px"
+      }
+    },
+    "container": {
+      "sm": {
+        "$value": "640px"
+      },
+      "md": {
+        "$value": "960px"
+      },
+      "lg": {
+        "$value": "1200px"
+      },
+      "xl": {
+        "$value": "1440px"
+      }
+    },
+    "sidebar": {
+      "collapsed": {
+        "$value": "64px"
+      },
+      "expanded": {
+        "$value": "256px"
+      }
+    }
+  },
+  "border": {
+    "$type": "dimension",
+    "width": {
+      "thin": {
+        "$value": "1px"
+      },
+      "thick": {
+        "$value": "2px"
+      },
+      "heavy": {
+        "$value": "3px"
+      }
+    },
+    "focus": {
+      "width": {
+        "$value": "2px"
+      },
+      "offset": {
+        "$value": "2px"
+      }
+    }
+  },
+  "breakpoint": {
+    "$type": "dimension",
+    "sm": {
+      "$value": "600px"
+    },
+    "md": {
+      "$value": "840px"
+    },
+    "lg": {
+      "$value": "1200px"
+    },
+    "xl": {
+      "$value": "1600px"
+    }
+  },
+  "shadow": {
+    "$type": "shadow",
+    "1": {
+      "$value": {
+        "offsetX": "0px",
+        "offsetY": "1px",
+        "blur": "2px",
+        "spread": "0px",
+        "color": "#0f172a1f"
+      }
+    },
+    "2": {
+      "$value": {
+        "offsetX": "0px",
+        "offsetY": "4px",
+        "blur": "12px",
+        "spread": "-2px",
+        "color": "#0f172a24"
+      }
+    },
+    "3": {
+      "$value": {
+        "offsetX": "0px",
+        "offsetY": "12px",
+        "blur": "32px",
+        "spread": "-8px",
+        "color": "#0f172a33"
+      }
+    },
+    "4": {
+      "$value": {
+        "offsetX": "0px",
+        "offsetY": "24px",
+        "blur": "64px",
+        "spread": "-12px",
+        "color": "#0f172a40"
+      }
+    }
+  }
+}

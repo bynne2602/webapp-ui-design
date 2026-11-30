@@ -1,0 +1,33 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://webapp-ui-design.dev/schemas/ux.schema.json",
+  "title": "UX principle",
+  "type": "object",
+  "allOf": [
+    {
+      "$ref": "entity.base.schema.json"
+    }
+  ],
+  "properties": {
+    "kind": {
+      "const": "ux"
+    },
+    "principle": {
+      "type": "string"
+    },
+    "evidence": {
+      "type": "string"
+    },
+    "apply_checklist": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      },
+      "minItems": 2
+    }
+  },
+  "required": [
+    "principle",
+    "apply_checklist"
+  ]
+}

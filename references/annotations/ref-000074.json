@@ -1,0 +1,17 @@
+{
+ "ref": "ref-000074",
+ "review_status": "reviewed",
+ "reviewed_by": "claude (tự duyệt, từ bài nghiên cứu)",
+ "items": [
+  {
+   "entity": "ptn.section-zigzag",
+   "confidence": 0.7,
+   "by": "claude"
+  },
+  {
+   "entity": "anti.ai-generic-look",
+   "confidence": 0.7,
+   "by": "claude"
+  }
+ ]
+}

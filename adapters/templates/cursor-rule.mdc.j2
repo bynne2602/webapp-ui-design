@@ -1,0 +1,12 @@
+---
+description: {{ ctx.description }}
+globs: ["**/*.html", "**/*.css", "**/*.tsx", "**/*.jsx", "**/*.vue", "**/*.svelte", "**/*.swift", "**/*.kt", "**/*.dart"]
+alwaysApply: false
+---
+{% import "_rules.j2" as r -%}
+<!-- {{ banner }} -->
+# webapp-ui-design (Cursor rule)
+
+{{ r.body(ctx, "skill/scripts/uid") }}
+
+Chi tiết từng workflow: `skill/workflows/<tên>.md`. Cheatsheet: `skill/references/`.

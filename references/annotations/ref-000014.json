@@ -1,0 +1,27 @@
+{
+ "ref": "ref-000014",
+ "review_status": "reviewed",
+ "reviewed_by": "claude (tự duyệt)",
+ "items": [
+  {
+   "entity": "sty.dark-tech",
+   "confidence": 0.8,
+   "by": "claude"
+  },
+  {
+   "entity": "mot.scroll-reveal",
+   "confidence": 0.8,
+   "by": "claude"
+  },
+  {
+   "entity": "mot.button-press",
+   "confidence": 0.8,
+   "by": "claude"
+  },
+  {
+   "entity": "mot.skeleton-shimmer",
+   "confidence": 0.8,
+   "by": "claude"
+  }
+ ]
+}

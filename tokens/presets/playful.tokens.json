@@ -1,0 +1,196 @@
+{
+  "$description": "Playful: màu cobalt + vàng nắng, bo lớn, nút pill, minh hoạ phẳng. Hợp giáo dục, trẻ em, app cộng đồng, game nhẹ.",
+  "color": {
+    "$type": "color",
+    "bg": {
+      "default": {
+        "$value": "#fffdf7"
+      },
+      "subtle": {
+        "$value": "#fff6e0"
+      },
+      "inverse": {
+        "$value": "#1f1b2e"
+      }
+    },
+    "surface": {
+      "default": {
+        "$value": "#ffffff"
+      },
+      "raised": {
+        "$value": "#ffffff"
+      },
+      "sunken": {
+        "$value": "#fff3d6"
+      },
+      "overlay": {
+        "$value": "#ffffff"
+      }
+    },
+    "text": {
+      "default": {
+        "$value": "#1f1b2e"
+      },
+      "muted": {
+        "$value": "#4f4a63"
+      },
+      "subtle": {
+        "$value": "#5d5873"
+      },
+      "link": {
+        "$value": "#2340d8"
+      },
+      "inverse": {
+        "$value": "#fffdf7"
+      }
+    },
+    "border": {
+      "subtle": {
+        "$value": "#f3ecd9"
+      },
+      "default": {
+        "$value": "#e8e0cc"
+      },
+      "strong": {
+        "$value": "#7d7891"
+      }
+    },
+    "action": {
+      "primary": {
+        "$value": "#2340d8"
+      },
+      "primary-hover": {
+        "$value": "#1a32b0"
+      },
+      "on-primary": {
+        "$value": "#ffffff"
+      },
+      "secondary": {
+        "$value": "#ffd23f"
+      },
+      "on-secondary": {
+        "$value": "#1f1b2e"
+      }
+    },
+    "focus": {
+      "ring": {
+        "$value": "#2340d8"
+      }
+    }
+  },
+  "radius": {
+    "$type": "dimension",
+    "sm": {
+      "$value": "8px"
+    },
+    "md": {
+      "$value": "16px"
+    },
+    "lg": {
+      "$value": "20px"
+    },
+    "xl": {
+      "$value": "28px"
+    }
+  },
+  "font": {
+    "family": {
+      "$type": "fontFamily",
+      "display": {
+        "$value": [
+          "Be Vietnam Pro",
+          "Nunito",
+          "Inter",
+          "system-ui",
+          "sans-serif"
+        ]
+      }
+    }
+  },
+  "$extensions": {
+    "dev.uid": {
+      "themes": {
+        "dark": {
+          "color": {
+            "$type": "color",
+            "bg": {
+              "default": {
+                "$value": "#14121f"
+              },
+              "subtle": {
+                "$value": "#191727"
+              },
+              "inverse": {
+                "$value": "#f6f4ff"
+              }
+            },
+            "surface": {
+              "default": {
+                "$value": "#1c1a2b"
+              },
+              "raised": {
+                "$value": "#252338"
+              },
+              "sunken": {
+                "$value": "#0f0d18"
+              },
+              "overlay": {
+                "$value": "#252338"
+              }
+            },
+            "text": {
+              "default": {
+                "$value": "#f6f4ff"
+              },
+              "muted": {
+                "$value": "#bdb8d6"
+              },
+              "subtle": {
+                "$value": "#a5a0bf"
+              },
+              "link": {
+                "$value": "#9db0ff"
+              },
+              "inverse": {
+                "$value": "#14121f"
+              }
+            },
+            "border": {
+              "subtle": {
+                "$value": "#2c2a40"
+              },
+              "default": {
+                "$value": "#36334d"
+              },
+              "strong": {
+                "$value": "#7f7a9c"
+              }
+            },
+            "action": {
+              "primary": {
+                "$value": "#ffd23f"
+              },
+              "primary-hover": {
+                "$value": "#ffdd6b"
+              },
+              "on-primary": {
+                "$value": "#14121f"
+              },
+              "secondary": {
+                "$value": "#2c2a40"
+              },
+              "on-secondary": {
+                "$value": "#f6f4ff"
+              }
+            },
+            "focus": {
+              "ring": {
+                "$value": "#ffd23f"
+              }
+            }
+          }
+        }
+      }
+    }
+  }
+}

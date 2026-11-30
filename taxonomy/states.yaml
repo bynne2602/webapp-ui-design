@@ -1,0 +1,67 @@
+version: 1
+values:
+  default: {}
+  hover:
+    requires_input: pointer
+  focus-visible: {}
+  pressed: {}
+  active:
+    note: đang được chọn / đang bật
+  selected: {}
+  disabled: {}
+  loading: {}
+  error: {}
+  success: {}
+  warning: {}
+  empty: {}
+  read-only: {}
+  indeterminate: {}
+  dragging: {}
+  expanded: {}
+  collapsed: {}
+  open: {}
+  closed: {}
+  offline: {}
+  hidden:
+    note: chưa hiện / đã ẩn theo điều kiện
+  visible:
+    note: đang hiện
+  dismissed:
+    note: người dùng đã đóng, nhớ lựa chọn
+  entering:
+    note: đang chuyển động vào
+  minimized:
+    note: thu nhỏ thành tab/teaser
+  scrolled:
+    note: trang đã cuộn qua ngưỡng (header dính đổi nền)
+  menu-open:
+    note: menu/panel con đang mở
+  current:
+    note: mục hiện tại (aria-current)
+  complete:
+    note: bước đã xong
+  upcoming:
+    note: bước chưa tới
+  zoomed:
+    note: đang phóng to
+  item-hover:
+    note: mục trong menu được trỏ
+  item-focus:
+    note: mục trong menu được focus
+  item-disabled:
+    note: mục trong menu bị khoá
+  first-visit:
+    note: lần đầu truy cập
+  preferences-open:
+    note: bảng tuỳ chỉnh đang mở
+  accepted:
+    note: đã chấp nhận
+  rejected:
+    note: đã từ chối
+aliases:
+  focus: focus-visible
+  focused: focus-visible
+  down: pressed
+  checked: selected
+  busy: loading
+  invalid: error

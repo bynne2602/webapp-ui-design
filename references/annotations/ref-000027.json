@@ -1,0 +1,17 @@
+{
+ "ref": "ref-000027",
+ "review_status": "reviewed",
+ "reviewed_by": "claude (tự duyệt)",
+ "items": [
+  {
+   "entity": "cmp.sidebar",
+   "confidence": 0.9,
+   "by": "claude"
+  },
+  {
+   "entity": "cmp.navigation-rail",
+   "confidence": 0.9,
+   "by": "claude"
+  }
+ ]
+}

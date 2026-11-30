@@ -1,0 +1,54 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://webapp-ui-design.dev/schemas/platform.schema.json",
+  "title": "Platform",
+  "type": "object",
+  "allOf": [
+    {
+      "$ref": "entity.base.schema.json"
+    }
+  ],
+  "properties": {
+    "kind": {
+      "const": "platform"
+    },
+    "version_covered": {
+      "type": "string"
+    },
+    "navigation_model": {
+      "type": "string"
+    },
+    "system_components": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "metrics": {
+      "type": "object"
+    },
+    "typography_system": {
+      "type": "string"
+    },
+    "must_follow": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      },
+      "minItems": 3
+    },
+    "review_rejection_risks": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    }
+  },
+  "required": [
+    "version_covered",
+    "navigation_model",
+    "system_components",
+    "metrics",
+    "must_follow"
+  ]
+}

@@ -1,0 +1,29 @@
+{
+  "id": "ref-000000",
+  "name": "TODO tên màn hình (không dùng tên thương hiệu nếu là ảnh tự dựng)",
+  "product": "TODO",
+  "kind": "screen",
+  "surface": "web-app",
+  "platform": "web",
+  "form_factor": "desktop",
+  "framework": "html-css",
+  "industry": "saas",
+  "theme": "light",
+  "viewport": {"w": 1280, "h": 800},
+  "locale": "vi-VN",
+  "styles": [],
+  "components": [],
+  "patterns": [],
+  "layouts": [],
+  "motion": [],
+  "media": [],
+  "quality": {"score": 3, "reviewed_by": "TODO", "issues": []},
+  "source": {
+    "url": "own:TODO",
+    "captured_at": "YYYY-MM-DD",
+    "capture_method": "TODO",
+    "license": "own",
+    "redistributable": true,
+    "attribution": "TODO"
+  }
+}

@@ -1,0 +1,164 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://webapp-ui-design.dev/schemas/entity.base.schema.json",
+  "title": "Trường chung mọi entity",
+  "type": "object",
+  "required": [
+    "id",
+    "kind",
+    "name",
+    "name_vi",
+    "summary",
+    "summary_vi",
+    "status",
+    "version",
+    "updated",
+    "platforms",
+    "form_factors",
+    "tags",
+    "sources"
+  ],
+  "properties": {
+    "id": {
+      "$ref": "_defs.schema.json#/$defs/entity_id"
+    },
+    "kind": {
+      "enum": [
+        "foundation",
+        "style",
+        "component",
+        "pattern",
+        "layout",
+        "motion",
+        "interaction",
+        "ux",
+        "accessibility",
+        "platform",
+        "industry",
+        "anti-pattern"
+      ]
+    },
+    "subtype": {
+      "type": "string"
+    },
+    "name": {
+      "type": "string",
+      "minLength": 2
+    },
+    "name_vi": {
+      "type": "string",
+      "minLength": 2
+    },
+    "aliases": {
+      "$ref": "_defs.schema.json#/$defs/string_list"
+    },
+    "summary": {
+      "type": "string",
+      "minLength": 10,
+      "maxLength": 300
+    },
+    "summary_vi": {
+      "type": "string",
+      "minLength": 10,
+      "maxLength": 400
+    },
+    "status": {
+      "$ref": "_defs.schema.json#/$defs/status"
+    },
+    "version": {
+      "type": "integer",
+      "minimum": 1
+    },
+    "updated": {
+      "$ref": "_defs.schema.json#/$defs/date"
+    },
+    "replaced_by": {
+      "$ref": "_defs.schema.json#/$defs/entity_id"
+    },
+    "surfaces": {
+      "$ref": "_defs.schema.json#/$defs/facet"
+    },
+    "platforms": {
+      "$ref": "_defs.schema.json#/$defs/facet"
+    },
+    "form_factors": {
+      "$ref": "_defs.schema.json#/$defs/facet"
+    },
+    "input_modes": {
+      "$ref": "_defs.schema.json#/$defs/facet"
+    },
+    "industries": {
+      "$ref": "_defs.schema.json#/$defs/facet"
+    },
+    "styles": {
+      "$ref": "_defs.schema.json#/$defs/facet"
+    },
+    "themes": {
+      "$ref": "_defs.schema.json#/$defs/facet"
+    },
+    "density": {
+      "$ref": "_defs.schema.json#/$defs/facet"
+    },
+    "tags": {
+      "$ref": "_defs.schema.json#/$defs/string_list"
+    },
+    "use_when": {
+      "$ref": "_defs.schema.json#/$defs/string_list"
+    },
+    "avoid_when": {
+      "$ref": "_defs.schema.json#/$defs/string_list"
+    },
+    "related": {
+      "$ref": "_defs.schema.json#/$defs/entity_ids"
+    },
+    "anti_patterns": {
+      "$ref": "_defs.schema.json#/$defs/entity_ids"
+    },
+    "tokens": {
+      "$ref": "_defs.schema.json#/$defs/token_paths"
+    },
+    "platform_overrides": {
+      "$ref": "_defs.schema.json#/$defs/overrides_map"
+    },
+    "form_factor_overrides": {
+      "$ref": "_defs.schema.json#/$defs/overrides_map"
+    },
+    "a11y": {
+      "$ref": "_defs.schema.json#/$defs/string_list"
+    },
+    "references": {
+      "$ref": "_defs.schema.json#/$defs/ref_ids"
+    },
+    "sources": {
+      "type": "array",
+      "items": {
+        "$ref": "_defs.schema.json#/$defs/source"
+      }
+    },
+    "maintainers": {
+      "$ref": "_defs.schema.json#/$defs/string_list"
+    },
+    "checklist": {
+      "$ref": "_defs.schema.json#/$defs/string_list"
+    },
+    "implementations": {
+      "$ref": "_defs.schema.json#/$defs/implementations"
+    }
+  },
+  "allOf": [
+    {
+      "if": {
+        "properties": {
+          "status": {
+            "const": "deprecated"
+          }
+        }
+      },
+      "then": {
+        "required": [
+          "replaced_by"
+        ]
+      }
+    }
+  ]
+}

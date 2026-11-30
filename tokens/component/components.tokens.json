@@ -1,0 +1,123 @@
+{
+  "$description": "Tầng component: chỉ tham chiếu semantic/primitive.",
+  "button": {
+    "primary": {
+      "bg": {
+        "$type": "color",
+        "$value": "{color.action.primary}"
+      },
+      "bg-hover": {
+        "$type": "color",
+        "$value": "{color.action.primary-hover}"
+      },
+      "fg": {
+        "$type": "color",
+        "$value": "{color.action.on-primary}"
+      }
+    },
+    "secondary": {
+      "bg": {
+        "$type": "color",
+        "$value": "{color.action.secondary}"
+      },
+      "fg": {
+        "$type": "color",
+        "$value": "{color.action.on-secondary}"
+      }
+    },
+    "radius": {
+      "$type": "dimension",
+      "$value": "{radius.md}"
+    },
+    "height": {
+      "$type": "dimension",
+      "$value": "{size.control.md}"
+    },
+    "padding-x": {
+      "$type": "dimension",
+      "$value": "{space.4}"
+    }
+  },
+  "input": {
+    "bg": {
+      "$type": "color",
+      "$value": "{color.surface.default}"
+    },
+    "border": {
+      "$type": "color",
+      "$value": "{color.border.strong}"
+    },
+    "radius": {
+      "$type": "dimension",
+      "$value": "{radius.md}"
+    },
+    "height": {
+      "$type": "dimension",
+      "$value": "{size.control.md}"
+    }
+  },
+  "card": {
+    "bg": {
+      "$type": "color",
+      "$value": "{color.surface.raised}"
+    },
+    "border": {
+      "$type": "color",
+      "$value": "{color.border.subtle}"
+    },
+    "radius": {
+      "$type": "dimension",
+      "$value": "{radius.lg}"
+    },
+    "padding": {
+      "$type": "dimension",
+      "$value": "{space.6}"
+    },
+    "shadow": {
+      "$type": "shadow",
+      "$value": "{shadow.1}"
+    }
+  },
+  "focus": {
+    "ring": {
+      "$type": "color",
+      "$value": "{color.focus.ring}"
+    },
+    "width": {
+      "$type": "dimension",
+      "$value": "{border.focus.width}"
+    },
+    "offset": {
+      "$type": "dimension",
+      "$value": "{border.focus.offset}"
+    }
+  },
+  "dialog": {
+    "bg": {
+      "$type": "color",
+      "$value": "{color.surface.overlay}"
+    },
+    "radius": {
+      "$type": "dimension",
+      "$value": "{radius.xl}"
+    },
+    "scrim": {
+      "$type": "color",
+      "$value": "{color.overlay.scrim}"
+    }
+  },
+  "tab-bar": {
+    "height": {
+      "$type": "dimension",
+      "$value": "56px"
+    },
+    "bg": {
+      "$type": "color",
+      "$value": "{color.surface.default}"
+    },
+    "active": {
+      "$type": "color",
+      "$value": "{color.action.primary}"
+    }
+  }
+}

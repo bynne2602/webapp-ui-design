@@ -1,0 +1,25 @@
+id: hotels
+title: Khách sạn — site thật (link-only)
+entities:
+- cmp.card
+- cmp.navbar
+- ind.travel
+- ptn.section-booking-widget
+- ptn.section-gallery
+- ptn.section-hero
+- sty.editorial
+- sty.playful
+items:
+- ref: ref-000046
+  note: tìm khách sạn theo trải nghiệm thay vì theo địa danh; nút kiểm tra phòng nổi
+    bật
+- ref: ref-000047
+  note: điều hướng 4 cạnh ôm ảnh; link loyalty có tên riêng
+- ref: ref-000048
+  note: card khách sạn hover hiện mô tả và icon tiện ích
+- ref: ref-000049
+  note: ảnh full-width, form đặt phòng chính giữa, lưới ảnh khách
+- ref: ref-000050
+  note: video tắt tiếng sau form đặt phòng dính khi cuộn
+- ref: ref-000051
+  note: chủ đề cắm trại với texture bản đồ; plugin tiếp cận miễn phí

@@ -1,0 +1,17 @@
+id: legal
+title: Luật / chuyên môn — site thật (link-only)
+entities:
+- ind.legal
+- ptn.multi-step-form
+- ptn.pricing
+- ptn.section-bento
+- ptn.section-zigzag
+items:
+- ref: ref-000052
+  note: bài phân tích chuyên môn đặt ngay trang chủ
+- ref: ref-000053
+  note: một ô mô tả nhu cầu pháp lý + tab truyền thống
+- ref: ref-000054
+  note: 3 lối vào theo loại khách và phí công khai
+- ref: ref-000055
+  note: hình ảnh chuyển động kèm case study

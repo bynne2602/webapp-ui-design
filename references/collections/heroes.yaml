@@ -1,0 +1,18 @@
+id: heroes
+title: Hero & section — site thật (link-only)
+entities:
+- ptn.section-bento
+- ptn.section-hero
+items:
+- ref: ref-000094
+  note: demo sản phẩm tương tác nhúng ngay hero
+- ref: ref-000095
+  note: mẫu checkout + walkthrough tương tác
+- ref: ref-000096
+  note: tiêu đề chuyển thành ảnh thiết bị khi cuộn
+- ref: ref-000097
+  note: ticker tin trên tiêu đề, 2 CTA
+- ref: ref-000098
+  note: video full-bleed + chữ đậm
+- ref: ref-000108
+  note: bộ sưu tập 97 bento grid thật để học tỉ lệ ô

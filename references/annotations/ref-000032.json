@@ -1,0 +1,17 @@
+{
+ "ref": "ref-000032",
+ "review_status": "reviewed",
+ "reviewed_by": "claude (tự duyệt, từ bài nghiên cứu)",
+ "items": [
+  {
+   "entity": "cmp.sticky-cta-bar",
+   "confidence": 0.7,
+   "by": "claude"
+  },
+  {
+   "entity": "ind.food-beverage",
+   "confidence": 0.7,
+   "by": "claude"
+  }
+ ]
+}

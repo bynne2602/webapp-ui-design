@@ -1,0 +1,120 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ghi Nhanh — trợ lý ghi chú cuộc họp</title>
+<link rel="stylesheet" href="../../tokens/exports/default/tokens.css">
+<link rel="stylesheet" href="../shared/base.css">
+<style>
+.wrap{max-width:var(--size-container-xl);margin:0 auto;padding:0 var(--space-6)}
+header.top{position:sticky;top:0;z-index:5;background:color-mix(in srgb,var(--color-bg-default) 88%,transparent);backdrop-filter:blur(8px);border-bottom:1px solid var(--color-border-subtle)}
+header.top .wrap{display:flex;align-items:center;gap:var(--space-6);min-height:64px}
+.logo{font-weight:var(--font-weight-bold);font-size:var(--font-size-lg);text-decoration:none;color:inherit}
+nav ul{display:flex;gap:var(--space-2);list-style:none;margin:0;padding:0}
+nav a{display:inline-flex;align-items:center;min-height:var(--size-target-touch);padding:0 var(--space-3);color:var(--color-text-muted);text-decoration:none;border-radius:var(--radius-md)}
+nav a:hover{color:var(--color-text-default);background:var(--color-bg-subtle)}
+.top .actions{margin-left:auto;display:flex;gap:var(--space-2)}
+.hero{padding:var(--space-24) 0 var(--space-16);text-align:center}
+.hero h1{font-size:clamp(2.25rem,4vw + 1rem,var(--font-size-6xl));max-width:18ch;margin:var(--space-4) auto}
+.hero p.lead{font-size:var(--font-size-xl);color:var(--color-text-muted);max-width:60ch;margin:0 auto var(--space-8)}
+.hero .cta{display:flex;gap:var(--space-3);justify-content:center;flex-wrap:wrap}
+.proof{margin-top:var(--space-6);font-size:var(--font-size-sm)}
+.mock{margin:var(--space-12) auto 0;max-width:960px;min-height:360px;border-radius:var(--radius-xl);border:1px solid var(--color-border-default);background:var(--color-surface-raised);box-shadow:var(--shadow-3);display:grid;grid-template-columns:220px 1fr;overflow:hidden;text-align:left}
+.mock aside{background:var(--color-surface-sunken);padding:var(--space-4);display:grid;gap:var(--space-2);align-content:start;font-size:var(--font-size-sm)}
+.mock aside span{padding:var(--space-2);border-radius:var(--radius-sm)}
+.mock aside span[aria-current]{background:var(--color-surface-raised);font-weight:var(--font-weight-semibold)}
+.mock .todo{list-style:none;margin:0;padding:0;display:grid;gap:var(--space-2);font-size:var(--font-size-sm)}.mock .todo li{display:flex;gap:var(--space-2);align-items:center}.mock .box{width:16px;height:16px;border:1.5px solid var(--color-border-strong,var(--color-border-default));border-radius:4px;display:inline-grid;place-items:center;font-size:var(--font-size-sm);line-height:1}.mock .box.done{background:var(--color-action-primary);border-color:var(--color-action-primary);color:var(--color-action-on-primary)}
+.mock .doc{padding:var(--space-6);display:grid;gap:var(--space-3);align-content:start}
+.line{height:10px;border-radius:var(--radius-pill);background:var(--color-border-subtle)}
+section{padding:var(--space-20) 0}
+section h2{font-size:var(--font-size-4xl);text-align:center;margin-bottom:var(--space-3)}
+section .sub{text-align:center;max-width:60ch;margin:0 auto var(--space-12)}
+.features{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:var(--space-6)}
+.features .card h3{font-size:var(--font-size-xl);margin:var(--space-3) 0 var(--space-2)}
+.ico{width:40px;height:40px;border-radius:var(--radius-md);display:grid;place-items:center;background:var(--color-status-info-bg);color:var(--color-status-info-text)}
+.plans{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:var(--space-6);align-items:stretch}
+.plan{display:flex;flex-direction:column;gap:var(--space-4)}
+.plan.featured{border:2px solid var(--color-action-primary)}
+.price{font-size:var(--font-size-4xl);font-weight:var(--font-weight-bold)}
+.price small{font-size:var(--font-size-md);font-weight:var(--font-weight-regular);color:var(--color-text-muted)}
+.plan ul{padding-left:var(--space-5);margin:0;display:grid;gap:var(--space-2)}
+.plan .btn{margin-top:auto}
+.faq{max-width:760px;margin:0 auto;display:grid;gap:var(--space-3)}
+details{border:1px solid var(--color-border-default);border-radius:var(--radius-lg);padding:0 var(--space-4);background:var(--color-surface-default)}
+summary{min-height:56px;display:flex;align-items:center;cursor:pointer;font-weight:var(--font-weight-semibold)}
+details p{padding-bottom:var(--space-4)}
+.final{text-align:center;background:var(--color-surface-sunken);border:1px solid var(--color-border-default);color:var(--color-text-default);border-radius:var(--radius-2xl);padding:var(--space-16) var(--space-6)}
+.final h2{color:inherit}
+footer{padding:var(--space-12) 0;font-size:var(--font-size-sm)}
+footer a{display:inline-flex;align-items:center;min-height:var(--size-target-min);padding:0 var(--space-1)}
+[data-reveal]{opacity:0;transform:translateY(var(--motion-distance-md));transition:opacity var(--motion-duration-reveal) var(--motion-easing-expo-out),transform var(--motion-duration-reveal) var(--motion-easing-expo-out)}
+[data-reveal].in{opacity:1;transform:none}
+@media (prefers-reduced-motion:reduce){[data-reveal]{opacity:1;transform:none}}
+@media (max-width:900px){.features,.plans{grid-template-columns:1fr}.mock{grid-template-columns:1fr}.mock aside{display:none}nav{display:none}}
+@media (max-width:480px){.top .actions .btn-ghost{display:none}.wrap{padding:0 var(--space-4)}}
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Bỏ qua tới nội dung</a>
+<header class="top"><div class="wrap">
+  <a class="logo" href="#">Ghi Nhanh</a>
+  <nav aria-label="Chính"><ul><li><a href="#features">Tính năng</a></li><li><a href="#pricing">Bảng giá</a></li><li><a href="#faq">Hỏi đáp</a></li></ul></nav>
+  <div class="actions"><a class="btn btn-ghost" href="#">Đăng nhập</a><a class="btn btn-primary" href="#pricing">Dùng thử miễn phí</a></div>
+</div></header>
+<main id="main">
+  <div class="hero wrap">
+    <span class="badge badge-info">Mới · Tóm tắt tiếng Việt có dấu chuẩn</span>
+    <h1>Biên bản cuộc họp tự viết trong 30 giây</h1>
+    <p class="lead">Ghi Nhanh nghe cuộc họp, tách ý chính, việc cần làm và người phụ trách. Bạn chỉ cần đọc lại và gửi.</p>
+    <div class="cta"><a class="btn btn-primary" href="#pricing">Dùng thử 14 ngày</a><a class="btn btn-secondary" href="#features">Xem cách hoạt động</a></div>
+    <p class="proof muted">Không cần thẻ thanh toán · Huỷ bất cứ lúc nào</p>
+    <div class="mock" role="img" aria-label="Ảnh minh hoạ giao diện: danh sách cuộc họp bên trái, biên bản bên phải">
+      <aside><span aria-current="true">Họp sprint 28/11</span><span>Khách hàng ABC</span><span>1:1 với Lan</span></aside>
+      <div class="doc"><b>Họp sprint — 28/11/2026</b><div class="line" style="width:90%"></div><div class="line" style="width:75%"></div><div class="line" style="width:82%"></div><b>Việc cần làm (3)</b><ul class="todo"><li><span class="box done" aria-hidden="true">✓</span> Gửi báo giá cho ABC <span class="muted">— Lan, 02/12</span></li><li><span class="box" aria-hidden="true"></span> Chốt phạm vi sprint 29 <span class="muted">— Minh, 03/12</span></li><li><span class="box" aria-hidden="true"></span> Cập nhật tài liệu API <span class="muted">— Huy, 05/12</span></li></ul></div>
+    </div>
+  </div>
+
+  <section id="features"><div class="wrap">
+    <h2 data-reveal>Bớt ghi chép, thêm quyết định</h2>
+    <p class="sub muted" data-reveal>Ba việc tốn thời gian nhất sau mỗi cuộc họp, giờ tự động.</p>
+    <div class="features">
+      <article class="card" data-reveal><div class="ico" aria-hidden="true">✎</div><h3>Tóm tắt theo chủ đề</h3><p class="muted">Gom ý theo từng chủ đề thay vì theo thứ tự nói, kèm trích dẫn thời điểm.</p></article>
+      <article class="card" data-reveal><div class="ico" aria-hidden="true">✓</div><h3>Việc cần làm có chủ</h3><p class="muted">Nhận ra “Lan lo phần này nhé” và tạo việc cho đúng người, đúng hạn.</p></article>
+      <article class="card" data-reveal><div class="ico" aria-hidden="true">⇄</div><h3>Gửi một chạm</h3><p class="muted">Đẩy biên bản sang email, Slack hoặc công cụ quản lý dự án bạn đang dùng.</p></article>
+    </div>
+  </div></section>
+
+  <section id="pricing" style="background:var(--color-bg-subtle)"><div class="wrap">
+    <h2>Bảng giá rõ ràng</h2>
+    <p class="sub muted">Giá đã gồm VAT. Đổi gói bất cứ lúc nào.</p>
+    <div class="plans">
+      <article class="card plan"><h3>Cá nhân</h3><p class="price">0 ₫ <small>/ tháng</small></p><ul><li>5 cuộc họp mỗi tháng</li><li>Tóm tắt cơ bản</li></ul><a class="btn btn-secondary" href="#">Bắt đầu miễn phí</a></article>
+      <article class="card plan featured" aria-label="Gói Nhóm, được chọn nhiều nhất"><span class="badge badge-info">Chọn nhiều nhất</span><h3>Nhóm</h3><p class="price">149.000 ₫ <small>/ người / tháng</small></p><ul><li>Không giới hạn cuộc họp</li><li>Việc cần làm + người phụ trách</li><li>Tích hợp Slack, email</li></ul><a class="btn btn-primary" href="#">Dùng thử 14 ngày</a></article>
+      <article class="card plan"><h3>Doanh nghiệp</h3><p class="price">Liên hệ</p><ul><li>SSO, phân quyền</li><li>Lưu trữ tại Việt Nam</li></ul><a class="btn btn-secondary" href="#">Nói chuyện với chúng tôi</a></article>
+    </div>
+  </div></section>
+
+  <section id="faq"><div class="wrap">
+    <h2>Hỏi đáp</h2><p class="sub muted">Chưa thấy câu trả lời? Nhắn cho chúng tôi.</p>
+    <div class="faq">
+      <details><summary>Dữ liệu cuộc họp lưu ở đâu?</summary><p class="muted">Mã hoá khi lưu và khi truyền. Gói Doanh nghiệp có thể chọn lưu tại Việt Nam.</p></details>
+      <details><summary>Có hiểu giọng miền Bắc, Trung, Nam không?</summary><p class="muted">Có. Độ chính xác giảm khi nhiều người nói chồng lên nhau.</p></details>
+      <details><summary>Huỷ gói thế nào?</summary><p class="muted">Trong Cài đặt → Thanh toán, một bước, không cần gọi điện.</p></details>
+    </div>
+  </div></section>
+
+  <section><div class="wrap"><div class="final">
+    <h2>Cuộc họp tiếp theo, để Ghi Nhanh lo biên bản</h2>
+    <p class="muted" style="margin:var(--space-4) 0 var(--space-8)">14 ngày dùng thử, đầy đủ tính năng.</p>
+    <a class="btn btn-primary" href="#pricing">Dùng thử miễn phí</a>
+  </div></div></section>
+</main>
+<footer class="wrap muted">© 2026 Ghi Nhanh (sản phẩm giả định cho ví dụ) · <a href="#">Điều khoản</a> · <a href="#">Quyền riêng tư</a></footer>
+<script>
+const io = 'IntersectionObserver' in window && !matchMedia('(prefers-reduced-motion: reduce)').matches
+  ? new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } }), { rootMargin: '0px 0px -10% 0px' })
+  : null;
+document.querySelectorAll('[data-reveal]').forEach((el, i) => { el.style.transitionDelay = (i % 3) * 60 + 'ms'; io ? io.observe(el) : el.classList.add('in'); });
+</script>
+</body>
+</html>

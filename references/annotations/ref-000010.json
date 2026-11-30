@@ -1,0 +1,32 @@
+{
+ "ref": "ref-000010",
+ "review_status": "reviewed",
+ "reviewed_by": "claude (tự duyệt)",
+ "items": [
+  {
+   "entity": "sty.dark-tech",
+   "confidence": 0.8,
+   "by": "claude"
+  },
+  {
+   "entity": "cmp.top-app-bar",
+   "confidence": 0.8,
+   "by": "claude"
+  },
+  {
+   "entity": "cmp.breadcrumb",
+   "confidence": 0.8,
+   "by": "claude"
+  },
+  {
+   "entity": "cmp.pagination",
+   "confidence": 0.8,
+   "by": "claude"
+  },
+  {
+   "entity": "cmp.tabs",
+   "confidence": 0.8,
+   "by": "claude"
+  }
+ ]
+}

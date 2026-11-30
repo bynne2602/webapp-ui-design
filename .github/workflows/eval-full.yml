@@ -1,0 +1,20 @@
+name: eval-full
+on:
+  schedule: [{ cron: "0 2 * * 1" }]
+  workflow_dispatch:
+jobs:
+  eval-full:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.12", cache: pip }
+      - run: pip install -e ".[dev,image,browser,embed]" && python -m playwright install --with-deps chromium
+      - run: uid build --vector
+        env: { UID_EMBED_MODEL: "sentence-transformers/paraphrase-multilingual-MiniLM-L12-v2" }
+      - run: python evals/run.py -v
+      - name: Kiểm trình duyệt trên example web
+        run: |
+          for f in examples/*/index.html; do
+            uid check a11y "$f" && uid check responsive "$f" --viewports 390x844,768x1024,1280x800 || exit 1
+          done

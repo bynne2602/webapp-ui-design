@@ -1,0 +1,33 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://webapp-ui-design.dev/schemas/foundation.schema.json",
+  "title": "Foundation",
+  "type": "object",
+  "allOf": [
+    {
+      "$ref": "entity.base.schema.json"
+    }
+  ],
+  "properties": {
+    "kind": {
+      "const": "foundation"
+    },
+    "scale": {
+      "type": [
+        "array",
+        "object"
+      ]
+    },
+    "rules": {
+      "$ref": "_defs.schema.json#/$defs/string_list"
+    },
+    "token_group": {
+      "type": "string"
+    }
+  },
+  "required": [
+    "scale",
+    "rules",
+    "token_group"
+  ]
+}

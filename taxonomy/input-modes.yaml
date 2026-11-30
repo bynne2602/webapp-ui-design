@@ -1,0 +1,9 @@
+version: 1
+values:
+  touch:    {name: Touch, hover: false, min_target_px: 44}
+  pointer:  {name: "Pointer (chuột, trackpad)", hover: true, min_target_px: 24}
+  keyboard: {name: Keyboard, hover: false}
+  stylus:   {name: Stylus, hover: true}
+  voice:    {name: Voice, hover: false}
+  gamepad:  {name: "Gamepad / D-pad", hover: false}
+aliases: {mouse: pointer, trackpad: pointer, pen: stylus, remote: gamepad}

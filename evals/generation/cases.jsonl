@@ -1,0 +1,5 @@
+{"id":"g01","query":"Màn hình tổng quan app ngân hàng cá nhân","brief":{"platform":"ios","form_factor":"phone","industry":"fintech","style":"corporate-trust"},"rubric":"generation.md","expect_all":["cmp.tab-bar","cmp.stat-tile","ind.fintech"]}
+{"id":"g02","query":"Landing page SaaS AI ghi chú cuộc họp","brief":{"platform":"web","form_factor":"desktop","industry":"saas","style":"minimal"},"rubric":"generation.md","expect_all":["lay.landing-page","ptn.pricing"]}
+{"id":"g03","query":"Dashboard quản lý đơn hàng shop online","brief":{"platform":"web","form_factor":"desktop","industry":"ecommerce"},"rubric":"generation.md","expect_all":["lay.saas-dashboard","cmp.data-table"]}
+{"id":"g04","query":"Đặt lịch khám trên tablet tại quầy","brief":{"platform":"android","form_factor":"tablet","industry":"healthcare"},"rubric":"generation.md","expect_all":["ind.healthcare","cmp.date-picker"]}
+{"id":"g05","query":"App desktop ghi chú có command palette","brief":{"platform":"macos","form_factor":"desktop","industry":"productivity"},"rubric":"generation.md","expect_all":["ptn.command-palette","plt.macos"]}

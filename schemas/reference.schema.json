@@ -1,0 +1,199 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://webapp-ui-design.dev/schemas/reference.schema.json",
+  "title": "Reference (1 dòng JSONL)",
+  "type": "object",
+  "required": [
+    "id",
+    "name",
+    "kind",
+    "platform",
+    "source",
+    "quality"
+  ],
+  "properties": {
+    "id": {
+      "$ref": "_defs.schema.json#/$defs/ref_id"
+    },
+    "name": {
+      "type": "string"
+    },
+    "product": {
+      "type": "string"
+    },
+    "kind": {
+      "enum": [
+        "full-page",
+        "screen",
+        "section",
+        "component",
+        "state",
+        "flow",
+        "motion"
+      ]
+    },
+    "surface": {
+      "type": "string"
+    },
+    "platform": {
+      "type": "string"
+    },
+    "form_factor": {
+      "type": "string"
+    },
+    "os_version": {
+      "type": "string"
+    },
+    "framework": {
+      "type": "string"
+    },
+    "industry": {
+      "type": "string"
+    },
+    "theme": {
+      "type": "string"
+    },
+    "viewport": {
+      "type": "object",
+      "properties": {
+        "w": {
+          "type": "integer"
+        },
+        "h": {
+          "type": "integer"
+        }
+      }
+    },
+    "locale": {
+      "type": "string"
+    },
+    "styles": {
+      "$ref": "_defs.schema.json#/$defs/entity_ids"
+    },
+    "components": {
+      "$ref": "_defs.schema.json#/$defs/entity_ids"
+    },
+    "patterns": {
+      "$ref": "_defs.schema.json#/$defs/entity_ids"
+    },
+    "layouts": {
+      "$ref": "_defs.schema.json#/$defs/entity_ids"
+    },
+    "motion": {
+      "$ref": "_defs.schema.json#/$defs/entity_ids"
+    },
+    "palette": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "pattern": "^#[0-9a-f]{6}$"
+      }
+    },
+    "fonts": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "media": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "type",
+          "uri",
+          "sha256"
+        ],
+        "properties": {
+          "type": {
+            "enum": [
+              "image",
+              "video"
+            ]
+          },
+          "uri": {
+            "type": "string"
+          },
+          "sha256": {
+            "type": "string",
+            "pattern": "^[a-f0-9]{64}$"
+          },
+          "phash": {
+            "type": "string",
+            "pattern": "^[a-f0-9]{16}$"
+          },
+          "w": {
+            "type": "integer"
+          },
+          "h": {
+            "type": "integer"
+          },
+          "duration_ms": {
+            "type": "integer"
+          }
+        }
+      }
+    },
+    "quality": {
+      "type": "object",
+      "required": [
+        "score"
+      ],
+      "properties": {
+        "score": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 5
+        },
+        "reviewed_by": {
+          "type": "string"
+        },
+        "issues": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        }
+      }
+    },
+    "source": {
+      "type": "object",
+      "required": [
+        "license",
+        "redistributable"
+      ],
+      "properties": {
+        "url": {
+          "type": "string"
+        },
+        "captured_at": {
+          "type": "string"
+        },
+        "capture_method": {
+          "type": "string"
+        },
+        "license": {
+          "type": "string"
+        },
+        "redistributable": {
+          "type": "boolean"
+        },
+        "attribution": {
+          "type": "string"
+        }
+      }
+    },
+    "flow": {
+      "type": "object",
+      "properties": {
+        "prev": {
+          "$ref": "_defs.schema.json#/$defs/ref_id"
+        },
+        "next": {
+          "$ref": "_defs.schema.json#/$defs/ref_id"
+        }
+      }
+    }
+  },
+  "additionalProperties": false
+}

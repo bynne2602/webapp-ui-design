@@ -1,0 +1,146 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Đơn hàng — Bảng điều khiển cửa hàng</title>
+<link rel="stylesheet" href="../../tokens/exports/default/tokens.css">
+<link rel="stylesheet" href="../shared/base.css">
+<style>
+body{display:grid;grid-template-columns:var(--size-sidebar-expanded) 1fr;min-height:100vh}
+.side{background:var(--color-surface-sunken);border-right:1px solid var(--color-border-subtle);padding:var(--space-4);display:flex;flex-direction:column;gap:var(--space-1);position:sticky;top:0;height:100vh}
+.side .brand{font-weight:var(--font-weight-bold);padding:var(--space-2) var(--space-3) var(--space-4)}
+.side a{display:flex;align-items:center;gap:var(--space-3);min-height:40px;padding:0 var(--space-3);border-radius:var(--radius-md);color:var(--color-text-muted);text-decoration:none}
+.side a:hover{background:var(--color-surface-raised);color:var(--color-text-default)}
+.side a[aria-current=page]{background:var(--color-surface-raised);color:var(--color-text-default);font-weight:var(--font-weight-semibold);box-shadow:var(--shadow-1)}
+.main{min-width:0}
+.topbar{display:flex;align-items:center;gap:var(--space-3);padding:var(--space-4) var(--space-8);border-bottom:1px solid var(--color-border-subtle);background:var(--color-surface-default);position:sticky;top:0;z-index:3;flex-wrap:wrap}
+.topbar h1{font-size:var(--font-size-2xl);margin-right:auto}
+.content{padding:var(--space-6) var(--space-8);display:grid;grid-template-columns:minmax(0,1fr);gap:var(--space-6)}
+.kpis{display:grid;min-width:0;grid-template-columns:repeat(4,minmax(0,1fr));gap:var(--space-4)}
+.kpi .label{font-size:var(--font-size-sm);color:var(--color-text-muted)}
+.kpi .value{white-space:nowrap;font-size:clamp(var(--font-size-xl),1.2vw + 0.75rem,var(--font-size-3xl));font-weight:var(--font-weight-bold);font-variant-numeric:tabular-nums;margin:var(--space-1) 0}
+.delta{font-size:var(--font-size-sm);font-weight:var(--font-weight-semibold)}
+.up{color:var(--color-status-success-text)}.down{color:var(--color-status-danger-text)}
+.grid2{display:grid;grid-template-columns:2fr 1fr;gap:var(--space-4)}
+.card h2{font-size:var(--font-size-lg);margin-bottom:var(--space-1)}
+.chart{width:100%;height:220px;margin-top:var(--space-4)}
+.chart .grid line{stroke:var(--color-border-subtle)}
+.chart .s1{stroke:var(--color-data-1);fill:none;stroke-width:2.5}
+.chart .s2{stroke:var(--color-data-2);fill:none;stroke-width:2.5;stroke-dasharray:6 4}
+.chart text{fill:var(--color-text-muted);font-size:12px}
+.legend{display:flex;gap:var(--space-4);font-size:var(--font-size-sm);color:var(--color-text-muted)}
+.legend i{display:inline-block;width:16px;height:3px;vertical-align:middle;margin-right:var(--space-1);background:var(--color-data-1)}
+.legend i.b{background:repeating-linear-gradient(90deg,var(--color-data-2) 0 6px,transparent 6px 10px)}
+.bars{display:grid;gap:var(--space-3);margin-top:var(--space-4)}
+.bar{display:grid;grid-template-columns:110px 1fr 48px;align-items:center;gap:var(--space-2);font-size:var(--font-size-sm)}
+.bar .t{height:10px;border-radius:var(--radius-pill);background:var(--color-bg-subtle);overflow:hidden}
+.bar .t span{display:block;height:100%;background:var(--color-data-1)}
+.bar b{text-align:right;font-variant-numeric:tabular-nums}
+.filters{display:flex;gap:var(--space-3);flex-wrap:wrap;align-items:end;margin:var(--space-4) 0}
+.filters .field{min-width:180px}
+.filters label{font-size:var(--font-size-sm);color:var(--color-text-muted)}
+.table-wrap{overflow-x:auto;border:1px solid var(--color-border-default);border-radius:var(--radius-lg)}
+table{width:100%;border-collapse:collapse;font-size:var(--font-size-sm)}
+th,td{padding:var(--space-3) var(--space-4);text-align:left;border-bottom:1px solid var(--color-border-subtle);white-space:nowrap}
+thead th{position:sticky;top:0;background:var(--color-surface-sunken);font-weight:var(--font-weight-semibold)}
+th button{all:unset;cursor:pointer;display:inline-flex;gap:var(--space-1);align-items:center;min-height:var(--size-target-min)}
+th button:focus-visible{outline:var(--focus-width) solid var(--color-focus-ring)}
+td.num,th.num{text-align:right;font-variant-numeric:tabular-nums}
+tbody tr:hover{background:var(--color-bg-subtle)}
+.pager{display:flex;justify-content:space-between;align-items:center;padding:var(--space-3) 0;font-size:var(--font-size-sm)}
+.tabbar{display:none}
+.empty{text-align:center;padding:var(--space-12) var(--space-4)}
+.empty[hidden]{display:none}
+@media (max-width:1100px){.kpis{grid-template-columns:repeat(2,minmax(0,1fr))}.grid2{grid-template-columns:1fr}}
+@media (max-width:780px){body{grid-template-columns:minmax(0,1fr)}.kpi .value{font-size:var(--font-size-xl)}.side{display:none}.topbar,.content{padding-left:var(--space-4);padding-right:var(--space-4)}
+  .col-opt{display:none}
+  .tabbar{display:grid;grid-template-columns:repeat(4,1fr);position:fixed;bottom:0;left:0;right:0;z-index:4;background:var(--color-surface-default);border-top:1px solid var(--color-border-subtle);padding-bottom:env(safe-area-inset-bottom)}
+  .tabbar a{min-height:56px;display:grid;place-items:center;font-size:var(--font-size-xs);color:var(--color-text-muted);text-decoration:none}
+  .tabbar a[aria-current=page]{color:var(--color-action-primary);font-weight:var(--font-weight-semibold)}
+  .content{padding-bottom:calc(56px + var(--space-6))}}
+</style>
+</head>
+<body>
+<nav class="side" aria-label="Điều hướng chính">
+  <div class="brand">Tiệm Gốm Mộc</div>
+  <a href="#">Tổng quan</a><a href="#" aria-current="page">Đơn hàng</a><a href="#">Sản phẩm</a><a href="#">Khách hàng</a><a href="#">Báo cáo</a><a href="#" style="margin-top:auto">Cài đặt</a>
+</nav>
+<div class="main">
+  <header class="topbar">
+    <h1>Đơn hàng</h1>
+    <label class="sr-only" for="range">Khoảng thời gian</label>
+    <select id="range" class="input"><option>7 ngày qua</option><option selected>30 ngày qua</option><option>Quý này</option></select>
+    <button class="btn btn-secondary" type="button">Xuất CSV</button>
+    <button class="btn btn-primary" type="button">Tạo đơn</button>
+  </header>
+  <main class="content" id="main">
+    <section class="kpis" aria-label="Chỉ số chính, so với 30 ngày trước">
+      <div class="card kpi"><div class="label">Doanh thu</div><div class="value" title="182.450.000 ₫">182,5 tr ₫<span class="sr-only"> (182.450.000 ₫)</span></div><div class="delta up">▲ 12,4% <span class="muted">so với kỳ trước</span></div></div>
+      <div class="card kpi"><div class="label">Số đơn</div><div class="value">1.284</div><div class="delta up">▲ 8,1%</div></div>
+      <div class="card kpi"><div class="label">Giá trị đơn TB</div><div class="value">142.100 ₫</div><div class="delta down">▼ 2,3%</div></div>
+      <div class="card kpi"><div class="label">Tỉ lệ hoàn</div><div class="value">1,9%</div><div class="delta up">▼ 0,4 điểm <span class="muted">(tốt hơn)</span></div></div>
+    </section>
+    <div class="grid2">
+      <section class="card" aria-labelledby="c1">
+        <h2 id="c1">Doanh thu tăng đều, cuối tuần cao nhất</h2>
+        <div class="legend"><span><i></i>30 ngày qua</span><span><i class="b"></i>Kỳ trước</span></div>
+        <svg class="chart" viewBox="0 0 600 220" role="img" aria-label="Biểu đồ đường doanh thu theo ngày: kỳ này từ 4 lên 8 triệu đồng mỗi ngày, cao hơn kỳ trước khoảng 12%">
+          <g class="grid"><line x1="40" y1="20" x2="590" y2="20"/><line x1="40" y1="80" x2="590" y2="80"/><line x1="40" y1="140" x2="590" y2="140"/><line x1="40" y1="200" x2="590" y2="200"/></g>
+          <text x="0" y="24">9tr</text><text x="0" y="84">6tr</text><text x="0" y="144">3tr</text><text x="0" y="204">0</text>
+          <polyline class="s2" points="40,130 120,128 200,120 280,124 360,112 440,108 520,100 590,96"/>
+          <polyline class="s1" points="40,120 120,112 200,98 280,104 360,84 440,76 520,60 590,52"/>
+        </svg>
+      </section>
+      <section class="card" aria-labelledby="c2">
+        <h2 id="c2">Kênh bán</h2><p class="muted" style="font-size:var(--font-size-sm)">Tỉ trọng doanh thu</p>
+        <div class="bars">
+          <div class="bar"><span>Website</span><div class="t"><span style="width:46%"></span></div><b>46%</b></div>
+          <div class="bar"><span>Sàn TMĐT</span><div class="t"><span style="width:31%"></span></div><b>31%</b></div>
+          <div class="bar"><span>Mạng xã hội</span><div class="t"><span style="width:17%"></span></div><b>17%</b></div>
+          <div class="bar"><span>Tại cửa hàng</span><div class="t"><span style="width:6%"></span></div><b>6%</b></div>
+        </div>
+      </section>
+    </div>
+    <section class="card" aria-labelledby="t1">
+      <h2 id="t1">Đơn gần đây</h2>
+      <form class="filters" role="search" onsubmit="return false">
+        <div class="field"><label for="q">Tìm mã đơn, khách hàng</label><input id="q" class="input" type="search" autocomplete="off"></div>
+        <div class="field"><label for="st">Trạng thái</label><select id="st" class="input"><option value="">Tất cả</option><option>Chờ xử lý</option><option>Đang giao</option><option>Hoàn tất</option><option>Đã huỷ</option></select></div>
+      </form>
+      <div class="table-wrap">
+        <table>
+          <caption class="sr-only">Danh sách đơn, sắp xếp theo ngày mới nhất</caption>
+          <thead><tr><th scope="col">Mã đơn</th><th scope="col">Khách hàng</th><th scope="col" class="col-opt">Ngày</th><th scope="col">Trạng thái</th><th scope="col" class="num" aria-sort="none"><button type="button" id="sortTotal">Tổng tiền <span aria-hidden="true">↕</span></button></th></tr></thead>
+          <tbody id="rows"></tbody>
+        </table>
+        <div class="empty" id="empty" hidden><p><b>Không có đơn nào khớp bộ lọc</b></p><p class="muted">Thử bỏ bớt điều kiện lọc.</p><button class="btn btn-secondary" type="button" id="clear" style="margin-top:var(--space-4)">Xoá bộ lọc</button></div>
+      </div>
+      <div class="pager"><span class="muted" id="count" aria-live="polite"></span><span><button class="btn btn-ghost" disabled type="button">Trước</button><button class="btn btn-ghost" type="button">Sau</button></span></div>
+    </section>
+  </main>
+</div>
+<nav class="tabbar" aria-label="Điều hướng chính (di động)"><a href="#">Tổng quan</a><a href="#" aria-current="page">Đơn hàng</a><a href="#">Sản phẩm</a><a href="#">Thêm</a></nav>
+<script>
+const ST = {'Chờ xử lý':'warning','Đang giao':'info','Hoàn tất':'success','Đã huỷ':'danger'};
+const ICON = {warning:'◷',info:'➜',success:'✓',danger:'✕'};
+const data = [
+ ['#DH1284','Nguyễn Thu Hà','28/11/2026','Chờ xử lý',420000],['#DH1283','Trần Minh Khoa','28/11/2026','Đang giao',1250000],
+ ['#DH1282','Lê Hoàng Yến','27/11/2026','Hoàn tất',89000],['#DH1281','Phạm Quốc Bảo','27/11/2026','Đã huỷ',310000],
+ ['#DH1280','Vũ Ngọc Anh','26/11/2026','Hoàn tất',2180000],['#DH1279','Đỗ Gia Huy','26/11/2026','Đang giao',560000]];
+const vnd = new Intl.NumberFormat('vi-VN',{style:'currency',currency:'VND'});
+let dir = 0;
+function render(){
+  const q = document.getElementById('q').value.trim().toLowerCase(), s = document.getElementById('st').value;
+  let rows = data.filter(r => (!s || r[3]===s) && (!q || (r[0]+r[1]).toLowerCase().includes(q)));
+  if (dir) rows = rows.slice().sort((a,b)=>(a[4]-b[4])*dir);
+  document.getElementById('rows').innerHTML = rows.map(r=>`<tr><td>${r[0]}</td><td>${r[1]}</td><td class="col-opt">${r[2]}</td><td><span class="badge badge-${ST[r[3]]}"><span aria-hidden="true">${ICON[ST[r[3]]]}</span>${r[3]}</span></td><td class="num">${vnd.format(r[4])}</td></tr>`).join('');
+  document.getElementById('empty').hidden = rows.length > 0;
+  document.getElementById('count').textContent = `${rows.length} / ${data.length} đơn`;
+}
+['q','st'].forEach(id=>document.getElementById(id).addEventListener('input',render));
+document.getElementById('clear').onclick = () => { document.getElementById('q').value=''; document.getElementById('st').value=''; render(); };
+document.getElementById('sortTotal').onclick = e => { dir = dir===1?-1:1; e.currentTarget.closest('th').setAttribute('aria-sort', dir===1?'ascending':'descending'); render(); };
+render();
+</script>
+</body>
+</html>

@@ -1,0 +1,150 @@
+{
+  "color": {
+    "$type": "color",
+    "bg": {
+      "default": {
+        "$value": "{color.neutral.50}"
+      },
+      "subtle": {
+        "$value": "{color.neutral.100}"
+      },
+      "inverse": {
+        "$value": "{color.neutral.900}"
+      }
+    },
+    "surface": {
+      "default": {
+        "$value": "{color.neutral.0}"
+      },
+      "raised": {
+        "$value": "{color.neutral.0}"
+      },
+      "sunken": {
+        "$value": "{color.neutral.100}"
+      },
+      "overlay": {
+        "$value": "{color.neutral.0}"
+      }
+    },
+    "text": {
+      "default": {
+        "$value": "{color.neutral.900}"
+      },
+      "muted": {
+        "$value": "{color.neutral.600}"
+      },
+      "subtle": {
+        "$value": "{color.neutral.550}"
+      },
+      "link": {
+        "$value": "{color.blue.700}"
+      },
+      "inverse": {
+        "$value": "{color.neutral.50}"
+      }
+    },
+    "border": {
+      "subtle": {
+        "$value": "{color.neutral.200}"
+      },
+      "default": {
+        "$value": "{color.neutral.300}"
+      },
+      "strong": {
+        "$value": "{color.neutral.500}"
+      }
+    },
+    "action": {
+      "primary": {
+        "$value": "{color.blue.600}"
+      },
+      "primary-hover": {
+        "$value": "{color.blue.700}"
+      },
+      "on-primary": {
+        "$value": "{color.neutral.0}"
+      },
+      "secondary": {
+        "$value": "{color.neutral.100}"
+      },
+      "on-secondary": {
+        "$value": "{color.neutral.900}"
+      },
+      "danger": {
+        "$value": "{color.red.600}"
+      },
+      "on-danger": {
+        "$value": "{color.neutral.0}"
+      }
+    },
+    "status": {
+      "success": {
+        "$value": "{color.green.600}"
+      },
+      "success-bg": {
+        "$value": "{color.green.50}"
+      },
+      "success-text": {
+        "$value": "{color.green.800}"
+      },
+      "warning": {
+        "$value": "{color.amber.600}"
+      },
+      "warning-bg": {
+        "$value": "{color.amber.50}"
+      },
+      "warning-text": {
+        "$value": "{color.amber.800}"
+      },
+      "danger": {
+        "$value": "{color.red.600}"
+      },
+      "danger-bg": {
+        "$value": "{color.red.50}"
+      },
+      "danger-text": {
+        "$value": "{color.red.800}"
+      },
+      "info": {
+        "$value": "{color.blue.600}"
+      },
+      "info-bg": {
+        "$value": "{color.blue.50}"
+      },
+      "info-text": {
+        "$value": "{color.blue.800}"
+      }
+    },
+    "focus": {
+      "ring": {
+        "$value": "{color.blue.600}"
+      }
+    },
+    "overlay": {
+      "scrim": {
+        "$value": "#0f172a99"
+      }
+    },
+    "data": {
+      "1": {
+        "$value": "{color.blue.600}"
+      },
+      "2": {
+        "$value": "{color.teal.600}"
+      },
+      "3": {
+        "$value": "{color.amber.600}"
+      },
+      "4": {
+        "$value": "{color.pink.600}"
+      },
+      "5": {
+        "$value": "{color.violet.600}"
+      },
+      "6": {
+        "$value": "{color.lime.700}"
+      }
+    }
+  },
+  "$description": "Semantic — theme light (mặc định). Component chỉ được tham chiếu tầng này."
+}

@@ -25,6 +25,7 @@ import datetime as dt
 import io
 import json
 import os
+import random
 import re
 import shutil
 import subprocess
@@ -112,6 +113,18 @@ def brand(h: str) -> str:
     return p[-2] if len(p) >= 2 else h
 
 
+GENERIC = {"www", "m", "en", "vn", "app", "apps", "web", "site", "home", "my", "cloud", "online", "shop", "store", "blog", "news",
+           "mail", "portal", "global", "official", "login", "account", "com", "net", "org", "co", "gov", "edu"}
+
+
+def brand_keys(h: str) -> set[str]:
+    """Mọi nhãn có thể là thương hiệu: m365.cloud.microsoft → {cloud→bỏ, microsoft, m365}. Tránh lấy microsoft.com khi đã có."""
+    keys = {brand(h)}
+    keys |= {x for x in h.split(".") if len(x) >= 4 and x not in GENERIC}
+    return keys - GENERIC
+
+
+
 def known_sites():
     hosts, brands = set(), set()
     for f in list((ROOT / "pipeline" / "sites").glob("*.csv")) + list((ROOT / "pipeline" / "sites" / "daily").glob("*.csv")):
@@ -120,7 +133,7 @@ def known_sites():
             if u.startswith("http"):
                 h = host_of(u)
                 hosts.add(h)
-                brands.add(brand(h))
+                brands |= brand_keys(h)
     return hosts, brands
 
 
@@ -224,18 +237,18 @@ def bump(day: str, line: str):
     new = f"{a}.{b}.{c + 1}"
     for rel in ("package.json", ".claude-plugin/plugin.json", ".claude-plugin/marketplace.json"):
         p = ROOT / rel
-        p.write_text(re.sub(r'("version":\s*")' + re.escape(old) + '"', r"\g<1>" + new + '"', p.read_text(encoding="utf-8")), encoding="utf-8")
+        p.write_text(re.sub(r'("version":\s*")' + re.escape(old) + '"', r"\g<1>" + new + '"', p.read_text(encoding="utf-8")), encoding="utf-8", newline="\n")
     p = ROOT / "pyproject.toml"
-    p.write_text(re.sub(r'(?m)^version = "' + re.escape(old) + '"', f'version = "{new}"', p.read_text(encoding="utf-8")), encoding="utf-8")
+    p.write_text(re.sub(r'(?m)^version = "' + re.escape(old) + '"', f'version = "{new}"', p.read_text(encoding="utf-8")), encoding="utf-8", newline="\n")
     for rel in ("README.md", "README.vi.md"):
         p = ROOT / rel
         p.write_text(p.read_text(encoding="utf-8").replace(f"skill-{old}-informational", f"skill-{new}-informational")
-                     .replace(f"Skill {old}]", f"Skill {new}]"), encoding="utf-8")
+                     .replace(f"Skill {old}]", f"Skill {new}]"), encoding="utf-8", newline="\n")
     p = ROOT / "CHANGELOG.md"
     txt = p.read_text(encoding="utf-8")
     entry = f"## [dataset hằng ngày {new}] — {day}\n{line}\n\n"
     i = txt.find("\n## ")
-    p.write_text(txt[:i + 1] + entry + txt[i + 1:] if i >= 0 else txt + "\n" + entry, encoding="utf-8")
+    p.write_text(txt[:i + 1] + entry + txt[i + 1:] if i >= 0 else txt + "\n" + entry, encoding="utf-8", newline="\n")
     return old, new
 
 
@@ -261,6 +274,20 @@ def publish(new: str):
 
 
 def main(argv=None):
+    try:
+        return run(argv)
+    except Exception as e:  # noqa: BLE001
+        import traceback
+        traceback.print_exc()
+        a = _args(argv)
+        f = Path(a.work) / "last-run.json"
+        st_ = json.loads(f.read_text(encoding="utf-8")) if f.exists() else {"date": a.date}
+        st_.update({"ok": False, "error": f"{type(e).__name__}: {e}"[:500], "finished": dt.datetime.now().isoformat(timespec="seconds")})
+        f.write_text(json.dumps(st_, ensure_ascii=False, indent=1), encoding="utf-8")
+        return 5
+
+
+def _args(argv=None):
     ap = argparse.ArgumentParser()
     ap.add_argument("--work", required=True, help="thư mục làm việc ngoài repo (ảnh cắt, jsonl thô)")
     ap.add_argument("--base", default="", help="comp-out của lần chụp lớn trước (v6) để gộp")
@@ -269,12 +296,17 @@ def main(argv=None):
     ap.add_argument("--max-sites", type=int, default=700)
     ap.add_argument("--hours", type=float, default=5)
     ap.add_argument("--workers", type=int, default=4)
+    ap.add_argument("--top", type=int, default=300_000, help="chỉ lấy trong top N của Tranco")
     ap.add_argument("--vn-share", type=float, default=0.25, help="tỷ lệ site .vn/tiếng Việt mong muốn mỗi lô")
     ap.add_argument("--date", default=dt.date.today().isoformat())
     ap.add_argument("--push", action="store_true")
     ap.add_argument("--publish", action="store_true")
     ap.add_argument("--skip-capture", action="store_true", help="chỉ gộp, dựng và ra bản (thử)")
-    a = ap.parse_args(argv)
+    return ap.parse_args(argv)
+
+
+def run(argv=None):
+    a = _args(argv)
     t0 = time.time()
     work = Path(a.work)
     day_dir = work / a.date
@@ -283,6 +315,10 @@ def main(argv=None):
     (work / "last-run.json").write_text(json.dumps(status, ensure_ascii=False, indent=1), encoding="utf-8")
 
     if a.push:
+        # phần dở dang của lần chạy lỗi trước: cất vào stash (không xoá) rồi về đúng origin/main
+        if sh(["git", "status", "--porcelain"], check=False).stdout.strip():
+            sh(["git", "stash", "push", "-u", "-m", f"daily: phần dở dang trước {a.date}"])
+        sh(["git", "checkout", "main"])
         sh(["git", "pull", "--ff-only", "origin", "main"])
     hosts, brands = known_sites()
     tried_f = work / "tried.txt"
@@ -291,34 +327,42 @@ def main(argv=None):
     picked = [json.loads(x) for x in picked_f.read_text(encoding="utf-8").splitlines() if x.strip()] if picked_f.exists() else []
     for r in picked:
         hosts.add(r["host"])
-        brands.add(brand(r["host"]))
+        brands |= brand_keys(r["host"])
 
     if not a.skip_capture:
-        cand = [(r, d) for r, d in tranco(work) if d not in tried and d.removeprefix("www.") not in hosts and brand(d) not in brands]
+        cand = [(r, d) for r, d in tranco(work) if r <= a.top and d not in tried and d.removeprefix("www.") not in hosts
+                and not (brand_keys(d) & brands)]
+        random.Random(a.date).shuffle(cand)  # trộn theo ngày: không chỉ lấy site toàn cầu lớn nhất
         vn = [x for x in cand if x[1].endswith(".vn")]
         other = [x for x in cand if not x[1].endswith(".vn")]
         log(f"ứng viên: {len(cand)} ({len(vn)} .vn)")
         while True:
             dist, _ = distinct_new(day_dir / "comp-out" / "components.jsonl")
-            short = {t: a.target - dist[t] for t in TYPES if dist[t] < a.target}
-            log("thiếu:", short or "không")
-            if not short or len(picked) >= a.max_sites or time.time() - t0 > a.hours * 3600 or not (vn or other):
+            below = {t: dist[t] for t in TYPES if dist[t] < a.target}
+            log(f"loại chưa đủ {a.target} (đang có):", below or "không")
+            if not below or len(picked) >= a.max_sites or time.time() - t0 > a.hours * 3600 or not (vn or other):
                 break
-            n_vn = int(a.batch * a.vn_share)
-            chunk = vn[:n_vn * 4] + other[:(a.batch - n_vn) * 4]
-            vn, other = vn[n_vn * 4:], other[(a.batch - n_vn) * 4:]
-            with ThreadPoolExecutor(16) as ex:
-                results = list(ex.map(probe, chunk))
+            want = min(a.batch, a.max_sites - len(picked))
+            n_vn = int(want * a.vn_share)
             batch = []
-            for (rank, dom), (rec, why) in zip(chunk, results):
-                tried.add(dom)
-                if not rec or rec["host"] in hosts or brand(rec["host"]) in brands:
-                    continue
-                hosts.add(rec["host"])
-                brands.add(brand(rec["host"]))
-                batch.append(rec)
-                if len(batch) >= a.batch:
-                    break
+            while len(batch) < want and (vn or other):  # dò tiếp tới khi đủ lô, vì nhiều domain không qua bước lọc
+                need_vn = sum(1 for r in batch if r["locale"] == "vi") < n_vn
+                k = 2 * (want - len(batch))
+                chunk = (vn[:k] if need_vn else []) + other[:k]
+                if need_vn:
+                    vn = vn[k:]
+                other = other[k:]
+                if not chunk:
+                    chunk, vn = vn[:k], vn[k:]
+                with ThreadPoolExecutor(16) as ex:
+                    results = list(ex.map(probe, chunk))
+                for (rank, dom), (rec, why) in zip(chunk, results):
+                    tried.add(dom)
+                    if not rec or len(batch) >= want or rec["host"] in hosts or brand_keys(rec["host"]) & brands:
+                        continue
+                    hosts.add(rec["host"])
+                    brands |= brand_keys(rec["host"])
+                    batch.append(rec)
             tried_f.write_text("\n".join(sorted(tried)), encoding="utf-8")
             if not batch:
                 continue
@@ -338,9 +382,10 @@ def main(argv=None):
             sites_status[s["status"]] += 1
             if s["status"] == "ok":
                 sites_ok.append(s)
-    short = {t: dist[t] for t in TYPES if dist[t] < a.target}
+    short = {t: dist[t] for t in TYPES if dist[t] < a.target}  # loại chưa đủ → số mẫu khác nhau mới đang có
     status.update({"sites_tried": len(picked), "sites_ok": len(sites_ok), "status": dict(sites_status),
-                   "distinct_new": {t: dist[t] for t in TYPES}, "samples_new": {t: samples[t] for t in TYPES}, "short": short})
+                   "distinct_new": {t: dist[t] for t in TYPES}, "samples_new": {t: samples[t] for t in TYPES},
+                   "below_target_have": short})
 
     if not sites_ok:
         status["error"] = "không có site mới nào chụp được"
@@ -353,7 +398,7 @@ def main(argv=None):
     dd = ROOT / "pipeline" / "sites" / "daily"
     dd.mkdir(parents=True, exist_ok=True)
     with open(dd / f"{a.date}.csv", "w", encoding="utf-8", newline="") as fh:
-        w = csv.DictWriter(fh, fieldnames=["industry", "url", "locale", "note", "status"])
+        w = csv.DictWriter(fh, fieldnames=["industry", "url", "locale", "note", "status"], lineterminator="\n")
         w.writeheader()
         stat = {}
         if sj.exists():
@@ -375,7 +420,7 @@ def main(argv=None):
          "| Loại | Mẫu khác nhau mới | Mẫu mới | Tổng khác nhau sau khi gộp |", "|---|---:|---:|---:|"]
     for t in TYPES:
         L.append(f"| {t} | {dist[t]} | {samples[t]} | {summ.get(t, {}).get('distinct', 0)} |")
-    (rep / f"{a.date}.md").write_text("\n".join(L) + "\n", encoding="utf-8")
+    (rep / f"{a.date}.md").write_text("\n".join(L) + "\n", encoding="utf-8", newline="\n")
     status["report"] = f"docs/dataset/daily/{a.date}.md"
 
     line = (f"- {len(sites_ok)} site mới ({vn_ok} VN), {sum(samples.values())} mẫu mới, {sum(dist.values())} mẫu khác nhau mới. "
@@ -410,7 +455,7 @@ def main(argv=None):
     status["ok"] = not status.get("error")
     status["finished"] = dt.datetime.now().isoformat(timespec="seconds")
     (work / "last-run.json").write_text(json.dumps(status, ensure_ascii=False, indent=1), encoding="utf-8")
-    log("xong:", json.dumps({k: status.get(k) for k in ("version", "sites_ok", "short", "pushed", "publish", "error")}, ensure_ascii=False))
+    log("xong:", json.dumps({k: status.get(k) for k in ("version", "sites_ok", "below_target_have", "pushed", "publish", "error")}, ensure_ascii=False))
     return 0 if status["ok"] else 4
 
 

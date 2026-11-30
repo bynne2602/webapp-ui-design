@@ -58,3 +58,16 @@ def test_bump_updates_every_version_file(tmp_path, monkeypatch):
         txt = (tmp_path / rel).read_text(encoding="utf-8")
         assert new in txt and f'"{old}"' not in txt
     assert f"[dataset hằng ngày {new}] — 2026-12-01" in (tmp_path / "CHANGELOG.md").read_text(encoding="utf-8")
+
+
+def test_brand_keys_catch_brand_tlds():
+    assert "microsoft" in du.brand_keys("m365.cloud.microsoft")
+    assert du.brand_keys("microsoft.com") & du.brand_keys("m365.cloud.microsoft")
+    assert "cloud" not in du.brand_keys("m365.cloud.microsoft")
+    assert not (du.brand_keys("vnexpress.net") & du.brand_keys("tuoitre.vn"))
+
+
+def test_error_is_written_to_last_run(tmp_path):
+    rc = du.main(["--work", str(tmp_path), "--skip-capture", "--date", "2000-01-02"])
+    st = json.loads((tmp_path / "last-run.json").read_text(encoding="utf-8"))
+    assert rc == 2 and st["error"]

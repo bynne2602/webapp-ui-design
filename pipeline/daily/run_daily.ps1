@@ -13,6 +13,7 @@ $env:PYTHONIOENCODING = "utf-8"
 $env:PATH = (Join-Path $Root ".venv-capture\Scripts") + ";" + $env:PATH
 Set-Location $Repo
 "=== bắt đầu $(Get-Date -Format s)" | Out-File -Append -Encoding utf8 $Log
+git checkout main *>> $Log
 git pull --ff-only origin main *>> $Log
 $args2 = @("pipeline\daily\daily_update.py", "--work", $Work, "--base", $Base, "--push", "--publish")
 if ($Extra) { $args2 += $Extra.Split(" ") }

@@ -35,3 +35,7 @@ python tools/build_industries.py      # skill/rules/13-industries.md
 python tools/build_component_library.py <comp-out>/components.jsonl --sites <comp-out>/sites-components.jsonl
 # ghi docs/dataset/components/*, skill/rules/18-component-library.md và khối số đo trong 15, 16
 ```
+
+## Bổ sung hằng ngày (từ 01/12/2026)
+- Mỗi ngày máy nghiên cứu tự chụp thêm site thật mới (nguồn Tranco top 1M, bỏ site và thương hiệu đã có) tới khi mỗi loại trong 26 loại có ≥ 20 mẫu khác nhau mới, rồi dựng lại dataset, tăng patch version và push. Cách chạy: `pipeline/daily/README.md`.
+- Báo cáo từng ngày: `docs/dataset/daily/<ngày>.md` (loại nào chưa đủ thì ghi rõ). Danh sách site: `pipeline/sites/daily/<ngày>.csv`.

@@ -11,3 +11,6 @@ node_modules/
 Thumbs.db
 .env
 *.local.json
+engine/ui_intel/_home/
+dist-pypi/
+*.tgz

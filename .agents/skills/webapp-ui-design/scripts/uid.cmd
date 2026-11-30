@@ -10,4 +10,6 @@ echo uid: khong tim thay UID_HOME. Dat bien UID_HOME=duong\dan\webapp-ui-design 
 exit /b 2
 :run
 set "PYTHONPATH=%UID_HOME%\engine;%PYTHONPATH%"
-python -m ui_intel %*
+set "PY=python"
+if exist "%~dp0.uid-python" set /p PY=<"%~dp0.uid-python"
+"%PY%" -m ui_intel %*

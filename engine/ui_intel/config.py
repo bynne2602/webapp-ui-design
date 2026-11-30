@@ -27,6 +27,10 @@ def find_home(start: str | os.PathLike | None = None) -> Path:
     stable = Path.home() / ".webapp-ui-design"
     if (stable / MARKER).exists():
         return stable
+    # bản cài từ PyPI: dữ liệu đóng gói kèm trong ui_intel/_home
+    bundled = Path(__file__).resolve().parent / "_home"
+    if (bundled / MARKER).exists():
+        return bundled
     raise FileNotFoundError(
         "Không tìm thấy dữ liệu webapp-ui-design. Chạy `npx github:bynne2602/webapp-ui-design init --global` "
         "hoặc đặt biến môi trường UID_HOME trỏ tới repo đã clone."
@@ -57,7 +61,13 @@ class Paths:
     def evals(self) -> Path: return self.home / "evals"
     @property
     def dist(self) -> Path:
-        return Path(os.environ.get("UID_DIST", self.home / "dist"))
+        env = os.environ.get("UID_DIST")
+        if env:
+            return Path(env)
+        # dữ liệu nằm trong site-packages (chỉ đọc) → ghi bản build vào cache người dùng
+        if self.home.name == "_home" or not os.access(self.home, os.W_OK):
+            return Path.home() / ".cache" / "webapp-ui-design" / "dist"
+        return self.home / "dist"
     @property
     def catalog_json(self) -> Path: return self.dist / "catalog.json"
     @property

@@ -1,11 +1,11 @@
 [build-system]
-requires = ["setuptools>=68"]
+requires = ["setuptools>=77"]
 build-backend = "setuptools.build_meta"
 
 [project]
-name = "ui-intel"
-version = "0.2.1"
-description = "Engine tra cứu, build và kiểm tra tri thức thiết kế UI cho agent (CLI `uid`)"
+name = "webapp-ui-design"
+version = "3.1.0"
+description = "Bộ quy chuẩn thiết kế UI cho AI agent: skill + catalog + engine `uid` (cài skill, tra cứu, xuất design token, kiểm contrast/UX)"
 readme = "README.md"
 license = "MIT"
 requires-python = ">=3.10"
@@ -26,9 +26,15 @@ dev = ["pytest>=8", "Pillow>=10", "pre-commit>=3"]
 
 [project.scripts]
 uid = "ui_intel.cli:main"
+webapp-ui-design = "ui_intel.cli:main"
 
 [tool.setuptools.packages.find]
 where = ["engine"]
+include = ["ui_intel*"]
+
+[tool.setuptools.package-data]
+# dữ liệu được tools/build_pypi.py chép vào engine/ui_intel/_home trước khi build
+ui_intel = ["_home/**/*", "_home/**/.*"]
 
 [tool.pytest.ini_options]
 testpaths = ["tests"]

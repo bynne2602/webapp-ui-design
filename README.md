@@ -28,9 +28,15 @@ npx github:bynne2602/webapp-ui-design init               # current project only
 npx github:bynne2602/webapp-ui-design init --target all  # also Cursor, Copilot, Gemini, Windsurf rules
 npx github:bynne2602/webapp-ui-design doctor             # check the optional uid engine
 ```
-Catalog data is copied to `~/.webapp-ui-design`, so clearing the npm cache does not break it. Re-run `init` to update.
+Catalog data is copied to `~/.webapp-ui-design`, so clearing the npm cache does not break it. Re-run `init` to update. Once the package is on npm: `npx webapp-ui-design init --global`.
 
-### 3. pip (the `uid` engine)
+### 3. pip
+Once the package is on PyPI (skill and data bundled):
+```bash
+pip install webapp-ui-design
+uid install-skill --global     # or, inside a project: uid install-skill
+```
+From source (to modify or contribute):
 ```bash
 git clone https://github.com/bynne2602/webapp-ui-design
 cd webapp-ui-design
@@ -52,6 +58,8 @@ uid tokens export --to css,tailwind,swiftui,compose,flutter,figma --preset finte
 uid check ux page.html
 ```
 More: [docs/getting-started.md](docs/getting-started.md) · [docs/cli.md](docs/cli.md) · rule index: [skill/rules/README.md](skill/rules/README.md).
+
+Maintainers: publishing to npm/PyPI is described in [docs/publishing.md](docs/publishing.md).
 
 ## Layout
 | Layer | Path | |

@@ -18,5 +18,7 @@ if [ -z "$UID_HOME" ]; then
 fi
 export UID_HOME
 if command -v uid >/dev/null 2>&1 && [ "$(command -v uid)" != "$0" ]; then exec uid "$@"; fi
+# .uid-python do `uid install-skill` (bản pip) ghi: Python đã cài engine
+if [ -z "$PYTHON" ] && [ -f "$here/.uid-python" ]; then PYTHON="$(cat "$here/.uid-python")"; fi
 PY="${PYTHON:-python3}"; command -v "$PY" >/dev/null 2>&1 || PY=python
 PYTHONPATH="$UID_HOME/engine${PYTHONPATH:+:$PYTHONPATH}" exec "$PY" -m ui_intel "$@"

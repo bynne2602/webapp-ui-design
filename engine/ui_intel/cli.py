@@ -456,6 +456,50 @@ def cmd_stats(a):
     return 0
 
 
+SKILL_TARGETS = {"claude": ".claude/skills/webapp-ui-design", "agents": ".agents/skills/webapp-ui-design"}
+
+
+def cmd_install_skill(a):
+    """Chép skill/ vào dự án hoặc thư mục người dùng (giống `npx ... init`)."""
+    import shutil
+    import stat
+
+    P = get_paths()
+    base = Path.home() if a.global_ else Path(a.dir).resolve()
+    targets = [t.strip() for t in (a.target or ("claude,agents" if a.global_ else "claude")).split(",") if t.strip()]
+    if "all" in targets:
+        targets = list(SKILL_TARGETS)
+    code = 0
+    for t in targets:
+        rel = SKILL_TARGETS.get(t)
+        if not rel:
+            print(f"✗ target không hợp lệ: {t} (chọn: {', '.join(SKILL_TARGETS)})")
+            code = 2
+            continue
+        dest = base / rel
+        if dest.exists() and not (a.force or a.global_):
+            print(f"bỏ qua {dest} (đã có, dùng --force)")
+            continue
+        if dest.exists():
+            shutil.rmtree(dest)
+        shutil.copytree(P.skill, dest, ignore=shutil.ignore_patterns("__pycache__"))
+        for f in dest.rglob("*"):
+            if f.is_file() and (f.suffix in (".md", ".cmd") or f.name == "uid"):
+                txt = f.read_text(encoding="utf-8")
+                new = txt.replace("skill/scripts/uid", f"{rel}/scripts/uid").replace("S=skill/", f"S={rel}/")
+                if new != txt:
+                    f.write_text(new, encoding="utf-8")
+        (dest / "scripts" / ".uid-home").write_text(str(P.home), encoding="utf-8")
+        (dest / "scripts" / ".uid-python").write_text(sys.executable, encoding="utf-8")
+        u = dest / "scripts" / "uid"
+        if u.exists():
+            u.chmod(u.stat().st_mode | stat.S_IXUSR | stat.S_IXGRP | stat.S_IXOTH)
+        print(f"✓ {dest}")
+    if code == 0:
+        print("Xong. Mở Claude Code (hoặc agent tương ứng) và nhờ thiết kế UI — skill tự kích hoạt.")
+    return code
+
+
 def cmd_version(a):
     print(f"ui-intel {__version__} · schema {SCHEMA_VERSION}")
     return 0
@@ -593,6 +637,13 @@ def build_parser() -> argparse.ArgumentParser:
     s.set_defaults(fn=cmd_sync)
     s = sub.add_parser("stats", help="ma trận độ phủ")
     s.set_defaults(fn=cmd_stats)
+    s = sub.add_parser("install-skill", aliases=["init"], help="cài skill vào dự án (.claude/skills) hoặc --global (~/.claude/skills, ~/.agents/skills)")
+    s.add_argument("--global", dest="global_", action="store_true", help="cài cho mọi dự án")
+    s.add_argument("--dir", default=".", help="thư mục dự án (mặc định: thư mục hiện tại)")
+    s.add_argument("--target", help="claude,agents hoặc all")
+    s.add_argument("--force", action="store_true", help="ghi đè bản đã cài")
+    s.set_defaults(fn=cmd_install_skill)
+
     s = sub.add_parser("version")
     s.set_defaults(fn=cmd_version)
     return ap

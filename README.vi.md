@@ -34,9 +34,15 @@ npx github:bynne2602/webapp-ui-design init --target all
 # kiểm engine uid (không bắt buộc)
 npx github:bynne2602/webapp-ui-design doctor
 ```
-Dữ liệu catalog được chép vào `~/.webapp-ui-design`, nên dọn cache npm cũng không mất. Chạy lại lệnh `init` để cập nhật bản mới.
+Dữ liệu catalog được chép vào `~/.webapp-ui-design`, nên dọn cache npm cũng không mất. Chạy lại lệnh `init` để cập nhật bản mới. Khi gói đã có trên npm, lệnh gọn hơn: `npx webapp-ui-design init --global`.
 
-### 3. pip (engine `uid` cho người dùng Python)
+### 3. pip
+Khi gói đã có trên PyPI (gói kèm sẵn skill và dữ liệu):
+```bash
+pip install webapp-ui-design
+uid install-skill --global     # hoặc trong thư mục dự án: uid install-skill
+```
+Từ mã nguồn (để sửa hoặc đóng góp):
 ```bash
 git clone https://github.com/bynne2602/webapp-ui-design
 cd webapp-ui-design
@@ -60,6 +66,8 @@ uid tokens export --to css,tailwind,swiftui,compose,flutter --preset clinic
 uid check ux index.html
 ```
 Chi tiết: [docs/getting-started.md](docs/getting-started.md) · [docs/cli.md](docs/cli.md) · mục lục luật: [skill/rules/README.md](skill/rules/README.md).
+
+Hướng dẫn đăng npm/PyPI cho người bảo trì: [docs/publishing.md](docs/publishing.md).
 
 ## Cấu trúc
 | Lớp | Thư mục | Nội dung |

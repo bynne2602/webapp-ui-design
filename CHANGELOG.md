@@ -5,6 +5,7 @@ Theo [Keep a Changelog](https://keepachangelog.com/). 4 dòng phiên bản độ
 
 ## [phân phối 3.1.0] — 2026-11-30
 - Cài nhanh: Claude Code plugin (`/plugin marketplace add bynne2602/webapp-ui-design`), `npx github:bynne2602/webapp-ui-design init [--global]`, pip từ repo. README viết lại theo hướng skill.
+- Gói PyPI `webapp-ui-design` 3.1.0 kèm sẵn skill và dữ liệu (`tools/build_pypi.py`), lệnh mới `uid install-skill` (`init`) với `--global`. Hướng dẫn đăng: `docs/publishing.md`.
 - `init --global` cài vào `~/.claude/skills` và `~/.agents/skills`; chạy qua npx thì dữ liệu chép ra `~/.webapp-ui-design`. Engine `uid` tự tìm dữ liệu ở đó.
 
 ## [dataset component v6 2026.11.30] — 2026-11-30
